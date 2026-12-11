@@ -83,30 +83,30 @@
   <section id="hero-section" class="relative overflow-hidden bg-[#070B14] text-white border-b border-slate-800/90">
     <!-- Vibrant Interactive Particle Canvas -->
     <canvas id="cosmic-ribbon-canvas" class="absolute inset-0 w-full h-full block cursor-crosshair"></canvas>
-    <!-- Restrained left-only vignette so text stays readable while the ribbon glows at full vibrancy -->
-    <div class="absolute inset-y-0 left-0 w-full lg:w-3/5 bg-gradient-to-r from-[#070B14]/80 via-[#070B14]/35 to-transparent pointer-events-none"></div>
+    <!-- Smooth dark backdrop behind left text column; right side stays at 100% vibrancy -->
+    <div class="absolute inset-0 pointer-events-none" style="background: linear-gradient(90deg, rgba(7,11,20,0.96) 0%, rgba(7,11,20,0.88) 42%, rgba(7,11,20,0.42) 64%, rgba(7,11,20,0) 84%);"></div>
 
     <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-28 pointer-events-none">
       <div class="max-w-2xl pointer-events-auto">
         <p class="font-mono text-xs uppercase tracking-widest text-teal-300 mb-4">
           AI in Life Sciences Knowledge Hub
         </p>
-        <h1 class="font-serif text-4xl sm:text-5xl lg:text-[3.5rem] font-medium leading-[1.1] tracking-tight text-white mb-5 drop-shadow-sm">
+        <h1 class="font-serif text-4xl sm:text-5xl lg:text-[3.5rem] font-medium leading-[1.1] tracking-tight text-white mb-5" style="text-shadow: 0 2px 16px rgba(7,11,20,0.95);">
           The Biology-First Lens on AI in Life Sciences
         </h1>
-        <p class="text-base sm:text-lg text-slate-200 leading-relaxed mb-8">
+        <p class="text-base sm:text-lg text-slate-200 leading-relaxed mb-8" style="text-shadow: 0 1px 12px rgba(7,11,20,0.95);">
           Curated research digests, public benchmark evaluations, and translational takeaways across Oncology, Aging &amp; Longevity, and Drug Discovery.
         </p>
 
         <!-- Quick Topic Jump Buttons -->
         <div class="flex flex-wrap items-center gap-3">
-          <button onclick="jumpToCategory('Oncology')" class="px-4 py-2 rounded-lg bg-slate-900/70 hover:bg-slate-800/90 backdrop-blur-md border border-slate-600/80 hover:border-teal-400 text-sm font-medium text-white transition-all">
+          <button onclick="jumpToCategory('Oncology')" class="px-4 py-2 rounded-lg bg-slate-900/75 hover:bg-slate-800/90 backdrop-blur-md border border-slate-600/80 hover:border-teal-400 text-sm font-medium text-white transition-all">
             Oncology
           </button>
-          <button onclick="jumpToCategory('Aging & Longevity')" class="px-4 py-2 rounded-lg bg-slate-900/70 hover:bg-slate-800/90 backdrop-blur-md border border-slate-600/80 hover:border-teal-400 text-sm font-medium text-white transition-all">
+          <button onclick="jumpToCategory('Aging & Longevity')" class="px-4 py-2 rounded-lg bg-slate-900/75 hover:bg-slate-800/90 backdrop-blur-md border border-slate-600/80 hover:border-teal-400 text-sm font-medium text-white transition-all">
             Aging &amp; Longevity
           </button>
-          <button onclick="jumpToCategory('Drug Discovery')" class="px-4 py-2 rounded-lg bg-slate-900/70 hover:bg-slate-800/90 backdrop-blur-md border border-slate-600/80 hover:border-teal-400 text-sm font-medium text-white transition-all">
+          <button onclick="jumpToCategory('Drug Discovery')" class="px-4 py-2 rounded-lg bg-slate-900/75 hover:bg-slate-800/90 backdrop-blur-md border border-slate-600/80 hover:border-teal-400 text-sm font-medium text-white transition-all">
             Drug Discovery
           </button>
         </div>
