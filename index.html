@@ -81,32 +81,32 @@
 
   <!-- Interactive Cosmic Ribbon Hero Section -->
   <section id="hero-section" class="relative overflow-hidden bg-[#070B14] text-white border-b border-slate-800/90">
-    <!-- Interactive Particle Canvas -->
+    <!-- Vibrant Interactive Particle Canvas -->
     <canvas id="cosmic-ribbon-canvas" class="absolute inset-0 w-full h-full block cursor-crosshair"></canvas>
-    <!-- Soft left-side readability vignette so text stays crisp over the ribbon -->
-    <div class="absolute inset-0 bg-gradient-to-r from-[#070B14]/90 via-[#070B14]/55 to-transparent pointer-events-none"></div>
+    <!-- Restrained left-only vignette so text stays readable while the ribbon glows at full vibrancy -->
+    <div class="absolute inset-y-0 left-0 w-full lg:w-3/5 bg-gradient-to-r from-[#070B14]/80 via-[#070B14]/35 to-transparent pointer-events-none"></div>
 
     <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-28 pointer-events-none">
       <div class="max-w-2xl pointer-events-auto">
-        <p class="font-mono text-xs uppercase tracking-widest text-teal-400 mb-4">
+        <p class="font-mono text-xs uppercase tracking-widest text-teal-300 mb-4">
           AI in Life Sciences Knowledge Hub
         </p>
-        <h1 class="font-serif text-4xl sm:text-5xl lg:text-[3.5rem] font-medium leading-[1.1] tracking-tight text-white mb-5">
+        <h1 class="font-serif text-4xl sm:text-5xl lg:text-[3.5rem] font-medium leading-[1.1] tracking-tight text-white mb-5 drop-shadow-sm">
           The Biology-First Lens on AI in Life Sciences
         </h1>
-        <p class="text-base sm:text-lg text-slate-300 leading-relaxed mb-8">
+        <p class="text-base sm:text-lg text-slate-200 leading-relaxed mb-8">
           Curated research digests, public benchmark evaluations, and translational takeaways across Oncology, Aging &amp; Longevity, and Drug Discovery.
         </p>
 
         <!-- Quick Topic Jump Buttons -->
         <div class="flex flex-wrap items-center gap-3">
-          <button onclick="jumpToCategory('Oncology')" class="px-4 py-2 rounded-lg bg-slate-900/75 hover:bg-slate-800/90 backdrop-blur-sm border border-slate-700/80 hover:border-teal-400/70 text-sm font-medium text-slate-200 hover:text-white transition-all">
+          <button onclick="jumpToCategory('Oncology')" class="px-4 py-2 rounded-lg bg-slate-900/70 hover:bg-slate-800/90 backdrop-blur-md border border-slate-600/80 hover:border-teal-400 text-sm font-medium text-white transition-all">
             Oncology
           </button>
-          <button onclick="jumpToCategory('Aging & Longevity')" class="px-4 py-2 rounded-lg bg-slate-900/75 hover:bg-slate-800/90 backdrop-blur-sm border border-slate-700/80 hover:border-teal-400/70 text-sm font-medium text-slate-200 hover:text-white transition-all">
+          <button onclick="jumpToCategory('Aging & Longevity')" class="px-4 py-2 rounded-lg bg-slate-900/70 hover:bg-slate-800/90 backdrop-blur-md border border-slate-600/80 hover:border-teal-400 text-sm font-medium text-white transition-all">
             Aging &amp; Longevity
           </button>
-          <button onclick="jumpToCategory('Drug Discovery')" class="px-4 py-2 rounded-lg bg-slate-900/75 hover:bg-slate-800/90 backdrop-blur-sm border border-slate-700/80 hover:border-teal-400/70 text-sm font-medium text-slate-200 hover:text-white transition-all">
+          <button onclick="jumpToCategory('Drug Discovery')" class="px-4 py-2 rounded-lg bg-slate-900/70 hover:bg-slate-800/90 backdrop-blur-md border border-slate-600/80 hover:border-teal-400 text-sm font-medium text-white transition-all">
             Drug Discovery
           </button>
         </div>
@@ -161,6 +161,14 @@
       <div id="articles-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6">
         <!-- Populated dynamically by JavaScript -->
       </div>
+
+      <!-- Load More Button (Appears automatically once archive exceeds 6 digests) -->
+      <div id="load-more-wrap" class="hidden text-center mt-10">
+        <button id="load-more-btn" class="px-6 py-2.5 rounded-lg bg-white border border-slate-300 hover:border-slate-900 text-sm font-medium text-slate-800 hover:text-slate-950 transition-colors shadow-sm">
+          Load More Digests
+        </button>
+      </div>
+
       <p id="no-results" class="hidden text-center text-slate-500 py-10 text-sm">
         No paper digests match your current search or filter.
       </p>
@@ -242,6 +250,17 @@
               </tr>
             </thead>
             <tbody class="divide-y divide-slate-100 text-sm text-slate-700">
+              <tr class="hover:bg-slate-50/70 transition-colors">
+                <td class="py-4 px-5 font-semibold text-slate-900">ICEBERG</td>
+                <td class="py-4 px-5"><span class="px-2.5 py-0.5 rounded-full text-xs font-medium bg-indigo-50 text-indigo-800 border border-indigo-200">Drug Discovery</span></td>
+                <td class="py-4 px-5 font-mono text-xs text-slate-600">Tandem mass spectrometry</td>
+                <td class="py-4 px-5">Identifies unknown small molecules and metabolites to accelerate drug discovery and diagnostics.</td>
+                <td class="py-4 px-5 whitespace-nowrap">
+                  <a href="https://news.mit.edu/2026/better-way-to-identify-unknown-molecules-1209" target="_blank" rel="noopener noreferrer" class="text-teal-700 hover:text-teal-900 font-medium underline underline-offset-2">
+                    MIT (Dec 2026) &nearr;
+                  </a>
+                </td>
+              </tr>
               <tr class="hover:bg-slate-50/70 transition-colors">
                 <td class="py-4 px-5 font-semibold text-slate-900">SPACER</td>
                 <td class="py-4 px-5"><span class="px-2.5 py-0.5 rounded-full text-xs font-medium bg-teal-50 text-teal-800 border border-teal-200">Oncology</span></td>
@@ -412,9 +431,41 @@
   <!-- Scripts -->
   <script>
     // =========================================================================
-    // 1. PAPER DIGESTS DATA (Copy a block below to add a new digest anytime)
+    // 1. PAPER DIGESTS DATA (Add newest digests at the TOP of this list)
     // =========================================================================
     const ARTICLES = [
+      {
+        id: 'iceberg-mit-2026',
+        category: 'Drug Discovery',
+        journal: 'MIT / Deep Learning in Chemistry',
+        date: 'December 2026',
+        title: 'ICEBERG: Deep Learning for Rapid Identification of Unknown Molecules',
+        summary: 'MIT researchers introduced ICEBERG, a deep-learning model that simulates how chemical compounds fragment in mass spectrometry to identify unknown small molecules faster and more accurately.',
+        whyBiologyMatters: 'Accelerates metabolomics and natural-product screening by resolving unknown chemical structures that previously bottlenecked early drug discovery and biomarker profiling.',
+        dataset: 'Tandem mass spectrometry (MS/MS) reference spectra',
+        url: 'https://news.mit.edu/2026/better-way-to-identify-unknown-molecules-1209',
+        fullText: [
+          'Identifying unknown small molecules in biological samples is a long-standing bottleneck in metabolomics, clinical diagnostics, and natural-product drug discovery.',
+          'ICEBERG uses deep learning to predict how candidate molecular structures break apart inside a mass spectrometer, matching experimental fragmentation patterns against chemical libraries with far greater accuracy than traditional heuristics.',
+          'By turning raw mass spectrometry data into reliable structural assignments, tools like ICEBERG help translational teams uncover active metabolites and novel drug leads much earlier in the discovery pipeline.'
+        ]
+      },
+      {
+        id: 'aging-liver-ois-2026',
+        category: 'Aging & Longevity',
+        journal: 'Nature Aging',
+        date: 'November 2026',
+        title: 'Impaired Senescent-Cell Clearance and Spp1+ Macrophages Drive Liver Tumor Initiation',
+        summary: 'A Nature Aging study shows that aging delays clearance of oncogene-induced senescent hepatocytes, allowing Spp1+ macrophages to remodel the liver microenvironment and promote tumor formation.',
+        whyBiologyMatters: 'Depleting Spp1+ macrophages or applying intermittent senolytics (dasatinib plus quercetin) reduced liver tumor incidence in aged mice, linking immune aging directly to cancer risk.',
+        dataset: 'NRASG12V aged mouse model, scRNA-seq, human cirrhosis/HCC cohorts',
+        url: 'https://doi.org/10.1038/s43587-026-01275-z',
+        fullText: [
+          'Advanced age is one of the strongest risk factors for hepatocellular carcinoma, yet the cellular mechanisms connecting aged tissue microenvironments to tumor initiation have remained unclear.',
+          'Using an oncogenic NRAS model in young versus aged mice alongside single-cell transcriptomics, researchers found that aged livers fail to clear oncogene-induced senescent cells efficiently. Instead, Spp1+ macrophages accumulate and sustain chronic inflammation permissive to malignant transformation.',
+          'Importantly, the same SPP1+ macrophage enrichment appeared in liver tissue from older patients with cirrhosis and liver cancer, pointing to senolytic and macrophage-targeted prevention strategies.'
+        ]
+      },
       {
         id: 'spacer-2026',
         category: 'Oncology',
@@ -462,16 +513,35 @@
           'LongevityBench evaluates 26 models on 17 biologically grounded tasks spanning clinical cohorts, genetics, epigenetics, transcriptomics, and proteomics.',
           'While top models perform strongly on well-documented pathway recall, performance drops sharply on cross-modal integration and quantitative biological inference, reinforcing the need for domain-expert oversight.'
         ]
+      },
+      {
+        id: 'nrdd-target-id-2026',
+        category: 'Drug Discovery',
+        journal: 'Nature Reviews Drug Discovery',
+        date: 'April 2026',
+        title: 'Target Identification and Assessment in the Era of AI',
+        summary: 'A comprehensive review examining how machine learning integrates human genomics, multi-omics, and disease models to surface novel drug targets while highlighting where experimental validation still governs clinical success.',
+        whyBiologyMatters: 'Reinforces that a flawed biological target remains the most expensive failure mode in drug development, even when molecule generation is accelerated by AI.',
+        dataset: 'Cross-pipeline target discovery & clinical translation review',
+        url: 'https://www.prnewswire.com/news-releases/nature-reviews-drug-discovery--target-identification-and-assessment-in-the-era-of-ai-302750304.html',
+        fullText: [
+          'Selecting the right biological target sets the probability of success for every preclinical and clinical step that follows.',
+          'This review outlines how machine learning helps teams navigate complex human genomic and proteomic datasets to rank candidate targets by therapeutic hypothesis, druggability, safety, and combination potential.',
+          'Crucially, the authors emphasize that computational rankings are hypotheses rather than biological proof: rigorous wet-lab and translational validation remains essential to bridge early speed with Phase 2 and Phase 3 clinical efficacy.'
+        ]
       }
     ];
 
     // =========================================================================
-    // 2. RENDER & FILTER ARTICLES
+    // 2. RENDER, FILTER & PAGINATE ARTICLES (Shows 6 by default + Load More)
     // =========================================================================
     let activeCategory = 'All';
+    let visibleCount = 6;
     const grid = document.getElementById('articles-grid');
     const noResults = document.getElementById('no-results');
     const searchInput = document.getElementById('search-input');
+    const loadMoreWrap = document.getElementById('load-more-wrap');
+    const loadMoreBtn = document.getElementById('load-more-btn');
 
     function getCategoryBadgeClass(cat) {
       if (cat === 'Oncology') return 'bg-teal-50 text-teal-800 border-teal-200';
@@ -495,11 +565,13 @@
       grid.innerHTML = '';
       if (filtered.length === 0) {
         noResults.classList.remove('hidden');
+        loadMoreWrap.classList.add('hidden');
         return;
       }
       noResults.classList.add('hidden');
 
-      filtered.forEach((art) => {
+      const toShow = filtered.slice(0, visibleCount);
+      toShow.forEach((art) => {
         const card = document.createElement('article');
         card.className = 'bg-white border border-slate-200 rounded-xl p-6 flex flex-col justify-between card-hover cursor-pointer';
         card.onclick = () => openModal(art);
@@ -535,11 +607,23 @@
         `;
         grid.appendChild(card);
       });
+
+      if (filtered.length > visibleCount) {
+        loadMoreWrap.classList.remove('hidden');
+      } else {
+        loadMoreWrap.classList.add('hidden');
+      }
     }
+
+    loadMoreBtn.addEventListener('click', () => {
+      visibleCount += 6;
+      renderArticles();
+    });
 
     document.querySelectorAll('.filter-btn').forEach((btn) => {
       btn.addEventListener('click', () => {
         activeCategory = btn.dataset.category;
+        visibleCount = 6;
         document.querySelectorAll('.filter-btn').forEach((b) => {
           b.className = 'filter-btn px-4 py-1.5 rounded-full text-sm font-medium bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 transition-colors';
         });
@@ -554,7 +638,10 @@
       document.getElementById('digests').scrollIntoView({ behavior: 'smooth' });
     }
 
-    searchInput.addEventListener('input', renderArticles);
+    searchInput.addEventListener('input', () => {
+      visibleCount = 6;
+      renderArticles();
+    });
     renderArticles();
 
     // =========================================================================
@@ -622,7 +709,7 @@
     });
 
     // =========================================================================
-    // 5. OPTION 3: INTERACTIVE COSMIC RIBBON PARTICLE HERO (ZERO-COST CANVAS)
+    // 5. VIBRANT INTERACTIVE COSMIC RIBBON PARTICLE HERO
     // =========================================================================
     (function initCosmicRibbon() {
       const canvas = document.getElementById('cosmic-ribbon-canvas');
@@ -640,36 +727,37 @@
         burst: false,
       };
 
+      // High-vibrancy jewel-toned palette
       const PALETTE = [
-        [45, 212, 191],   // teal-400
-        [56, 189, 248],   // sky-400
-        [129, 140, 248],  // indigo-400
-        [192, 132, 252],  // purple-400
-        [244, 114, 182],  // pink-400
-        [251, 191, 36],   // amber-400
+        [20, 240, 210],   // vivid teal
+        [56, 200, 255],   // bright cyan-sky
+        [120, 130, 255],  // electric indigo
+        [210, 120, 255],  // luminous violet
+        [255, 105, 180],  // vibrant rose-pink
+        [255, 205, 55],   // warm gold-amber
       ];
 
       function buildParticles() {
         particles = [];
         const isMobile = width < 768;
-        const count = isMobile ? 1200 : 2600;
+        const count = isMobile ? 1400 : 2800;
         const strands = 5;
 
         for (let i = 0; i < count; i++) {
           const t = Math.random();
           const strand = i % strands;
-          const color = PALETTE[Math.floor((t * 4.5 + strand * 0.45) % PALETTE.length)];
+          const color = PALETTE[Math.floor((t * 5.2 + strand * 0.55) % PALETTE.length)];
           particles.push({
             t: t,
             strand: strand,
             phase: Math.random() * Math.PI * 2,
-            spreadY: (Math.random() - 0.5) * (isMobile ? 48 : 78),
+            spreadY: (Math.random() - 0.5) * (isMobile ? 54 : 88),
             x: t * width,
             y: height * 0.5,
             vx: 0,
             vy: 0,
-            size: Math.random() * 1.55 + 0.65,
-            alpha: Math.random() * 0.55 + 0.35,
+            size: Math.random() * 1.9 + 0.85,
+            alpha: Math.random() * 0.45 + 0.52,
             r: color[0],
             g: color[1],
             b: color[2],
@@ -684,6 +772,8 @@
         canvas.width = Math.floor(width * dpr);
         canvas.height = Math.floor(height * dpr);
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        ctx.fillStyle = '#070B14';
+        ctx.fillRect(0, 0, width, height);
         buildParticles();
       }
 
@@ -718,25 +808,30 @@
       });
 
       function animate() {
-        time += 0.0085;
-        ctx.clearRect(0, 0, width, height);
+        time += 0.009;
+
+        // Subtle motion trail fade instead of hard clearRect for luminous, dynamic flow
+        ctx.globalCompositeOperation = 'source-over';
+        ctx.fillStyle = 'rgba(7, 11, 20, 0.28)';
+        ctx.fillRect(0, 0, width, height);
+
         ctx.globalCompositeOperation = 'lighter';
 
-        const radius = pointer.burst ? 185 : 125;
-        const forceScale = pointer.burst ? 9.5 : 4.2;
+        const radius = pointer.burst ? 195 : 135;
+        const forceScale = pointer.burst ? 10.5 : 4.8;
 
         for (let i = 0; i < particles.length; i++) {
           const p = particles[i];
 
-          const driftT = (p.t + time * 0.015) % 1;
+          const driftT = (p.t + time * 0.016) % 1;
           const targetX = driftT * (width + 80) - 40;
-          const wave1 = Math.sin(driftT * 5.2 + time * 1.4 + p.strand * 0.75) * (height * 0.19);
-          const wave2 = Math.cos(driftT * 9.0 - time * 0.9 + p.phase) * 18;
+          const wave1 = Math.sin(driftT * 5.2 + time * 1.45 + p.strand * 0.78) * (height * 0.21);
+          const wave2 = Math.cos(driftT * 9.0 - time * 0.95 + p.phase) * 20;
           const slope = (0.62 - driftT * 0.28) * height;
           const targetY = slope + wave1 + wave2 + p.spreadY;
 
-          p.vx += (targetX - p.x) * 0.045;
-          p.vy += (targetY - p.y) * 0.045;
+          p.vx += (targetX - p.x) * 0.048;
+          p.vy += (targetY - p.y) * 0.048;
 
           if (pointer.active) {
             const dx = p.x - pointer.x;
