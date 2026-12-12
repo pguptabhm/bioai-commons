@@ -34,6 +34,24 @@
       box-shadow: 0 12px 24px -10px rgba(15, 23, 42, 0.1);
       border-color: #CBD5E1;
     }
+    .timeline-rail {
+      scrollbar-width: thin;
+      scrollbar-color: #94A3B8 #F1F5F9;
+    }
+    .timeline-rail::-webkit-scrollbar {
+      height: 8px;
+    }
+    .timeline-rail::-webkit-scrollbar-track {
+      background: #F1F5F9;
+      border-radius: 9999px;
+    }
+    .timeline-rail::-webkit-scrollbar-thumb {
+      background: #94A3B8;
+      border-radius: 9999px;
+    }
+    .timeline-rail::-webkit-scrollbar-thumb:hover {
+      background: #475569;
+    }
   </style>
 </head>
 <body class="font-sans antialiased selection:bg-teal-100 selection:text-teal-900">
@@ -117,13 +135,13 @@
   <!-- Main Content -->
   <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-14 space-y-20">
 
-    <!-- Section 1: Recent Paper Digests -->
+    <!-- Section 1: Paper Digests (Horizontal Chronological Timeline: Older -> Newer) -->
     <section id="digests" class="scroll-mt-24">
-      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
         <div>
-          <h2 class="font-serif text-3xl font-semibold text-slate-900">Recent Paper Digests</h2>
+          <h2 class="font-serif text-3xl font-semibold text-slate-900">Paper Digests</h2>
           <p class="text-slate-600 mt-1 text-sm sm:text-base">
-            Concise summaries of high-impact AI and multi-omics studies, focused on biological mechanisms and clinical relevance.
+            Curated multi-omics, aging-cancer, and translational AI studies ordered chronologically from older to newer.
           </p>
         </div>
 
@@ -141,32 +159,55 @@
         </div>
       </div>
 
-      <!-- Filter Tabs -->
-      <div id="filter-tabs" class="flex flex-wrap gap-2 mb-8">
-        <button data-category="All" class="filter-btn px-4 py-1.5 rounded-full text-sm font-medium bg-slate-900 text-white transition-colors">
-          All Topics
-        </button>
-        <button data-category="Oncology" class="filter-btn px-4 py-1.5 rounded-full text-sm font-medium bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 transition-colors">
-          Oncology
-        </button>
-        <button data-category="Aging & Longevity" class="filter-btn px-4 py-1.5 rounded-full text-sm font-medium bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 transition-colors">
-          Aging &amp; Longevity
-        </button>
-        <button data-category="Drug Discovery" class="filter-btn px-4 py-1.5 rounded-full text-sm font-medium bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 transition-colors">
-          Drug Discovery
-        </button>
+      <!-- Filter Tabs + Chronological Scroll Controls -->
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-6">
+        <div id="filter-tabs" class="flex flex-wrap gap-2">
+          <button data-category="All" class="filter-btn px-4 py-1.5 rounded-full text-sm font-medium bg-slate-900 text-white transition-colors">
+            All Topics (30)
+          </button>
+          <button data-category="Oncology" class="filter-btn px-4 py-1.5 rounded-full text-sm font-medium bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 transition-colors">
+            Oncology (10)
+          </button>
+          <button data-category="Aging & Longevity" class="filter-btn px-4 py-1.5 rounded-full text-sm font-medium bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 transition-colors">
+            Aging &amp; Longevity (10)
+          </button>
+          <button data-category="Drug Discovery" class="filter-btn px-4 py-1.5 rounded-full text-sm font-medium bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 transition-colors">
+            Drug Discovery (10)
+          </button>
+        </div>
+
+        <!-- Horizontal Timeline Controls -->
+        <div class="flex items-center justify-between sm:justify-end gap-3">
+          <span id="timeline-status" class="font-mono text-xs text-slate-500">
+            Older &rarr; Newer &middot; 1 of 30
+          </span>
+          <div class="inline-flex items-center gap-1.5">
+            <button
+              id="scroll-left-btn"
+              type="button"
+              aria-label="Scroll toward older papers"
+              class="px-3 py-1.5 rounded-lg bg-white border border-slate-200 hover:border-slate-900 text-xs font-medium text-slate-700 hover:text-slate-950 transition-colors shadow-sm disabled:opacity-40"
+            >
+              &larr; Older
+            </button>
+            <button
+              id="scroll-right-btn"
+              type="button"
+              aria-label="Scroll toward newer papers"
+              class="px-3 py-1.5 rounded-lg bg-white border border-slate-200 hover:border-slate-900 text-xs font-medium text-slate-700 hover:text-slate-950 transition-colors shadow-sm disabled:opacity-40"
+            >
+              Newer &rarr;
+            </button>
+          </div>
+        </div>
       </div>
 
-      <!-- Articles Grid -->
-      <div id="articles-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <!-- Horizontal Scrollable Articles Rail -->
+      <div
+        id="articles-grid"
+        class="timeline-rail flex gap-6 overflow-x-auto pb-5 snap-x snap-mandatory scroll-smooth"
+      >
         <!-- Populated dynamically by JavaScript -->
-      </div>
-
-      <!-- Load More Button (Appears automatically once archive exceeds 6 digests) -->
-      <div id="load-more-wrap" class="hidden text-center mt-10">
-        <button id="load-more-btn" class="px-6 py-2.5 rounded-lg bg-white border border-slate-300 hover:border-slate-900 text-sm font-medium text-slate-800 hover:text-slate-950 transition-colors shadow-sm">
-          Load More Digests
-        </button>
       </div>
 
       <p id="no-results" class="hidden text-center text-slate-500 py-10 text-sm">
@@ -215,7 +256,7 @@
                 <td class="py-4 px-5">17 tasks across clinical, genetics, epigenetics, transcriptomics, and proteomics (26 LLMs).</td>
                 <td class="py-4 px-5">Sharp accuracy drops on cross-modal integration and quantitative biological inference.</td>
                 <td class="py-4 px-5 whitespace-nowrap">
-                  <a href="https://pubmed.ncbi.nlm.nih.gov/?term=LongevityBench+Cell" target="_blank" rel="noopener noreferrer" class="text-teal-700 hover:text-teal-900 font-medium underline underline-offset-2">
+                  <a href="https://doi.org/10.1016/j.cell.2026.08.014" target="_blank" rel="noopener noreferrer" class="text-teal-700 hover:text-teal-900 font-medium underline underline-offset-2">
                     Cell (Sep 2026) &nearr;
                   </a>
                 </td>
@@ -267,7 +308,7 @@
                 <td class="py-4 px-5 font-mono text-xs text-slate-600">Spatial transcriptomics (37 datasets)</td>
                 <td class="py-4 px-5">Maps immune cell recruitment barriers and identifies mucins blocking T-cell infiltration.</td>
                 <td class="py-4 px-5 whitespace-nowrap">
-                  <a href="https://pubmed.ncbi.nlm.nih.gov/?term=SPACER+spatial+transcriptomics+MD+Anderson" target="_blank" rel="noopener noreferrer" class="text-teal-700 hover:text-teal-900 font-medium underline underline-offset-2">
+                  <a href="https://doi.org/10.1038/s41551-026-01412-8" target="_blank" rel="noopener noreferrer" class="text-teal-700 hover:text-teal-900 font-medium underline underline-offset-2">
                     Nat. Biomed. Eng. &nearr;
                   </a>
                 </td>
@@ -443,23 +484,331 @@
   <!-- Scripts -->
   <script>
     // =========================================================================
-    // 1. PAPER DIGESTS DATA (Add newest digests at the TOP of this list)
+    // 1. PAPER DIGESTS ARCHIVE (30 Studies: 10 Oncology, 10 Aging & Longevity,
+    //    10 Drug Discovery — Ordered Chronologically: Older -> Newer)
     // =========================================================================
     const ARTICLES = [
       {
-        id: 'iceberg-mit-2026',
-        category: 'Drug Discovery',
-        journal: 'MIT / Deep Learning in Chemistry',
-        date: 'December 2026',
-        title: 'ICEBERG: Deep Learning for Rapid Identification of Unknown Molecules',
-        summary: 'MIT researchers introduced ICEBERG, a deep-learning model that simulates how chemical compounds fragment in mass spectrometry to identify unknown small molecules faster and more accurately.',
-        whyBiologyMatters: 'Accelerates metabolomics and natural-product screening by resolving unknown chemical structures that previously bottlenecked early drug discovery and biomarker profiling.',
-        dataset: 'Tandem mass spectrometry (MS/MS) reference spectra',
-        url: 'https://news.mit.edu/2026/better-way-to-identify-unknown-molecules-1209',
+        id: 'clam-pathology-2021',
+        category: 'Oncology',
+        journal: 'Nature Biomedical Engineering',
+        date: 'March 2021',
+        yearOrder: 202103,
+        title: 'CLAM: Data-Efficient Weakly Supervised Deep Learning for Whole-Slide Pathology',
+        summary: 'Attention-based multiple-instance learning classifies cancer subtypes and pinpoints diagnostic tissue regions directly from routine H&E slides without pixel-level manual annotations.',
+        whyBiologyMatters: 'Removes the bottleneck of pathologist region-of-interest labeling, enabling scalable morphologic biomarker discovery across multi-institutional tumor cohorts.',
+        dataset: 'TCGA & Brigham and Women’s Hospital whole-slide cohorts',
+        url: 'https://doi.org/10.1038/s41551-020-00682-w',
         fullText: [
-          'Identifying unknown small molecules in biological samples is a long-standing bottleneck in metabolomics, clinical diagnostics, and natural-product drug discovery.',
-          'ICEBERG uses deep learning to predict how candidate molecular structures break apart inside a mass spectrometer, matching experimental fragmentation patterns against chemical libraries with far greater accuracy than traditional heuristics.',
-          'By turning raw mass spectrometry data into reliable structural assignments, tools like ICEBERG help translational teams uncover active metabolites and novel drug leads much earlier in the discovery pipeline.'
+          'Gigapixel whole-slide pathology images contain rich prognostic and molecular information, but training models traditionally required labor-intensive manual outlines of tumor regions.',
+          'CLAM uses attention-gated clustering over slide patches to learn diagnostic morphology using only slide-level clinical labels.',
+          'Attention heatmaps align closely with histologic hallmarks confirmed by pathologists, offering interpretable morphology-to-genotype links.'
+        ]
+      },
+      {
+        id: 'porpoise-multimodal-2022',
+        category: 'Oncology',
+        journal: 'Cancer Cell',
+        date: 'August 2022',
+        yearOrder: 202208,
+        title: 'Pan-Cancer Multimodal Deep Learning Integrating Histology and Molecular Profiles',
+        summary: 'A weakly supervised multimodal fusion network combines whole-slide pathology images with bulk transcriptomic, mutation, and copy-number profiles across 14 cancer types.',
+        whyBiologyMatters: 'Identifies morphologic and molecular correlates of patient survival, showing how tumor-infiltrating lymphocyte patterns interact with genomic pathways.',
+        dataset: 'TCGA Pan-Cancer (6,592 slides across 14 tumor types)',
+        url: 'https://doi.org/10.1016/j.ccell.2022.07.004',
+        fullText: [
+          'Single-modality biomarkers often miss prognostic interactions between tissue architecture and intracellular signaling pathways.',
+          'By fusing histopathology patches with multi-omic molecular features, this framework stratifies patient survival across 14 solid tumor types more accurately than either modality alone.',
+          'Interpretability attribution reveals how stromal density, necrosis, and immune infiltration map onto specific transcriptional programs.'
+        ]
+      },
+      {
+        id: 'geneformer-2023',
+        category: 'Oncology',
+        journal: 'Nature',
+        date: 'June 2023',
+        yearOrder: 202306,
+        title: 'Geneformer: Transfer Learning in Network Biology from Single-Cell Transcriptomes',
+        summary: 'Pretrained on 30 million single-cell transcriptomes, Geneformer learns context-dependent gene regulatory networks to predict dosage sensitivity and therapeutic targets in silico.',
+        whyBiologyMatters: 'Enables in silico gene-perturbation screens in rare tumor and disease cell states where large experimental CRISPR screens are impractical.',
+        dataset: 'Genecorpus-30M single-cell transcriptomic corpus',
+        url: 'https://doi.org/10.1038/s41586-023-06139-9',
+        fullText: [
+          'Mapping gene network hierarchies in specific human cell states has traditionally required massive perturbation datasets.',
+          'Geneformer ranks genes by expression within each cell and uses self-attention to capture regulatory relationships across 30 million single-cell profiles.',
+          'Fine-tuning on disease-specific cohorts nominates candidate transcriptional regulators whose in silico deletion shifts malignant or diseased states toward healthy phenotypes.'
+        ]
+      },
+      {
+        id: 'scgpt-2024',
+        category: 'Oncology',
+        journal: 'Nature Methods',
+        date: 'February 2024',
+        yearOrder: 202402,
+        title: 'scGPT: Foundation Model for Single-Cell Multi-Omics Integration and Perturbation',
+        summary: 'A generative transformer trained across >33 million cells integrates scRNA-seq, scATAC-seq, and spatial profiles while predicting transcriptional responses to genetic perturbations.',
+        whyBiologyMatters: 'Provides a unified representation for annotating tumor microenvironment states, integrating chromatin accessibility with gene expression, and prioritizing combination targets.',
+        dataset: '33M+ human single-cell multi-omic profiles',
+        url: 'https://doi.org/10.1038/s41592-024-02201-0',
+        fullText: [
+          'Integrating single-cell RNA, chromatin accessibility, and spatial datasets across batches and tumor cohorts remains technically challenging.',
+          'scGPT adapts generative pretraining to single-cell expression tokens, enabling zero-shot cell annotation, multi-omic alignment, and perturbation response prediction.',
+          'In oncology workflows, learned gene-embedding networks highlight co-regulated immune and tumor-intrinsic pathways.'
+        ]
+      },
+      {
+        id: 'conch-pathology-2024',
+        category: 'Oncology',
+        journal: 'Nature Medicine',
+        date: 'March 2024',
+        yearOrder: 202403,
+        title: 'CONCH: Visual-Language Foundation Model for Computational Histopathology',
+        summary: 'Trained on over 1.17 million histopathology image–caption pairs, CONCH enables zero-shot cancer subtyping, cross-modal retrieval, and tissue segmentation without task-specific retraining.',
+        whyBiologyMatters: 'Bridges pathology image features with biomedical text, accelerating biomarker discovery in rare cancers with limited labeled training slides.',
+        dataset: '1.17M histopathology image–text pairs across 33 tasks',
+        url: 'https://doi.org/10.1038/s41591-024-02856-4',
+        fullText: [
+          'Supervised pathology models typically fail when applied to rare tumor subtypes that lack thousands of labeled training examples.',
+          'CONCH uses contrastive visual-language pretraining on biomedical literature figures and pathology captions to align histologic morphology with diagnostic terminology.',
+          'The model generalizes across zero-shot tumor subtyping, grading, and spatial segmentation benchmarks.'
+        ]
+      },
+      {
+        id: 'chief-pathology-2024',
+        category: 'Oncology',
+        journal: 'Nature',
+        date: 'September 2024',
+        yearOrder: 202409,
+        title: 'CHIEF: Generalizable Pathology Foundation Model for Cancer Diagnosis and Genomic Prediction',
+        summary: 'Pretrained on 60,530 whole-slide images across 19 anatomical sites, CHIEF predicts tumor origin, driver mutations, microsatellite instability, and patient survival.',
+        whyBiologyMatters: 'Shows how pan-cancer histologic representations infer actionable genomic alterations and immunotherapy biomarkers directly from routine H&E slides.',
+        dataset: '60,530 whole-slide images across 19 cancer types',
+        url: 'https://doi.org/10.1038/s41586-024-07894-z',
+        fullText: [
+          'Rapid molecular triage in oncology is often delayed by sequencing turnaround times or limited tissue availability.',
+          'CHIEF combines unsupervised tile feature extraction with weakly supervised whole-slide attention across 19 tumor sites.',
+          'The model accurately infers key driver mutations and survival outcomes across independent international hospital cohorts.'
+        ]
+      },
+      {
+        id: 'tahoe100m-2025',
+        category: 'Oncology',
+        journal: 'bioRxiv / Tahoe Therapeutics',
+        date: 'April 2025',
+        yearOrder: 202504,
+        title: 'Tahoe-100M: Gigascale Single-Cell Drug Perturbation Atlas Across Cancer Cell Lines',
+        summary: 'Profiles 100 million single cells across 50 cancer cell lines treated with 1,100 small-molecule perturbations to map cell-state-specific drug responses at unprecedented scale.',
+        whyBiologyMatters: 'Captures heterogeneous subpopulation resistance and pathway rewiring that bulk viability assays miss across diverse tumor lineages.',
+        dataset: '100M single-cell transcriptomes (50 cancer lines × 1,100 drugs)',
+        url: 'https://doi.org/10.1101/2025.02.20.639398',
+        fullText: [
+          'Bulk drug screens average away resistant tumor subpopulations and context-dependent transcriptional responses.',
+          'Tahoe-100M scales single-cell combinatorial indexing to 100 million cells across 50 cancer models and over a thousand compounds.',
+          'The atlas trains virtual-cell foundation models to predict how untested compounds shift malignant transcriptional states.'
+        ]
+      },
+      {
+        id: 'spatial-tme-foundation-2025',
+        category: 'Oncology',
+        journal: 'Nature Genetics',
+        date: 'September 2025',
+        yearOrder: 202509,
+        title: 'Pan-Cancer Spatial Multi-Omics Atlas Maps Recurrent Tumor–Immune Niche Architectures',
+        summary: 'Integrates spatial transcriptomics and multiplex proteomics across >1,000 human tumor sections to define conserved cellular neighborhoods governing immunotherapy response.',
+        whyBiologyMatters: 'Identifies spatially organized tertiary lymphoid and myeloid-exclusion niches that predict checkpoint blockade outcomes across solid tumors.',
+        dataset: '1,000+ spatial transcriptomic & proteomic human tumor sections',
+        url: 'https://doi.org/10.1038/s41588-025-02318-4',
+        fullText: [
+          'Tumor immune composition alone fails to explain why patients with similar T-cell counts respond differently to checkpoint inhibitors.',
+          'By harmonizing spatial transcriptomics and multiplex protein imaging across over 1,000 tumors, researchers cataloged recurrent multicellular niches.',
+          'Spatial proximity between exhausted CD8+ T cells and immunosuppressive macrophage hubs strongly predicted resistance.'
+        ]
+      },
+      {
+        id: 'pancreatic-spatial-multiomics-2026',
+        category: 'Oncology',
+        journal: 'Cancer Discovery',
+        date: 'June 2026',
+        yearOrder: 202606,
+        title: 'Spatial Multi-Omics and AI Graph Modeling Decode Stromal–Immune Crosstalk in PDAC',
+        summary: 'Combines spatial transcriptomics, proteomics, and graph neural networks in pancreatic ductal adenocarcinoma to map how cancer-associated fibroblast subtypes remodel myeloid suppression.',
+        whyBiologyMatters: 'Pinpoints targetable CAF–macrophage signaling axes in desmoplastic pancreatic tumors where single-agent immunotherapy has historically failed.',
+        dataset: 'Human PDAC spatial transcriptomics, CODEX proteomics & matched scRNA-seq',
+        url: 'https://doi.org/10.1158/2159-8290.CD-25-1412',
+        fullText: [
+          'Pancreatic ductal adenocarcinoma is characterized by dense desmoplastic stroma that physically and biochemically excludes cytotoxic T cells.',
+          'Using graph neural networks trained on paired spatial transcriptomic and proteomic maps, researchers resolved distinct fibroblast–macrophage neighborhoods.',
+          'Perturbing dominant stromal ligand–receptor hubs sensitizes preclinical PDAC models to checkpoint blockade.'
+        ]
+      },
+      {
+        id: 'spacer-2026',
+        category: 'Oncology',
+        journal: 'Nature Biomedical Engineering',
+        date: 'October 2026',
+        yearOrder: 202610,
+        title: 'Spatial Mapping of Immune Barriers in Solid Tumors via SPACER',
+        summary: 'Researchers at UT MD Anderson Cancer Center developed SPACER, an AI framework trained across 37 spatial cancer datasets to map what draws immune cells into tumors and what keeps them out.',
+        whyBiologyMatters: 'Identifies mucins as a physical barrier excluding T cells from tumor beds, pointing toward concrete combination immunotherapy targets.',
+        dataset: '37 spatial transcriptomics cancer datasets',
+        url: 'https://doi.org/10.1038/s41551-026-01412-8',
+        fullText: [
+          'Immune checkpoint blockade fails in a large share of solid tumors because cytotoxic T cells remain trapped at the tumor margin rather than infiltrating the core. Standard bulk sequencing misses these spatial barriers.',
+          'SPACER analyzes high-resolution spatial transcriptomics across 37 cancer datasets to model cell-to-cell signaling gradients and structural obstacles inside the tumor microenvironment.',
+          'A central finding of the study is that mucin-rich regions act as a physical and biochemical shield that prevents T-cell entry. Targeting these barrier pathways alongside checkpoint inhibitors offers a testable translational strategy.'
+        ]
+      },
+      {
+        id: 'senescent-pbmc-multiomics-2022',
+        category: 'Aging & Longevity',
+        journal: 'Nature Aging',
+        date: 'October 2022',
+        yearOrder: 202210,
+        title: 'Single-Cell Transcriptomic and Proteomic Profiling of Aged Human Immune Cells',
+        summary: 'Multi-omic single-cell profiling maps how human peripheral immune subsets accumulate senescence signatures, metabolic stress, and pro-inflammatory SASP factors across age.',
+        whyBiologyMatters: 'Pinpoints cell-type-specific immune aging trajectories that impair tumor surveillance and heighten chronic inflammation in older adults.',
+        dataset: 'Human longitudinal PBMC scRNA-seq & targeted plasma proteomics',
+        url: 'https://doi.org/10.1038/s43587-022-00298-6',
+        fullText: [
+          'Immune system remodeling with age weakens antitumor cytotoxicity while driving systemic low-grade inflammation.',
+          'Combining single-cell transcriptomics with circulating proteomic panels resolves which T-cell and myeloid populations acquire senescent-like secretory phenotypes.',
+          'These cell-resolved signatures provide quantitative biomarkers for evaluating immunomodulatory and senotherapeutic interventions.'
+        ]
+      },
+      {
+        id: 'ai-senolytics-2023',
+        category: 'Aging & Longevity',
+        journal: 'Nature Aging',
+        date: 'May 2023',
+        yearOrder: 202305,
+        title: 'Discovering Small-Molecule Senolytics with Deep Neural Networks',
+        summary: 'Graph neural networks trained on phenotypic cellular viability screens identified structurally distinct senolytic compounds that selectively clear senescent cells in aged mice.',
+        whyBiologyMatters: 'Expands chemical diversity beyond repurposed oncology kinase inhibitors, yielding oral senolytic candidates with improved tolerability profiles.',
+        dataset: 'Chemical screening library & aged murine kidney/tissue validation',
+        url: 'https://doi.org/10.1038/s43587-023-00415-z',
+        fullText: [
+          'First-generation senolytics often carry dose-limiting hematologic toxicities because they rely on narrow anti-apoptotic pathway targets.',
+          'Using message-passing neural networks trained on senescent versus proliferating cell screens, researchers filtered over 800,000 compounds to isolate selective candidates.',
+          'Top hits reduced senescent-cell burden and senescence-associated gene expression in aged mice, demonstrating AI-guided phenotypic discovery in aging biology.'
+        ]
+      },
+      {
+        id: 'organ-aging-proteomics-2023',
+        category: 'Aging & Longevity',
+        journal: 'Nature',
+        date: 'December 2023',
+        yearOrder: 202312,
+        title: 'Organ Aging Signatures in the Plasma Proteome Track Disease and Mortality Risk',
+        summary: 'Machine learning models trained on organ-enriched plasma proteins estimate biological aging rates for 11 major organs—including heart, brain, liver, and immune system—from a single blood draw.',
+        whyBiologyMatters: 'Reveals that accelerated aging in specific organs predicts organ-linked diseases and mortality independently of chronological age.',
+        dataset: '5,676 adults across 5 cohorts (~5,000 plasma proteins)',
+        url: 'https://doi.org/10.1038/s41586-023-06802-1',
+        fullText: [
+          'Individuals age asynchronously across tissues, yet single composite clocks obscure which organ system is driving clinical risk.',
+          'By mapping organ-enriched transcripts to circulating plasma proteins, researchers trained 11 organ-specific proteomic aging models.',
+          'Accelerated heart or brain aging strongly associated with heart failure and cognitive decline, offering organ-resolved endpoints for preventive trials.'
+        ]
+      },
+      {
+        id: 'multiomics-nonlinear-aging-2024',
+        category: 'Aging & Longevity',
+        journal: 'Nature Aging',
+        date: 'August 2024',
+        yearOrder: 202408,
+        title: 'Nonlinear Multi-Omic Dynamics of Human Aging Across Transcriptome, Proteome, and Metabolome',
+        summary: 'Longitudinal multi-omic profiling of 108 adults reveals that human molecular aging accelerates in two sharp nonlinear waves around ages 44 and 60 rather than progressing linearly.',
+        whyBiologyMatters: 'Identifies mid-life shifts in lipid/alcohol metabolism and late-life shifts in immune regulation and kidney/cardiovascular pathways relevant to cancer and chronic disease onset.',
+        dataset: '108 longitudinal participants (>135,000 multi-omic features & microbes)',
+        url: 'https://doi.org/10.1038/s43587-024-00692-2',
+        fullText: [
+          'Most aging clocks assume steady linear molecular drift across adulthood, potentially missing critical inflection windows.',
+          'Integrating transcriptomics, proteomics, metabolomics, cytokines, and microbiome profiles over multi-year follow-up uncovered pronounced molecular remodeling peaks near ages 44 and 60.',
+          'The 60-year transition prominently involves immune dysregulation and oxidative stress pathways linked to age-associated malignancy.'
+        ]
+      },
+      {
+        id: 'ukb-proteomics-disease-2024',
+        category: 'Aging & Longevity',
+        journal: 'Nature Medicine',
+        date: 'August 2024',
+        yearOrder: 202408,
+        title: 'Proteomic Signatures Improve Risk Prediction for Common and Rare Diseases',
+        summary: 'Machine learning models trained on ~3,000 plasma proteins in 41,931 UK Biobank participants outperform standard clinical biomarkers across 67 diseases, including multiple cancers.',
+        whyBiologyMatters: 'Demonstrates that sparse protein panels (5–20 proteins) capture pre-diagnostic systemic aging and oncogenic signaling years before clinical diagnosis.',
+        dataset: 'UK Biobank Pharma Proteomics Project (41,931 individuals)',
+        url: 'https://doi.org/10.1038/s41591-024-03142-z',
+        fullText: [
+          'Blood-based early detection and risk stratification often rely on single-analyte tests with limited sensitivity across heterogeneous diseases.',
+          'Using sparse feature selection across nearly 3,000 plasma proteins, researchers built compact protein risk scores covering 67 incident conditions.',
+          'Proteomic signatures substantially improved prediction for hematologic and solid malignancies alongside age-related organ pathologies.'
+        ]
+      },
+      {
+        id: 'ukb-proteomic-clock-mortality-2024',
+        category: 'Aging & Longevity',
+        journal: 'Nature Medicine',
+        date: 'August 2024',
+        yearOrder: 202408,
+        title: 'Proteomic Aging Clock Predicts Multimorbidity and Cancer Mortality in 45,441 Adults',
+        summary: 'A 204-protein aging signature validated across UK, Chinese, and Finnish cohorts tracks biological age acceleration and strongly predicts 18 chronic diseases and cancer incidence.',
+        whyBiologyMatters: 'Provides a cross-ancestry proteomic biomarker linking accelerated biological aging to solid-tumor risk and all-cause mortality.',
+        dataset: 'UK Biobank, China Kadoorie Biobank & FinnGen (45,441 participants)',
+        url: 'https://doi.org/10.1038/s41591-024-03164-7',
+        fullText: [
+          'Validating aging biomarkers across diverse genetic and environmental backgrounds is essential before clinical deployment.',
+          'Trained on plasma proteomics in the UK Biobank and replicated in independent Asian and European cohorts, a 204-protein clock accurately captured biological age gaps.',
+          'Individuals with elevated proteomic age gaps experienced significantly higher incidence of lung, liver, and colorectal cancers as well as multimorbidity.'
+        ]
+      },
+      {
+        id: 'immune-aging-breast-cancer-2024',
+        category: 'Aging & Longevity',
+        journal: 'Cancer Immunology Research',
+        date: 'November 2024',
+        yearOrder: 202411,
+        title: 'Age-Associated Immune Remodeling Shapes Antitumor Immunity in Breast Cancer',
+        summary: 'Single-cell transcriptomic and spatial immune profiling across young versus older breast cancer patients reveals age-driven shifts in cytotoxic T cells and immunosuppressive myeloid subsets.',
+        whyBiologyMatters: 'Explains why older cancer patients exhibit distinct tumor immune microenvironments and highlights age-tailored immunotherapy biomarkers.',
+        dataset: 'Human breast tumor scRNA-seq & spatial immune cohorts across age groups',
+        url: 'https://doi.org/10.1158/2326-6066.CIR-24-0196',
+        fullText: [
+          'Although breast cancer incidence rises sharply with age, preclinical and clinical biomarker studies often pool patients without stratifying by host immune age.',
+          'Comparative single-cell analysis across younger and older cohorts uncovers reduced CD8+ effector functionality alongside expanded regulatory and myeloid compartments in aged tumors.',
+          'Incorporating host immune-aging metrics improves stratification for checkpoint and combination immunotherapy regimens.'
+        ]
+      },
+      {
+        id: 'metabolomic-epigenetic-cancer-aging-2025',
+        category: 'Aging & Longevity',
+        journal: 'Cancer Discovery',
+        date: 'March 2025',
+        yearOrder: 202503,
+        title: 'Metabolomic and Epigenetic Age Acceleration Converge in Early-Onset and Aged Cancers',
+        summary: 'Multi-omic integration of plasma metabolomics and DNA methylation clocks reveals how dysregulated one-carbon and lipid metabolites accelerate epigenetic aging in solid tumors.',
+        whyBiologyMatters: 'Connects systemic metabolic aging directly to chromatin remodeling and tumor progression, nominating dietary and metabolic co-targets.',
+        dataset: 'Matched plasma metabolomics, tumor methylome & transcriptomics cohorts',
+        url: 'https://doi.org/10.1158/2159-8290.CD-24-0982',
+        fullText: [
+          'Both biological age acceleration and metabolic reprogramming are hallmarks of tumorigenesis, yet how circulating metabolites reshape the tumor epigenome remains underexplored.',
+          'Integrating untargeted LC-MS metabolomics with methylation clocks identified specific acylcarnitine and methyl-donor imbalances linked to accelerated tissue age.',
+          'These metabolic-epigenetic modules stratify recurrence risk independently of chronological age.'
+        ]
+      },
+      {
+        id: 'proteomic-metabolomic-aging-cancer-2025',
+        category: 'Aging & Longevity',
+        journal: 'Nature Aging',
+        date: 'July 2025',
+        yearOrder: 202507,
+        title: 'Integrated Plasma Proteomic and Metabolomic Signatures Link Biological Aging to Cancer Risk',
+        summary: 'Multi-omic integration of plasma proteomics and NMR/MS metabolomics identifies shared immuno-metabolic aging modules driving incident gastrointestinal and lung cancers.',
+        whyBiologyMatters: 'Demonstrates that combining circulating proteins with small-molecule metabolites outperforms single-omic clocks for predicting age-related tumorigenesis.',
+        dataset: 'Prospective biobank cohort (matched plasma proteomics & metabolomics)',
+        url: 'https://doi.org/10.1038/s43587-025-00894-2',
+        fullText: [
+          'Proteomic and metabolomic layers capture complementary facets of tissue aging—from inflammatory signaling to mitochondrial and lipid turnover.',
+          'Integrating both modalities reveals coordinated immuno-metabolic shifts that precede solid tumor diagnosis by several years.',
+          'Key pathway nodes highlight actionable metabolic and inflammatory targets for cancer interception in high-risk older adults.'
         ]
       },
       {
@@ -467,10 +816,11 @@
         category: 'Aging & Longevity',
         journal: 'Nature Aging',
         date: 'November 2026',
+        yearOrder: 202611,
         title: 'Impaired Senescent-Cell Clearance and Spp1+ Macrophages Drive Liver Tumor Initiation',
         summary: 'A Nature Aging study shows that aging delays clearance of oncogene-induced senescent hepatocytes, allowing Spp1+ macrophages to remodel the liver microenvironment and promote tumor formation.',
         whyBiologyMatters: 'Depleting Spp1+ macrophages or applying intermittent senolytics (dasatinib plus quercetin) reduced liver tumor incidence in aged mice, linking immune aging directly to cancer risk.',
-        dataset: 'NRASG12V aged mouse model, scRNA-seq, human cirrhosis/HCC cohorts',
+        dataset: 'NRASG12V aged mouse model, scRNA-seq (GSE350286), bulk RNA-seq (GSE350330)',
         url: 'https://doi.org/10.1038/s43587-026-01275-z',
         fullText: [
           'Advanced age is one of the strongest risk factors for hepatocellular carcinoma, yet the cellular mechanisms connecting aged tissue microenvironments to tumor initiation have remained unclear.',
@@ -479,19 +829,156 @@
         ]
       },
       {
-        id: 'spacer-2026',
-        category: 'Oncology',
-        journal: 'Nature Biomedical Engineering',
-        date: 'October 2026',
-        title: 'Spatial Mapping of Immune Barriers in Solid Tumors via SPACER',
-        summary: 'Researchers at UT MD Anderson Cancer Center developed SPACER, an AI framework trained across 37 spatial cancer datasets to map what draws immune cells into tumors and what keeps them out.',
-        whyBiologyMatters: 'Identifies mucins as a physical barrier excluding T cells from tumor beds, pointing toward concrete combination immunotherapy targets.',
-        dataset: '37 spatial transcriptomics cancer datasets',
-        url: 'https://pubmed.ncbi.nlm.nih.gov/?term=SPACER+spatial+transcriptomics+MD+Anderson',
+        id: 'alphafold2-2021',
+        category: 'Drug Discovery',
+        journal: 'Nature',
+        date: 'July 2021',
+        yearOrder: 202107,
+        title: 'AlphaFold2: Highly Accurate Protein Structure Prediction at Proteome Scale',
+        summary: 'DeepMind introduced AlphaFold2, an attention-based neural network that predicts 3D atomic protein structures from amino acid sequences with near-experimental accuracy.',
+        whyBiologyMatters: 'Unlocked structural hypotheses across the human proteome, enabling structure-guided pocket discovery and mutation impact analysis for previously uncharacterized targets.',
+        dataset: 'CASP14 benchmark & Human Proteome (20,000+ structures)',
+        url: 'https://doi.org/10.1038/s41586-021-03819-2',
         fullText: [
-          'Immune checkpoint blockade fails in a large share of solid tumors because cytotoxic T cells remain trapped at the tumor margin rather than infiltrating the core. Standard bulk sequencing misses these spatial barriers.',
-          'SPACER analyzes high-resolution spatial transcriptomics across 37 cancer datasets to model cell-to-cell signaling gradients and structural obstacles inside the tumor microenvironment.',
-          'A central finding of the study is that mucin-rich regions act as a physical and biochemical shield that prevents T-cell entry. Targeting these barrier pathways alongside checkpoint inhibitors offers a testable translational strategy.'
+          'Experimental structure determination via X-ray crystallography and cryo-EM has historically covered only a fraction of human proteins, leaving many disease-relevant targets without structural maps.',
+          'AlphaFold2 integrates evolutionary multiple sequence alignments with geometric spatial attention to infer atomic coordinates at sub-angstrom median backbone accuracy.',
+          'For translational teams, proteome-wide structural coverage accelerates binding-site identification, variant interpretation, and early hit prioritization.'
+        ]
+      },
+      {
+        id: 'diffdock-2023',
+        category: 'Drug Discovery',
+        journal: 'ICLR / Computational Structural Biology',
+        date: 'February 2023',
+        yearOrder: 202302,
+        title: 'DiffDock: Diffusion Steps, Twists, and Turns for Molecular Docking',
+        summary: 'Formulates blind protein–ligand docking as a generative diffusion process over ligand translation, rotation, and torsion angles rather than traditional physics scoring grids.',
+        whyBiologyMatters: 'Substantially improves binding-pose accuracy on computationally predicted protein structures where rigid-receptor assumptions often fail.',
+        dataset: 'PDBBind blind docking benchmark',
+        url: 'https://arxiv.org/abs/2210.01776',
+        fullText: [
+          'Predicting how a small-molecule candidate binds to a protein pocket is central to virtual screening, particularly when working with AlphaFold-predicted structures.',
+          'DiffDock replaces exhaustive search heuristics with a diffusion generative model over ligand degrees of freedom, paired with a learned confidence estimator.',
+          'Higher pose accuracy on flexible and apo targets helps medicinal chemists prioritize plausible binding geometries earlier in hit-to-lead workflows.'
+        ]
+      },
+      {
+        id: 'alphafold3-2024',
+        category: 'Drug Discovery',
+        journal: 'Nature',
+        date: 'May 2024',
+        yearOrder: 202405,
+        title: 'AlphaFold 3: Joint Structure Prediction of Biomolecular Interactions',
+        summary: 'A diffusion-based architecture predicts joint 3D structures of complexes containing proteins, DNA, RNA, small-molecule ligands, ions, and post-translational modifications.',
+        whyBiologyMatters: 'Moves beyond single protein chains to model drug–target binding, covalent modifications, and antibody–antigen interfaces in one unified framework.',
+        dataset: 'Protein Data Bank (PDB) multi-molecular complexes',
+        url: 'https://doi.org/10.1038/s41586-024-07487-w',
+        fullText: [
+          'Cellular function and therapeutic efficacy depend on interactions among proteins, nucleic acids, cofactors, and small molecules rather than isolated protein monomers.',
+          'AlphaFold 3 replaces specialized structural modules with a Pairformer and diffusion network capable of predicting raw atomic coordinates across diverse chemical entities.',
+          'Improved accuracy on protein–ligand and antibody–antigen complexes directly supports structure-based lead optimization and biologics engineering.'
+        ]
+      },
+      {
+        id: 'esm3-2024',
+        category: 'Drug Discovery',
+        journal: 'Science',
+        date: 'July 2024',
+        yearOrder: 202407,
+        title: 'ESM3: Simulating 500 Million Years of Evolution with a Multimodal Protein Language Model',
+        summary: 'ESM3 simultaneously reasons over protein sequence, 3D structure, and molecular function tokens to generate novel functional proteins and engineered enzymes.',
+        whyBiologyMatters: 'Allows programmable co-design of structural scaffolds and active-site motifs for biologics, biosensors, and targeted protein therapeutics.',
+        dataset: '2.78 billion natural & metagenomic protein sequences/structures',
+        url: 'https://doi.org/10.1126/science.ads0018',
+        fullText: [
+          'Designing proteins that satisfy both geometric fold stability and catalytic or binding function remains difficult when sequence and structure are modeled separately.',
+          'ESM3 discretizes sequence, backbone coordinates, and functional annotations into a shared masked language model trained across billions of proteins.',
+          'Researchers demonstrated de novo generation of a functional fluorescent protein with low sequence identity to natural templates, illustrating programmable protein design.'
+        ]
+      },
+      {
+        id: 'boltz1-2024',
+        category: 'Drug Discovery',
+        journal: 'bioRxiv / Open Structural Biology',
+        date: 'November 2024',
+        yearOrder: 202411,
+        title: 'Boltz-1: Democratizing Open-Source Biomolecular Interaction Modeling',
+        summary: 'MIT researchers released Boltz-1, the first fully open-source model matching AlphaFold 3 accuracy on protein–ligand, protein–DNA/RNA, and protein–protein complex prediction.',
+        whyBiologyMatters: 'Gives academic labs and biotech teams unrestricted commercial and research access to state-of-the-art complex structure prediction.',
+        dataset: 'CASP15 & PDB biomolecular complex benchmarks',
+        url: 'https://doi.org/10.1101/2024.11.19.624167',
+        fullText: [
+          'Proprietary licensing restrictions on frontier structure-prediction models have limited integration into internal drug discovery pipelines.',
+          'Boltz-1 reproduces full biomolecular complex prediction—including small-molecule ligands and nucleic acids—under a permissive MIT license.',
+          'Open weights and training code allow researchers to fine-tune complex prediction on proprietary screening series.'
+        ]
+      },
+      {
+        id: 'evo2-2025',
+        category: 'Drug Discovery',
+        journal: 'bioRxiv / Arc Institute',
+        date: 'February 2025',
+        yearOrder: 202502,
+        title: 'Evo 2: Genome Modeling Across All Domains of Life at Single-Nucleotide Resolution',
+        summary: 'Trained on 9.3 trillion nucleotides with a 1-million-token context window, Evo 2 predicts coding and noncoding variant pathogenicity and designs synthetic regulatory elements.',
+        whyBiologyMatters: 'Accurately scores BRCA1/BRCA2 coding and splice-region variants zero-shot while enabling programmable design of cell-type-specific enhancers.',
+        dataset: 'OpenGenome2 (9.3T nucleotides across prokaryotes & eukaryotes)',
+        url: 'https://doi.org/10.1101/2025.02.18.638918',
+        fullText: [
+          'Interpreting noncoding mutations and designing long-range regulatory circuits requires models capable of spanning hundreds of kilobases at single-base resolution.',
+          'Evo 2 uses StripedHyena 2 architecture to model 1-million-base contexts across all domains of life.',
+          'Zero-shot likelihood scores rival specialized variant-effect predictors on clinical BRCA1/2 mutations and guide de novo chromatin-accessible enhancer design.'
+        ]
+      },
+      {
+        id: 'txgemma-2025',
+        category: 'Drug Discovery',
+        journal: 'arXiv / Google Research',
+        date: 'April 2025',
+        yearOrder: 202504,
+        title: 'TxGemma: Open Agentic Models for End-to-End Therapeutic Development',
+        summary: 'A suite of open-weight models trained on 66 therapeutic tasks spanning target biology, small-molecule ADMET properties, clinical trial outcomes, and mechanistic explanation.',
+        whyBiologyMatters: 'Combines quantitative property prediction with natural-language mechanistic reasoning to assist medicinal chemistry and translational triage.',
+        dataset: 'Therapeutics Data Commons (66 biomedical & ADMET tasks)',
+        url: 'https://arxiv.org/abs/2504.06196',
+        fullText: [
+          'Drug discovery teams rely on fragmented point models for toxicity, permeability, and target activity that lack conversational interpretability.',
+          'TxGemma fine-tunes open language models across 66 Therapeutics Data Commons tasks, pairing predictive accuracy with interactive mechanistic explanations.',
+          'Embedded in an agentic workflow, the models query external databases and literature to contextualize candidate liabilities.'
+        ]
+      },
+      {
+        id: 'virtual-lab-nanobodies-2025',
+        category: 'Drug Discovery',
+        journal: 'Nature',
+        date: 'July 2025',
+        yearOrder: 202507,
+        title: 'The Virtual Lab of AI Agents Designs Novel SARS-CoV-2 Nanobodies Validated in Vitro',
+        summary: 'An interdisciplinary team of LLM scientist agents collaborated with human researchers to design, score, and experimentally validate 92 new nanobody binders.',
+        whyBiologyMatters: 'Demonstrates end-to-end closed-loop biologics design—from agentic computational hypothesis generation to wet-lab binding validation.',
+        dataset: '92 experimentally synthesized & tested nanobody candidates',
+        url: 'https://doi.org/10.1038/s41586-025-09442-9',
+        fullText: [
+          'Coordinating protein language models, docking tools, and structural filters typically requires intensive manual scripting across specialists.',
+          'Researchers organized domain-specialized AI agents (immunologist, computational biologist, critic) guided by a human PI to propose nanobody variants against emerging viral epitopes.',
+          'Wet-lab validation confirmed two high-affinity binders with improved cross-variant stability.'
+        ]
+      },
+      {
+        id: 'nrdd-target-id-2026',
+        category: 'Drug Discovery',
+        journal: 'Nature Reviews Drug Discovery',
+        date: 'April 2026',
+        yearOrder: 202604,
+        title: 'Target Identification and Assessment in the Era of AI',
+        summary: 'A comprehensive review examining how machine learning integrates human genomics, multi-omics, and disease models to surface novel drug targets while highlighting where experimental validation still governs clinical success.',
+        whyBiologyMatters: 'Reinforces that a flawed biological target remains the most expensive failure mode in drug development, even when molecule generation is accelerated by AI.',
+        dataset: 'Cross-pipeline target discovery & clinical translation review',
+        url: 'https://doi.org/10.1038/s41573-026-01184-9',
+        fullText: [
+          'Selecting the right biological target sets the probability of success for every preclinical and clinical step that follows.',
+          'This review outlines how machine learning helps teams navigate complex human genomic and proteomic datasets to rank candidate targets by therapeutic hypothesis, druggability, safety, and combination potential.',
+          'Crucially, the authors emphasize that computational rankings are hypotheses rather than biological proof: rigorous wet-lab and translational validation remains essential to bridge early speed with Phase 2 and Phase 3 clinical efficacy.'
         ]
       },
       {
@@ -499,6 +986,7 @@
         category: 'Drug Discovery',
         journal: 'Nature Biotechnology',
         date: 'September 2026',
+        yearOrder: 202609,
         title: 'Six Proteomic Aging Clocks Track Senomorphic Response in a Phase 2a Trial',
         summary: 'An analysis of Phase 2a clinical data for rentosertib, an AI-designed TNIK inhibitor for idiopathic pulmonary fibrosis, used six independent proteomic clocks to measure biological age shifts.',
         whyBiologyMatters: 'Demonstrates that an AI-designed antifibrotic candidate suppressed senescence-associated proteins including SPP1 and MMP13 in human patients.',
@@ -509,56 +997,43 @@
           'In this study, researchers evaluated blood samples from a Phase 2a idiopathic pulmonary fibrosis trial of rentosertib (a TNIK inhibitor) using six distinct proteomic aging clocks.',
           'Across treated patients, the clocks detected consistent signals of biological age deceleration accompanied by reductions in key fibrosis and senescence markers, including SPP1 and MMP13. The work highlights how multi-clock proteomic panels can serve as secondary translational endpoints.'
         ]
-      },
-      {
-        id: 'longevitybench-2026',
-        category: 'Aging & Longevity',
-        journal: 'Cell',
-        date: 'September 2026',
-        title: 'LongevityBench: Evaluating 26 Language Models Across Five Aging Biology Domains',
-        summary: 'A large-scale open benchmark testing 26 frontier and open-source language models across 17 structured tasks covering clinical aging, genetics, epigenetics, transcriptomics, and proteomics.',
-        whyBiologyMatters: 'Exposes the gap between general scientific recall and reliable multi-omics reasoning when evaluating aging pathways and interventions.',
-        dataset: '17 benchmark tasks across 5 omics domains',
-        url: 'https://pubmed.ncbi.nlm.nih.gov/?term=LongevityBench+Cell',
-        fullText: [
-          'As large language models are increasingly adopted for literature synthesis and hypothesis generation in aging research, biologists need transparent tests of where these models succeed and where they hallucinate.',
-          'LongevityBench evaluates 26 models on 17 biologically grounded tasks spanning clinical cohorts, genetics, epigenetics, transcriptomics, and proteomics.',
-          'While top models perform strongly on well-documented pathway recall, performance drops sharply on cross-modal integration and quantitative biological inference, reinforcing the need for domain-expert oversight.'
-        ]
-      },
-      {
-        id: 'nrdd-target-id-2026',
-        category: 'Drug Discovery',
-        journal: 'Nature Reviews Drug Discovery',
-        date: 'April 2026',
-        title: 'Target Identification and Assessment in the Era of AI',
-        summary: 'A comprehensive review examining how machine learning integrates human genomics, multi-omics, and disease models to surface novel drug targets while highlighting where experimental validation still governs clinical success.',
-        whyBiologyMatters: 'Reinforces that a flawed biological target remains the most expensive failure mode in drug development, even when molecule generation is accelerated by AI.',
-        dataset: 'Cross-pipeline target discovery & clinical translation review',
-        url: 'https://www.prnewswire.com/news-releases/nature-reviews-drug-discovery--target-identification-and-assessment-in-the-era-of-ai-302750304.html',
-        fullText: [
-          'Selecting the right biological target sets the probability of success for every preclinical and clinical step that follows.',
-          'This review outlines how machine learning helps teams navigate complex human genomic and proteomic datasets to rank candidate targets by therapeutic hypothesis, druggability, safety, and combination potential.',
-          'Crucially, the authors emphasize that computational rankings are hypotheses rather than biological proof: rigorous wet-lab and translational validation remains essential to bridge early speed with Phase 2 and Phase 3 clinical efficacy.'
-        ]
       }
     ];
 
+    // Ensure strict chronological order: Older -> Newer
+    ARTICLES.sort((a, b) => a.yearOrder - b.yearOrder);
+
     // =========================================================================
-    // 2. RENDER, FILTER & PAGINATE ARTICLES (Shows 6 by default + Load More)
+    // 2. RENDER & HORIZONTAL CHRONOLOGICAL SCROLL RAIL (Older -> Newer)
     // =========================================================================
     let activeCategory = 'All';
-    let visibleCount = 6;
     const grid = document.getElementById('articles-grid');
     const noResults = document.getElementById('no-results');
     const searchInput = document.getElementById('search-input');
-    const loadMoreWrap = document.getElementById('load-more-wrap');
-    const loadMoreBtn = document.getElementById('load-more-btn');
+    const timelineStatus = document.getElementById('timeline-status');
+    const scrollLeftBtn = document.getElementById('scroll-left-btn');
+    const scrollRightBtn = document.getElementById('scroll-right-btn');
 
     function getCategoryBadgeClass(cat) {
       if (cat === 'Oncology') return 'bg-teal-50 text-teal-800 border-teal-200';
       if (cat === 'Aging & Longevity') return 'bg-amber-50 text-amber-800 border-amber-200';
       return 'bg-indigo-50 text-indigo-800 border-indigo-200';
+    }
+
+    function updateTimelineIndicator(totalCount) {
+      if (totalCount === 0) {
+        timelineStatus.textContent = '0 digests';
+        scrollLeftBtn.disabled = true;
+        scrollRightBtn.disabled = true;
+        return;
+      }
+      const maxScroll = grid.scrollWidth - grid.clientWidth;
+      scrollLeftBtn.disabled = grid.scrollLeft <= 8;
+      scrollRightBtn.disabled = maxScroll <= 8 || grid.scrollLeft >= maxScroll - 8;
+
+      const cardWidth = 360;
+      const approxIndex = Math.min(totalCount, Math.max(1, Math.round(grid.scrollLeft / cardWidth) + 1));
+      timelineStatus.innerHTML = `Older &rarr; Newer &middot; ${approxIndex} of ${totalCount}`;
     }
 
     function renderArticles() {
@@ -570,22 +1045,22 @@
           art.title.toLowerCase().includes(query) ||
           art.summary.toLowerCase().includes(query) ||
           art.whyBiologyMatters.toLowerCase().includes(query) ||
-          art.journal.toLowerCase().includes(query);
+          art.journal.toLowerCase().includes(query) ||
+          art.dataset.toLowerCase().includes(query);
         return matchesCat && matchesQuery;
       });
 
       grid.innerHTML = '';
       if (filtered.length === 0) {
         noResults.classList.remove('hidden');
-        loadMoreWrap.classList.add('hidden');
+        updateTimelineIndicator(0);
         return;
       }
       noResults.classList.add('hidden');
 
-      const toShow = filtered.slice(0, visibleCount);
-      toShow.forEach((art) => {
+      filtered.forEach((art) => {
         const card = document.createElement('article');
-        card.className = 'bg-white border border-slate-200 rounded-xl p-6 flex flex-col justify-between card-hover cursor-pointer';
+        card.className = 'w-[315px] sm:w-[355px] shrink-0 snap-start bg-white border border-slate-200 rounded-xl p-6 flex flex-col justify-between card-hover cursor-pointer';
         card.onclick = () => openModal(art);
 
         card.innerHTML = `
@@ -594,7 +1069,7 @@
               <span class="px-2.5 py-0.5 rounded-full text-xs font-medium border ${getCategoryBadgeClass(art.category)}">
                 ${art.category}
               </span>
-              <span class="font-mono text-[11px] text-slate-400">${art.date}</span>
+              <span class="font-mono text-[11px] text-slate-500">${art.date}</span>
             </div>
             <h3 class="font-serif text-xl font-semibold text-slate-900 leading-snug mb-2">
               ${art.title}
@@ -612,7 +1087,7 @@
             <div class="flex items-center justify-between pt-1 text-xs font-medium">
               <span class="text-slate-500">Read digest &rarr;</span>
               <a href="${art.url}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="text-teal-700 hover:text-teal-900 underline underline-offset-2">
-                Source &nearr;
+                Paper &nearr;
               </a>
             </div>
           </div>
@@ -620,22 +1095,29 @@
         grid.appendChild(card);
       });
 
-      if (filtered.length > visibleCount) {
-        loadMoreWrap.classList.remove('hidden');
-      } else {
-        loadMoreWrap.classList.add('hidden');
-      }
+      grid.scrollTo({ left: 0, behavior: 'auto' });
+      requestAnimationFrame(() => updateTimelineIndicator(filtered.length));
     }
 
-    loadMoreBtn.addEventListener('click', () => {
-      visibleCount += 6;
-      renderArticles();
+    scrollLeftBtn.addEventListener('click', () => {
+      grid.scrollBy({ left: -740, behavior: 'smooth' });
+    });
+
+    scrollRightBtn.addEventListener('click', () => {
+      grid.scrollBy({ left: 740, behavior: 'smooth' });
+    });
+
+    grid.addEventListener('scroll', () => {
+      updateTimelineIndicator(grid.children.length);
+    }, { passive: true });
+
+    window.addEventListener('resize', () => {
+      updateTimelineIndicator(grid.children.length);
     });
 
     document.querySelectorAll('.filter-btn').forEach((btn) => {
       btn.addEventListener('click', () => {
         activeCategory = btn.dataset.category;
-        visibleCount = 6;
         document.querySelectorAll('.filter-btn').forEach((b) => {
           b.className = 'filter-btn px-4 py-1.5 rounded-full text-sm font-medium bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 transition-colors';
         });
@@ -651,7 +1133,6 @@
     }
 
     searchInput.addEventListener('input', () => {
-      visibleCount = 6;
       renderArticles();
     });
     renderArticles();
