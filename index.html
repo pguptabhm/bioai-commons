@@ -663,6 +663,12 @@
         <p id="modal-meta" class="font-mono text-xs font-medium text-slate-600 mb-2"></p>
         <h3 id="modal-title" class="font-serif text-2xl sm:text-3xl font-semibold text-slate-950 leading-snug mb-5"></h3>
 
+        <!-- Optional Original Paper Figure in Modal -->
+        <div id="modal-figure-wrap" class="hidden mb-6 rounded-xl overflow-hidden border border-slate-200 bg-slate-50">
+          <img id="modal-figure-img" src="" alt="" class="w-full max-h-72 object-contain bg-white" />
+          <p id="modal-figure-caption" class="px-4 py-2 text-xs font-mono text-slate-600 border-t border-slate-200"></p>
+        </div>
+
         <!-- Why the Biology Matters Box (High-Contrast) -->
         <div class="bg-teal-50 border-l-4 border-teal-700 rounded-r-lg p-4 mb-6">
           <p class="font-mono text-xs uppercase tracking-wider text-teal-900 font-bold mb-1">Why the Biology Matters</p>
@@ -691,8 +697,8 @@
       {
         id: 'clam-pathology-2021',
         category: 'Oncology',
-        visualType: 'histology',
-        visualLabel: 'H&E Whole-Slide Attention',
+        figure: 'images/clam-fig1.png',
+        figureCaption: 'Fig. 1: Weakly supervised whole-slide attention heatmap (Lu et al., Nat. Biomed. Eng.)',
         journal: 'Nature Biomedical Engineering',
         date: 'March 2021',
         yearOrder: 202103,
@@ -710,8 +716,6 @@
       {
         id: 'porpoise-multimodal-2022',
         category: 'Oncology',
-        visualType: 'multimodal',
-        visualLabel: 'Histology + Multi-Omic Fusion',
         journal: 'Cancer Cell',
         date: 'August 2022',
         yearOrder: 202208,
@@ -729,8 +733,6 @@
       {
         id: 'geneformer-2023',
         category: 'Oncology',
-        visualType: 'singlecell',
-        visualLabel: '30M-Cell Gene Network Attention',
         journal: 'Nature',
         date: 'June 2023',
         yearOrder: 202306,
@@ -748,8 +750,6 @@
       {
         id: 'scgpt-2024',
         category: 'Oncology',
-        visualType: 'singlecell',
-        visualLabel: 'Single-Cell Multi-Omic Tokens',
         journal: 'Nature Methods',
         date: 'February 2024',
         yearOrder: 202402,
@@ -767,8 +767,6 @@
       {
         id: 'conch-pathology-2024',
         category: 'Oncology',
-        visualType: 'histology',
-        visualLabel: '1.17M Image–Text Alignment',
         journal: 'Nature Medicine',
         date: 'March 2024',
         yearOrder: 202403,
@@ -786,8 +784,6 @@
       {
         id: 'chief-pathology-2024',
         category: 'Oncology',
-        visualType: 'histology',
-        visualLabel: '60K Slide Genomic Inference',
         journal: 'Nature',
         date: 'September 2024',
         yearOrder: 202409,
@@ -805,8 +801,6 @@
       {
         id: 'tahoe100m-2025',
         category: 'Oncology',
-        visualType: 'singlecell',
-        visualLabel: '100M Single-Cell Drug Atlas',
         journal: 'bioRxiv / Tahoe Therapeutics',
         date: 'April 2025',
         yearOrder: 202504,
@@ -824,8 +818,6 @@
       {
         id: 'spatial-tme-foundation-2025',
         category: 'Oncology',
-        visualType: 'spatial',
-        visualLabel: '1,000+ Spatial TME Niches',
         journal: 'Nature Genetics',
         date: 'September 2025',
         yearOrder: 202509,
@@ -843,8 +835,6 @@
       {
         id: 'pancreatic-spatial-multiomics-2026',
         category: 'Oncology',
-        visualType: 'spatial',
-        visualLabel: 'PDAC CAF–Macrophage Graph',
         journal: 'Cancer Discovery',
         date: 'June 2026',
         yearOrder: 202606,
@@ -862,8 +852,6 @@
       {
         id: 'spacer-2026',
         category: 'Oncology',
-        visualType: 'spatial',
-        visualLabel: '37-Cohort Spatial Immune Map',
         journal: 'Nature Biomedical Engineering',
         date: 'October 2026',
         yearOrder: 202610,
@@ -881,8 +869,6 @@
       {
         id: 'senescent-pbmc-multiomics-2022',
         category: 'Aging & Longevity',
-        visualType: 'aging_immune',
-        visualLabel: 'Aged PBMC Multi-Omic Atlas',
         journal: 'Nature Aging',
         date: 'October 2022',
         yearOrder: 202210,
@@ -900,8 +886,6 @@
       {
         id: 'ai-senolytics-2023',
         category: 'Aging & Longevity',
-        visualType: 'aging_clock',
-        visualLabel: 'GNN Senolytic Discovery',
         journal: 'Nature Aging',
         date: 'May 2023',
         yearOrder: 202305,
@@ -919,8 +903,6 @@
       {
         id: 'organ-aging-proteomics-2023',
         category: 'Aging & Longevity',
-        visualType: 'aging_clock',
-        visualLabel: '11-Organ Proteomic Clocks',
         journal: 'Nature',
         date: 'December 2023',
         yearOrder: 202312,
@@ -938,8 +920,6 @@
       {
         id: 'multiomics-nonlinear-aging-2024',
         category: 'Aging & Longevity',
-        visualType: 'aging_wave',
-        visualLabel: 'Nonlinear Aging Waves (44 & 60)',
         journal: 'Nature Aging',
         date: 'August 2024',
         yearOrder: 202408,
@@ -957,8 +937,6 @@
       {
         id: 'ukb-proteomics-disease-2024',
         category: 'Aging & Longevity',
-        visualType: 'aging_clock',
-        visualLabel: '41.9K UKB Proteomic Risk',
         journal: 'Nature Medicine',
         date: 'August 2024',
         yearOrder: 202408,
@@ -976,8 +954,6 @@
       {
         id: 'ukb-proteomic-clock-mortality-2024',
         category: 'Aging & Longevity',
-        visualType: 'aging_clock',
-        visualLabel: '204-Protein Cross-Ancestry Clock',
         journal: 'Nature Medicine',
         date: 'August 2024',
         yearOrder: 202408,
@@ -995,8 +971,6 @@
       {
         id: 'immune-aging-breast-cancer-2024',
         category: 'Aging & Longevity',
-        visualType: 'aging_immune',
-        visualLabel: 'Age-Stratified Breast TME',
         journal: 'Cancer Immunology Research',
         date: 'November 2024',
         yearOrder: 202411,
@@ -1014,8 +988,6 @@
       {
         id: 'metabolomic-epigenetic-cancer-aging-2025',
         category: 'Aging & Longevity',
-        visualType: 'aging_wave',
-        visualLabel: 'Metabolome + Methylation Clock',
         journal: 'Cancer Discovery',
         date: 'March 2025',
         yearOrder: 202503,
@@ -1033,8 +1005,6 @@
       {
         id: 'proteomic-metabolomic-aging-cancer-2025',
         category: 'Aging & Longevity',
-        visualType: 'aging_wave',
-        visualLabel: 'Immuno-Metabolic Aging Risk',
         journal: 'Nature Aging',
         date: 'July 2025',
         yearOrder: 202507,
@@ -1052,8 +1022,6 @@
       {
         id: 'aging-liver-ois-2026',
         category: 'Aging & Longevity',
-        visualType: 'aging_immune',
-        visualLabel: 'OIS Clearance & Spp1+ Niche',
         journal: 'Nature Aging',
         date: 'November 2026',
         yearOrder: 202611,
@@ -1071,8 +1039,8 @@
       {
         id: 'alphafold2-2021',
         category: 'Drug Discovery',
-        visualType: 'structure',
-        visualLabel: 'Sequence &rarr; 3D Proteome Fold',
+        figure: 'images/alphafold2-fig1.png',
+        figureCaption: 'Fig. 1: Evoformer + Structure Module architecture (Jumper et al., Nature)',
         journal: 'Nature',
         date: 'July 2021',
         yearOrder: 202107,
@@ -1090,8 +1058,6 @@
       {
         id: 'diffdock-2023',
         category: 'Drug Discovery',
-        visualType: 'docking',
-        visualLabel: 'Generative Diffusion Docking',
         journal: 'ICLR / Computational Structural Biology',
         date: 'February 2023',
         yearOrder: 202302,
@@ -1109,8 +1075,6 @@
       {
         id: 'alphafold3-2024',
         category: 'Drug Discovery',
-        visualType: 'docking',
-        visualLabel: 'Joint Protein–Ligand Complex',
         journal: 'Nature',
         date: 'May 2024',
         yearOrder: 202405,
@@ -1128,8 +1092,6 @@
       {
         id: 'esm3-2024',
         category: 'Drug Discovery',
-        visualType: 'structure',
-        visualLabel: 'Sequence + Structure + Function',
         journal: 'Science',
         date: 'July 2024',
         yearOrder: 202407,
@@ -1147,8 +1109,6 @@
       {
         id: 'boltz1-2024',
         category: 'Drug Discovery',
-        visualType: 'docking',
-        visualLabel: 'Open-Source Complex Modeling',
         journal: 'bioRxiv / Open Structural Biology',
         date: 'November 2024',
         yearOrder: 202411,
@@ -1166,8 +1126,6 @@
       {
         id: 'evo2-2025',
         category: 'Drug Discovery',
-        visualType: 'genome',
-        visualLabel: '1M-Base Genome Context Window',
         journal: 'bioRxiv / Arc Institute',
         date: 'February 2025',
         yearOrder: 202502,
@@ -1185,8 +1143,6 @@
       {
         id: 'txgemma-2025',
         category: 'Drug Discovery',
-        visualType: 'pipeline',
-        visualLabel: '66 TDC Therapeutic Tasks',
         journal: 'arXiv / Google Research',
         date: 'April 2025',
         yearOrder: 202504,
@@ -1204,8 +1160,6 @@
       {
         id: 'virtual-lab-nanobodies-2025',
         category: 'Drug Discovery',
-        visualType: 'structure',
-        visualLabel: 'Closed-Loop Nanobody Design',
         journal: 'Nature',
         date: 'July 2025',
         yearOrder: 202507,
@@ -1223,8 +1177,6 @@
       {
         id: 'nrdd-target-id-2026',
         category: 'Drug Discovery',
-        visualType: 'pipeline',
-        visualLabel: 'Genomics &rarr; Clinical Target Triage',
         journal: 'Nature Reviews Drug Discovery',
         date: 'April 2026',
         yearOrder: 202604,
@@ -1242,8 +1194,6 @@
       {
         id: 'rentosertib-clocks-2026',
         category: 'Drug Discovery',
-        visualType: 'pipeline',
-        visualLabel: 'Phase 2a IPF Clinical Readout',
         journal: 'Nature Biotechnology',
         date: 'September 2026',
         yearOrder: 202609,
@@ -1291,145 +1241,19 @@
       return 'text-indigo-900';
     }
 
-    // Crisp, domain-matched biological figure headers for every paper card
-    function getCardVisualBanner(art) {
-      const schemes = {
-        'Oncology': {
-          bg: 'from-teal-950 via-slate-900 to-teal-900',
-          stroke: '#2DD4BF',
-          accent: '#5EEAD4',
-          pill: 'bg-teal-500/20 text-teal-200 border-teal-400/30',
-        },
-        'Aging & Longevity': {
-          bg: 'from-slate-900 via-amber-950/90 to-slate-900',
-          stroke: '#FBBF24',
-          accent: '#FDE68A',
-          pill: 'bg-amber-500/20 text-amber-200 border-amber-400/30',
-        },
-        'Drug Discovery': {
-          bg: 'from-indigo-950 via-slate-900 to-indigo-900',
-          stroke: '#818CF8',
-          accent: '#C7D2FE',
-          pill: 'bg-indigo-500/20 text-indigo-200 border-indigo-400/30',
-        },
-      };
-      const s = schemes[art.category] || schemes['Oncology'];
-
-      const svgs = {
-        histology: `<svg viewBox="0 0 280 56" class="w-full h-14 opacity-90" fill="none">
-          <rect x="12" y="10" width="36" height="36" rx="4" stroke="${s.stroke}" stroke-width="1.4" fill="${s.stroke}" fill-opacity="0.12"/>
-          <rect x="20" y="18" width="12" height="12" rx="2" fill="${s.accent}" fill-opacity="0.7"/>
-          <path d="M56 28H84" stroke="${s.accent}" stroke-width="1.5" stroke-dasharray="3 2"/>
-          <circle cx="106" cy="28" r="14" stroke="${s.stroke}" stroke-width="1.4" fill="${s.stroke}" fill-opacity="0.15"/>
-          <circle cx="106" cy="28" r="6" fill="${s.accent}"/>
-          <path d="M128 28H156" stroke="${s.accent}" stroke-width="1.5"/>
-          <rect x="164" y="14" width="104" height="28" rx="6" stroke="${s.stroke}" stroke-width="1.2" fill="#0F172A" fill-opacity="0.6"/>
-          <line x1="176" y1="24" x2="246" y2="24" stroke="${s.accent}" stroke-width="2" stroke-linecap="round"/>
-          <line x1="176" y1="32" x2="224" y2="32" stroke="${s.stroke}" stroke-width="2" stroke-linecap="round"/>
-        </svg>`,
-        multimodal: `<svg viewBox="0 0 280 56" class="w-full h-14 opacity-90" fill="none">
-          <rect x="14" y="10" width="34" height="16" rx="3" stroke="${s.stroke}" stroke-width="1.3"/>
-          <rect x="14" y="30" width="34" height="16" rx="3" stroke="${s.accent}" stroke-width="1.3"/>
-          <path d="M52 18L86 28L52 38" stroke="${s.accent}" stroke-width="1.4"/>
-          <polygon points="104,12 122,28 104,44 86,28" stroke="${s.stroke}" stroke-width="1.5" fill="${s.stroke}" fill-opacity="0.2"/>
-          <path d="M126 28H162" stroke="${s.accent}" stroke-width="1.5"/>
-          <path d="M170 38C188 38 198 16 220 16C242 16 250 32 266 22" stroke="${s.accent}" stroke-width="2" stroke-linecap="round"/>
-        </svg>`,
-        singlecell: `<svg viewBox="0 0 280 56" class="w-full h-14 opacity-90" fill="none">
-          <circle cx="34" cy="22" r="5" fill="${s.accent}"/><circle cx="48" cy="34" r="4" fill="${s.stroke}"/>
-          <circle cx="26" cy="36" r="3.5" fill="${s.stroke}"/><circle cx="54" cy="18" r="3" fill="${s.accent}"/>
-          <path d="M68 28H98" stroke="${s.accent}" stroke-width="1.5" stroke-dasharray="3 2"/>
-          <rect x="106" y="14" width="52" height="28" rx="5" stroke="${s.stroke}" stroke-width="1.4" fill="${s.stroke}" fill-opacity="0.15"/>
-          <circle cx="122" cy="28" r="3" fill="${s.accent}"/><circle cx="132" cy="22" r="3" fill="${s.accent}"/><circle cx="142" cy="33" r="3" fill="${s.accent}"/>
-          <line x1="122" y1="28" x2="132" y2="22" stroke="${s.accent}" stroke-width="1.2"/>
-          <line x1="132" y1="22" x2="142" y2="33" stroke="${s.accent}" stroke-width="1.2"/>
-          <path d="M166 28H196" stroke="${s.accent}" stroke-width="1.5"/>
-          <circle cx="222" cy="28" r="13" stroke="${s.accent}" stroke-width="1.5" fill="${s.accent}" fill-opacity="0.2"/>
-          <circle cx="246" cy="22" r="7" stroke="${s.stroke}" stroke-width="1.3"/>
-        </svg>`,
-        spatial: `<svg viewBox="0 0 280 56" class="w-full h-14 opacity-90" fill="none">
-          <circle cx="42" cy="28" r="18" stroke="${s.stroke}" stroke-width="1.4" stroke-dasharray="3 2" fill="${s.stroke}" fill-opacity="0.1"/>
-          <circle cx="42" cy="28" r="8" fill="${s.accent}" fill-opacity="0.8"/>
-          <circle cx="18" cy="18" r="3.5" fill="#F8FAFC"/><circle cx="16" cy="36" r="3.5" fill="#F8FAFC"/>
-          <path d="M70 28H106" stroke="${s.accent}" stroke-width="1.5"/>
-          <circle cx="132" cy="20" r="4" fill="${s.accent}"/><circle cx="152" cy="18" r="4" fill="${s.stroke}"/>
-          <circle cx="144" cy="38" r="4" fill="${s.accent}"/><circle cx="124" cy="36" r="4" fill="${s.stroke}"/>
-          <line x1="132" y1="20" x2="152" y2="18" stroke="${s.accent}" stroke-width="1.2"/>
-          <line x1="132" y1="20" x2="144" y2="38" stroke="${s.accent}" stroke-width="1.2"/>
-          <line x1="124" y1="36" x2="144" y2="38" stroke="${s.stroke}" stroke-width="1.2"/>
-          <path d="M170 28H204" stroke="${s.accent}" stroke-width="1.5"/>
-          <rect x="212" y="14" width="54" height="28" rx="5" stroke="${s.accent}" stroke-width="1.4" fill="${s.accent}" fill-opacity="0.15"/>
-          <circle cx="239" cy="28" r="6" fill="${s.accent}"/>
-        </svg>`,
-        aging_immune: `<svg viewBox="0 0 280 56" class="w-full h-14 opacity-90" fill="none">
-          <circle cx="34" cy="28" r="14" stroke="${s.stroke}" stroke-width="1.5" fill="${s.stroke}" fill-opacity="0.15"/>
-          <circle cx="34" cy="28" r="5" fill="${s.accent}"/>
-          <path d="M56 28H92" stroke="${s.accent}" stroke-width="1.5" stroke-dasharray="3 2"/>
-          <circle cx="116" cy="28" r="15" stroke="${s.accent}" stroke-width="1.5" fill="${s.accent}" fill-opacity="0.2"/>
-          <circle cx="144" cy="20" r="6" fill="${s.stroke}"/><circle cx="146" cy="36" r="5" fill="${s.stroke}"/>
-          <path d="M164 28H200" stroke="${s.accent}" stroke-width="1.5"/>
-          <path d="M210 36L228 24L244 30L264 16" stroke="${s.accent}" stroke-width="2" stroke-linecap="round"/>
-        </svg>`,
-        aging_clock: `<svg viewBox="0 0 280 56" class="w-full h-14 opacity-90" fill="none">
-          <circle cx="38" cy="28" r="16" stroke="${s.accent}" stroke-width="1.5" fill="${s.stroke}" fill-opacity="0.15"/>
-          <path d="M38 18V28L45 33" stroke="${s.accent}" stroke-width="1.8" stroke-linecap="round"/>
-          <path d="M64 28H98" stroke="${s.accent}" stroke-width="1.5"/>
-          <rect x="106" y="16" width="12" height="24" rx="2" fill="${s.stroke}"/>
-          <rect x="124" y="12" width="12" height="28" rx="2" fill="${s.accent}"/>
-          <rect x="142" y="20" width="12" height="20" rx="2" fill="${s.stroke}"/>
-          <path d="M166 28H200" stroke="${s.accent}" stroke-width="1.5"/>
-          <path d="M210 38C226 36 238 20 264 16" stroke="${s.accent}" stroke-width="2" stroke-linecap="round"/>
-        </svg>`,
-        aging_wave: `<svg viewBox="0 0 280 56" class="w-full h-14 opacity-90" fill="none">
-          <path d="M16 38H74C86 38 92 18 106 18C120 18 128 34 146 34C164 34 172 14 192 14C212 14 226 28 264 26" stroke="${s.accent}" stroke-width="2.2" stroke-linecap="round"/>
-          <circle cx="106" cy="18" r="4" fill="#F8FAFC"/>
-          <circle cx="192" cy="14" r="4" fill="#F8FAFC"/>
-        </svg>`,
-        structure: `<svg viewBox="0 0 280 56" class="w-full h-14 opacity-90" fill="none">
-          <path d="M20 20C34 10 46 46 60 28C74 10 86 46 100 28" stroke="${s.accent}" stroke-width="2.2" stroke-linecap="round"/>
-          <path d="M114 28H148" stroke="${s.stroke}" stroke-width="1.5" stroke-dasharray="3 2"/>
-          <polygon points="178,12 202,22 196,44 166,42 158,22" stroke="${s.accent}" stroke-width="1.6" fill="${s.stroke}" fill-opacity="0.22"/>
-          <circle cx="178" cy="28" r="5" fill="${s.accent}"/>
-          <path d="M212 28H240" stroke="${s.stroke}" stroke-width="1.5"/>
-          <circle cx="254" cy="28" r="9" stroke="${s.accent}" stroke-width="1.6"/>
-        </svg>`,
-        docking: `<svg viewBox="0 0 280 56" class="w-full h-14 opacity-90" fill="none">
-          <path d="M24 14C44 14 48 42 24 42" stroke="${s.stroke}" stroke-width="2.2" stroke-linecap="round"/>
-          <polygon points="54,22 66,28 54,34 44,28" fill="${s.accent}"/>
-          <path d="M78 28H116" stroke="${s.accent}" stroke-width="1.5" stroke-dasharray="3 2"/>
-          <circle cx="148" cy="28" r="16" stroke="${s.stroke}" stroke-width="1.5" fill="${s.stroke}" fill-opacity="0.16"/>
-          <polygon points="148,20 156,28 148,36 140,28" fill="${s.accent}"/>
-          <path d="M174 28H210" stroke="${s.accent}" stroke-width="1.5"/>
-          <rect x="218" y="16" width="46" height="24" rx="5" stroke="${s.accent}" stroke-width="1.4" fill="${s.accent}" fill-opacity="0.15"/>
-        </svg>`,
-        genome: `<svg viewBox="0 0 280 56" class="w-full h-14 opacity-90" fill="none">
-          <path d="M18 18C38 18 44 38 64 38C84 38 90 18 110 18" stroke="${s.accent}" stroke-width="2"/>
-          <path d="M18 38C38 38 44 18 64 18C84 18 90 38 110 38" stroke="${s.stroke}" stroke-width="2"/>
-          <path d="M126 28H164" stroke="${s.accent}" stroke-width="1.5"/>
-          <rect x="174" y="14" width="90" height="28" rx="5" stroke="${s.stroke}" stroke-width="1.4" fill="${s.stroke}" fill-opacity="0.16"/>
-          <circle cx="218" cy="28" r="5" fill="${s.accent}"/>
-        </svg>`,
-        pipeline: `<svg viewBox="0 0 280 56" class="w-full h-14 opacity-90" fill="none">
-          <rect x="16" y="16" width="48" height="24" rx="5" stroke="${s.stroke}" stroke-width="1.4" fill="${s.stroke}" fill-opacity="0.15"/>
-          <path d="M68 28H102" stroke="${s.accent}" stroke-width="1.5"/>
-          <rect x="106" y="14" width="64" height="28" rx="6" stroke="${s.accent}" stroke-width="1.5" fill="${s.accent}" fill-opacity="0.2"/>
-          <path d="M174 28H208" stroke="${s.accent}" stroke-width="1.5"/>
-          <circle cx="236" cy="28" r="14" stroke="${s.stroke}" stroke-width="1.5" fill="${s.stroke}" fill-opacity="0.15"/>
-          <path d="M230 28L235 33L244 23" stroke="${s.accent}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>`
-      };
-
-      const graphic = svgs[art.visualType] || svgs.pipeline;
-
+    // Renders ONLY real paper figures when present; hides cleanly if file is not yet uploaded
+    function getCardFigureBlock(art) {
+      if (!art.figure) return '';
       return `
-        <div class="relative bg-gradient-to-r ${s.bg} px-4 pt-3 pb-2 border-b border-slate-200 overflow-hidden">
-          <div class="flex items-center justify-between gap-2 mb-1">
-            <span class="px-2 py-0.5 rounded text-[10px] font-mono font-semibold border ${s.pill}">
-              ${art.visualLabel}
-            </span>
-            <span class="font-mono text-[10px] text-slate-300">${art.date}</span>
-          </div>
-          ${graphic}
+        <div class="relative bg-slate-100 border-b border-slate-200 overflow-hidden group">
+          <img
+            src="${art.figure}"
+            alt="${art.title}"
+            loading="lazy"
+            onerror="this.parentElement.style.display='none'"
+            class="w-full h-44 object-cover object-top transition-transform duration-300 group-hover:scale-[1.03]"
+          />
+          ${art.figureCaption ? `<p class="px-3.5 py-1.5 bg-slate-900/90 text-[10.5px] font-mono text-slate-100 truncate">${art.figureCaption}</p>` : ''}
         </div>
       `;
     }
@@ -1474,17 +1298,18 @@
 
         card.innerHTML = `
           <div>
-            ${getCardVisualBanner(art)}
+            ${getCardFigureBlock(art)}
             <div class="p-6 pb-4">
               <div class="flex items-center justify-between gap-2 mb-3">
                 <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold border ${getCategoryBadgeClass(art.category)}">
                   ${art.category}
                 </span>
-                <span class="text-xs font-semibold text-slate-600 italic truncate">${art.journal}</span>
+                <span class="font-mono text-xs font-medium text-slate-600">${art.date}</span>
               </div>
-              <h3 class="font-serif text-[1.32rem] font-semibold text-slate-950 leading-snug mb-2.5">
+              <h3 class="font-serif text-[1.32rem] font-semibold text-slate-950 leading-snug mb-1.5">
                 ${art.title}
               </h3>
+              <p class="text-xs font-semibold text-slate-600 italic mb-3">${art.journal}</p>
               <p class="text-[14.5px] text-slate-800 leading-relaxed">
                 ${art.summary}
               </p>
@@ -1590,6 +1415,22 @@
       document.getElementById('modal-category').className = `px-2.5 py-0.5 rounded-full text-xs font-semibold border ${getCategoryBadgeClass(art.category)}`;
       document.getElementById('modal-meta').textContent = `${art.journal} • ${art.date}`;
       document.getElementById('modal-title').textContent = art.title;
+
+      const figWrap = document.getElementById('modal-figure-wrap');
+      const figImg = document.getElementById('modal-figure-img');
+      const figCap = document.getElementById('modal-figure-caption');
+      if (art.figure) {
+        figWrap.classList.remove('hidden');
+        figImg.src = art.figure;
+        figImg.alt = art.title;
+        figImg.onerror = () => figWrap.classList.add('hidden');
+        figCap.textContent = art.figureCaption || '';
+        figCap.style.display = art.figureCaption ? 'block' : 'none';
+      } else {
+        figWrap.classList.add('hidden');
+        figImg.src = '';
+      }
+
       document.getElementById('modal-biology').textContent = art.whyBiologyMatters;
       document.getElementById('modal-dataset').textContent = `Dataset: ${art.dataset}`;
       document.getElementById('modal-link').href = art.url;
