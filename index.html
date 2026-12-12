@@ -163,42 +163,37 @@
       <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-6">
         <div id="filter-tabs" class="flex flex-wrap gap-2">
           <button data-category="All" class="filter-btn px-4 py-1.5 rounded-full text-sm font-medium bg-slate-900 text-white transition-colors">
-            All Topics (30)
+            All Topics
           </button>
           <button data-category="Oncology" class="filter-btn px-4 py-1.5 rounded-full text-sm font-medium bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 transition-colors">
-            Oncology (10)
+            Oncology
           </button>
           <button data-category="Aging & Longevity" class="filter-btn px-4 py-1.5 rounded-full text-sm font-medium bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 transition-colors">
-            Aging &amp; Longevity (10)
+            Aging &amp; Longevity
           </button>
           <button data-category="Drug Discovery" class="filter-btn px-4 py-1.5 rounded-full text-sm font-medium bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 transition-colors">
-            Drug Discovery (10)
+            Drug Discovery
           </button>
         </div>
 
         <!-- Horizontal Timeline Controls -->
-        <div class="flex items-center justify-between sm:justify-end gap-3">
-          <span id="timeline-status" class="font-mono text-xs text-slate-500">
-            Older &rarr; Newer &middot; 1 of 30
-          </span>
-          <div class="inline-flex items-center gap-1.5">
-            <button
-              id="scroll-left-btn"
-              type="button"
-              aria-label="Scroll toward older papers"
-              class="px-3 py-1.5 rounded-lg bg-white border border-slate-200 hover:border-slate-900 text-xs font-medium text-slate-700 hover:text-slate-950 transition-colors shadow-sm disabled:opacity-40"
-            >
-              &larr; Older
-            </button>
-            <button
-              id="scroll-right-btn"
-              type="button"
-              aria-label="Scroll toward newer papers"
-              class="px-3 py-1.5 rounded-lg bg-white border border-slate-200 hover:border-slate-900 text-xs font-medium text-slate-700 hover:text-slate-950 transition-colors shadow-sm disabled:opacity-40"
-            >
-              Newer &rarr;
-            </button>
-          </div>
+        <div class="flex items-center justify-end gap-1.5">
+          <button
+            id="scroll-left-btn"
+            type="button"
+            aria-label="Scroll toward older papers"
+            class="px-3 py-1.5 rounded-lg bg-white border border-slate-200 hover:border-slate-900 text-xs font-medium text-slate-700 hover:text-slate-950 transition-colors shadow-sm disabled:opacity-40"
+          >
+            &larr; Older
+          </button>
+          <button
+            id="scroll-right-btn"
+            type="button"
+            aria-label="Scroll toward newer papers"
+            class="px-3 py-1.5 rounded-lg bg-white border border-slate-200 hover:border-slate-900 text-xs font-medium text-slate-700 hover:text-slate-950 transition-colors shadow-sm disabled:opacity-40"
+          >
+            Newer &rarr;
+          </button>
         </div>
       </div>
 
@@ -382,7 +377,17 @@
           </div>
 
           <div class="lg:col-span-7 bg-slate-900/85 border border-slate-800 rounded-xl p-6">
-            <form id="pitch-form" class="space-y-4">
+            <iframe name="pitch-hidden-frame" id="pitch-hidden-frame" class="hidden" title="Form submission target"></iframe>
+            <form
+              id="pitch-form"
+              action="https://formsubmit.co/priyanka.res.in@gmail.com"
+              method="POST"
+              target="pitch-hidden-frame"
+              class="space-y-4"
+            >
+              <input type="hidden" name="_subject" id="pitch-subject" value="BioAI Commons Contributor Pitch" />
+              <input type="hidden" name="_captcha" value="false" />
+              <input type="hidden" name="_template" value="table" />
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                   <label for="pitch-name" class="block text-xs font-medium text-slate-300 mb-1.5">Your Name *</label>
@@ -1069,7 +1074,6 @@
     const grid = document.getElementById('articles-grid');
     const noResults = document.getElementById('no-results');
     const searchInput = document.getElementById('search-input');
-    const timelineStatus = document.getElementById('timeline-status');
     const scrollLeftBtn = document.getElementById('scroll-left-btn');
     const scrollRightBtn = document.getElementById('scroll-right-btn');
 
@@ -1081,7 +1085,6 @@
 
     function updateTimelineIndicator(totalCount) {
       if (totalCount === 0) {
-        timelineStatus.textContent = '0 digests';
         scrollLeftBtn.disabled = true;
         scrollRightBtn.disabled = true;
         return;
@@ -1089,10 +1092,6 @@
       const maxScroll = grid.scrollWidth - grid.clientWidth;
       scrollLeftBtn.disabled = grid.scrollLeft <= 8;
       scrollRightBtn.disabled = maxScroll <= 8 || grid.scrollLeft >= maxScroll - 8;
-
-      const cardWidth = 360;
-      const approxIndex = Math.min(totalCount, Math.max(1, Math.round(grid.scrollLeft / cardWidth) + 1));
-      timelineStatus.innerHTML = `Older &rarr; Newer &middot; ${approxIndex} of ${totalCount}`;
     }
 
     function renderArticles() {
@@ -1256,48 +1255,32 @@
     });
 
         // =========================================================================
-    // 4B. CONTRIBUTOR PITCH FORM (Delivers to priyanka.res.in@gmail.com)
+    // 4B. CONTRIBUTOR PITCH FORM (Standard POST via hidden iframe + email link)
     // =========================================================================
     (function initPitchForm() {
       const form = document.getElementById('pitch-form');
       const statusEl = document.getElementById('pitch-status');
       const submitBtn = document.getElementById('pitch-submit-btn');
+      const subjectInput = document.getElementById('pitch-subject');
       if (!form) return;
 
-      form.addEventListener('submit', async (e) => {
-        e.preventDefault();
-        const data = Object.fromEntries(new FormData(form).entries());
-        data._subject = `BioAI Commons Pitch (${data.interest}) — ${data.name}`;
+      form.addEventListener('submit', () => {
+        const name = (document.getElementById('pitch-name').value || '').trim();
+        const interest = (document.getElementById('pitch-interest').value || '').trim();
+        if (subjectInput) {
+          subjectInput.value = `BioAI Commons Pitch (${interest}) — ${name}`;
+        }
 
         submitBtn.disabled = true;
         submitBtn.textContent = 'Sending...';
-        statusEl.className = 'text-xs text-slate-300';
-        statusEl.textContent = '';
 
-        try {
-          const res = await fetch('https://formsubmit.co/ajax/priyanka.res.in@gmail.com', {
-            method: 'POST',
-            headers: {
-              'Content-Type': 'application/json',
-              'Accept': 'application/json',
-            },
-            body: JSON.stringify(data),
-          });
-          const result = await res.json();
-          if (res.ok && (result.success === 'true' || result.success === true)) {
-            form.reset();
-            statusEl.className = 'text-xs text-teal-300 font-medium';
-            statusEl.textContent = 'Pitch sent to your inbox.';
-          } else {
-            throw new Error(result.message || 'Submission failed');
-          }
-        } catch (err) {
-          statusEl.className = 'text-xs text-amber-300';
-          statusEl.textContent = 'Could not send automatically—email priyanka.res.in@gmail.com with your topic.';
-        } finally {
+        setTimeout(() => {
+          form.reset();
           submitBtn.disabled = false;
           submitBtn.textContent = 'Send Pitch';
-        }
+          statusEl.className = 'text-xs text-teal-300 font-medium';
+          statusEl.innerHTML = 'Pitch submitted! (If this is your first submission, check your inbox once to confirm activation.)';
+        }, 900);
       });
     })();
 
