@@ -139,11 +139,7 @@
     <section id="digests" class="scroll-mt-24">
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
         <div>
-          <p class="font-mono text-xs font-semibold uppercase tracking-wider text-teal-800 mb-1">Curated Research Archive</p>
           <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-slate-950 tracking-tight">Paper Digests</h2>
-          <p class="text-sm sm:text-base text-slate-700 mt-1">
-            Chronological milestones from foundational models to recent translational studies. Click any card for the full biological breakdown.
-          </p>
         </div>
 
         <!-- Search Input -->
@@ -219,7 +215,6 @@
     <section id="benchmarks" class="scroll-mt-24">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
         <div>
-          <p class="font-mono text-xs font-semibold uppercase tracking-wider text-teal-800 mb-1">Evaluation &amp; Translation</p>
           <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-slate-950 tracking-tight">AI Benchmarks &amp; Applied Tools</h2>
           <p class="text-sm sm:text-base text-slate-700 mt-1">
             Established biological yardsticks testing where AI models succeed and where they still fail.
@@ -403,7 +398,6 @@
     <!-- Section 3: Methods Explainers (Anchored Directly to Featured Papers) -->
     <section id="methods" class="scroll-mt-24">
       <div class="mb-8">
-        <p class="font-mono text-xs font-semibold uppercase tracking-wider text-teal-800 mb-1">Assay &amp; Data Context</p>
         <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-slate-950 tracking-tight">How to Read These Studies: Core Methods</h2>
         <p class="text-sm sm:text-base text-slate-700 mt-1 max-w-3xl">
           Understanding the underlying experimental data explains why an AI model succeeds—and which biological artifacts can mislead it. Click any linked study below to open its digest.
@@ -680,7 +674,7 @@
         <div class="mt-6 pt-5 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-600">
           <span id="modal-dataset" class="font-mono font-medium"></span>
           <a id="modal-link" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-teal-800 hover:text-teal-950 font-semibold underline underline-offset-2">
-            Read Original Paper &nearr;
+            Original Paper &nearr;
           </a>
         </div>
       </div>
@@ -697,7 +691,7 @@
       {
         id: 'clam-pathology-2021',
         category: 'Oncology',
-        figure: 'images/clam-fig1.png',
+        figure: 'https://media.springernature.com/lw685/springer-static/image/art%3A10.1038%2Fs41551-020-00682-w/MediaObjects/41551_2020_682_Fig1_HTML.png',
         figureCaption: 'Fig. 1: Weakly supervised whole-slide attention heatmap (Lu et al., Nat. Biomed. Eng.)',
         journal: 'Nature Biomedical Engineering',
         date: 'March 2021',
@@ -1039,7 +1033,7 @@
       {
         id: 'alphafold2-2021',
         category: 'Drug Discovery',
-        figure: 'images/alphafold2-fig1.png',
+        figure: 'https://media.springernature.com/lw685/springer-static/image/art%3A10.1038%2Fs41586-021-03819-2/MediaObjects/41586_2021_3819_Fig1_HTML.png',
         figureCaption: 'Fig. 1: Evoformer + Structure Module architecture (Jumper et al., Nature)',
         journal: 'Nature',
         date: 'July 2021',
@@ -1241,17 +1235,17 @@
       return 'text-indigo-900';
     }
 
-    // Renders ONLY real paper figures when present; hides cleanly if file is not yet uploaded
+    // Renders ONLY real paper figures when present; hides cleanly if unavailable
     function getCardFigureBlock(art) {
       if (!art.figure) return '';
       return `
-        <div class="relative bg-slate-100 border-b border-slate-200 overflow-hidden group">
+        <div class="relative bg-white border-b border-slate-200 overflow-hidden group">
           <img
             src="${art.figure}"
             alt="${art.title}"
             loading="lazy"
             onerror="this.parentElement.style.display='none'"
-            class="w-full h-44 object-cover object-top transition-transform duration-300 group-hover:scale-[1.03]"
+            class="w-full h-44 object-contain bg-white p-2 transition-transform duration-300 group-hover:scale-[1.03]"
           />
           ${art.figureCaption ? `<p class="px-3.5 py-1.5 bg-slate-900/90 text-[10.5px] font-mono text-slate-100 truncate">${art.figureCaption}</p>` : ''}
         </div>
@@ -1324,8 +1318,7 @@
                 ${art.whyBiologyMatters}
               </p>
             </div>
-            <div class="flex items-center justify-between pt-1 text-xs font-semibold">
-              <span class="text-slate-700 hover:text-slate-950">Read full digest &rarr;</span>
+            <div class="flex items-center justify-end pt-1 text-xs font-semibold">
               <a href="${art.url}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="text-teal-800 hover:text-teal-950 underline underline-offset-2">
                 Original Paper &nearr;
               </a>
