@@ -7,7 +7,7 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,500&display=swap" rel="stylesheet" />
   <script>
     tailwind.config = {
       theme: {
@@ -24,45 +24,47 @@
   <style>
     body {
       background-color: #FAF9F6;
-      color: #1E293B;
+      color: #0F172A;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
     }
     .card-hover {
       transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
     }
     .card-hover:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 12px 24px -10px rgba(15, 23, 42, 0.1);
-      border-color: #CBD5E1;
+      transform: translateY(-3px);
+      box-shadow: 0 16px 32px -12px rgba(15, 23, 42, 0.14);
+      border-color: #94A3B8;
     }
     .timeline-rail {
       scrollbar-width: thin;
-      scrollbar-color: #94A3B8 #F1F5F9;
+      scrollbar-color: #64748B #E2E8F0;
     }
     .timeline-rail::-webkit-scrollbar {
       height: 8px;
     }
     .timeline-rail::-webkit-scrollbar-track {
-      background: #F1F5F9;
+      background: #E2E8F0;
       border-radius: 9999px;
     }
     .timeline-rail::-webkit-scrollbar-thumb {
-      background: #94A3B8;
+      background: #64748B;
       border-radius: 9999px;
     }
     .timeline-rail::-webkit-scrollbar-thumb:hover {
-      background: #475569;
+      background: #334155;
     }
   </style>
 </head>
-<body class="font-sans antialiased selection:bg-teal-100 selection:text-teal-900">
+<body class="font-sans antialiased selection:bg-teal-100 selection:text-teal-950">
 
   <!-- Top Navigation -->
-  <header class="sticky top-0 z-40 bg-[#070B14]/90 backdrop-blur-md border-b border-slate-800/80">
+  <header class="sticky top-0 z-40 bg-[#070B14]/95 backdrop-blur-md border-b border-slate-800">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
       <!-- Editorial Monogram Logo -->
       <a href="#" class="flex items-center gap-3 group">
         <svg width="36" height="36" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" class="shrink-0">
-          <rect x="1" y="1" width="38" height="38" rx="8" fill="#1E293B" stroke="#334155" stroke-width="1.5" />
+          <rect x="1" y="1" width="38" height="38" rx="8" fill="#1E293B" stroke="#475569" stroke-width="1.5" />
           <text x="20" y="24.5" text-anchor="middle" fill="#F8FAFC" font-family="Newsreader, Georgia, serif" font-size="13.5" font-weight="600" letter-spacing="0.4">B·AI</text>
         </svg>
         <span class="font-serif text-xl font-semibold tracking-tight text-white group-hover:text-teal-300 transition-colors">
@@ -71,16 +73,16 @@
       </a>
 
       <!-- Navigation Links -->
-      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-300">
-        <a href="#digests" class="hover:text-white transition-colors">Paper Digests</a>
-        <a href="#benchmarks" class="hover:text-white transition-colors">Benchmarks &amp; Tools</a>
-        <a href="#methods" class="hover:text-white transition-colors">Methods</a>
-        <a href="#contributors" class="hover:text-white transition-colors">Contributors</a>
-        <a href="#about" class="hover:text-white transition-colors">About</a>
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-200">
+        <a href="#digests" class="hover:text-teal-300 transition-colors">Paper Digests</a>
+        <a href="#benchmarks" class="hover:text-teal-300 transition-colors">Benchmarks &amp; Tools</a>
+        <a href="#methods" class="hover:text-teal-300 transition-colors">Methods</a>
+        <a href="#contributors" class="hover:text-teal-300 transition-colors">Contributors</a>
+        <a href="#about" class="hover:text-teal-300 transition-colors">About</a>
       </nav>
 
       <!-- Mobile Menu Button -->
-      <button id="mobile-menu-btn" class="md:hidden text-slate-300 hover:text-white p-2" aria-label="Toggle Menu">
+      <button id="mobile-menu-btn" class="md:hidden text-slate-200 hover:text-white p-2" aria-label="Toggle Menu">
         <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
         </svg>
@@ -88,43 +90,41 @@
     </div>
 
     <!-- Mobile Dropdown -->
-    <div id="mobile-menu" class="hidden md:hidden bg-[#070B14] border-b border-slate-800 px-4 pt-2 pb-4 space-y-2 text-sm text-slate-300">
-      <a href="#digests" class="block py-1.5 hover:text-white">Paper Digests</a>
-      <a href="#benchmarks" class="block py-1.5 hover:text-white">Benchmarks &amp; Tools</a>
-      <a href="#methods" class="block py-1.5 hover:text-white">Methods</a>
-      <a href="#contributors" class="block py-1.5 hover:text-white">Contributors</a>
-      <a href="#about" class="block py-1.5 hover:text-white">About</a>
+    <div id="mobile-menu" class="hidden md:hidden bg-[#070B14] border-b border-slate-800 px-4 pt-2 pb-4 space-y-2 text-sm text-slate-200">
+      <a href="#digests" class="block py-1.5 hover:text-teal-300">Paper Digests</a>
+      <a href="#benchmarks" class="block py-1.5 hover:text-teal-300">Benchmarks &amp; Tools</a>
+      <a href="#methods" class="block py-1.5 hover:text-teal-300">Methods</a>
+      <a href="#contributors" class="block py-1.5 hover:text-teal-300">Contributors</a>
+      <a href="#about" class="block py-1.5 hover:text-teal-300">About</a>
     </div>
   </header>
 
   <!-- Interactive Cosmic Ribbon Hero Section -->
-  <section id="hero-section" class="relative overflow-hidden bg-[#070B14] text-white border-b border-slate-800/90">
-    <!-- Vibrant Interactive Particle Canvas -->
+  <section id="hero-section" class="relative overflow-hidden bg-[#070B14] text-white border-b border-slate-800">
     <canvas id="cosmic-ribbon-canvas" class="absolute inset-0 w-full h-full block cursor-crosshair"></canvas>
-    <!-- Smooth dark backdrop behind left text column; right side stays at 100% vibrancy -->
     <div class="absolute inset-0 pointer-events-none" style="background: linear-gradient(90deg, rgba(7,11,20,0.96) 0%, rgba(7,11,20,0.88) 42%, rgba(7,11,20,0.42) 64%, rgba(7,11,20,0) 84%);"></div>
 
     <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-28 pointer-events-none">
       <div class="max-w-2xl pointer-events-auto">
-        <p class="font-mono text-xs uppercase tracking-widest text-teal-300 mb-4">
+        <p class="font-mono text-xs font-semibold uppercase tracking-widest text-teal-300 mb-4">
           AI in Life Sciences Knowledge Hub
         </p>
-        <h1 class="font-serif text-4xl sm:text-5xl lg:text-[3.5rem] font-medium leading-[1.1] tracking-tight text-white mb-5" style="text-shadow: 0 2px 16px rgba(7,11,20,0.95);">
+        <h1 class="font-serif text-4xl sm:text-5xl lg:text-[3.5rem] font-semibold leading-[1.1] tracking-tight text-white mb-5" style="text-shadow: 0 2px 16px rgba(7,11,20,0.95);">
           The Biology-First Lens on AI in Life Sciences
         </h1>
-        <p class="text-base sm:text-lg text-slate-200 leading-relaxed mb-8" style="text-shadow: 0 1px 12px rgba(7,11,20,0.95);">
+        <p class="text-base sm:text-lg text-slate-100 leading-relaxed mb-8" style="text-shadow: 0 1px 12px rgba(7,11,20,0.95);">
           Curated research digests, public benchmark evaluations, and translational takeaways across Oncology, Aging &amp; Longevity, and Drug Discovery.
         </p>
 
         <!-- Quick Topic Jump Buttons -->
         <div class="flex flex-wrap items-center gap-3">
-          <button onclick="jumpToCategory('Oncology')" class="px-4 py-2 rounded-lg bg-slate-900/75 hover:bg-slate-800/90 backdrop-blur-md border border-slate-600/80 hover:border-teal-400 text-sm font-medium text-white transition-all">
+          <button onclick="jumpToCategory('Oncology')" class="px-4 py-2 rounded-lg bg-slate-900/80 hover:bg-slate-800 backdrop-blur-md border border-slate-600 hover:border-teal-400 text-sm font-medium text-white transition-all cursor-pointer">
             Oncology
           </button>
-          <button onclick="jumpToCategory('Aging & Longevity')" class="px-4 py-2 rounded-lg bg-slate-900/75 hover:bg-slate-800/90 backdrop-blur-md border border-slate-600/80 hover:border-teal-400 text-sm font-medium text-white transition-all">
+          <button onclick="jumpToCategory('Aging & Longevity')" class="px-4 py-2 rounded-lg bg-slate-900/80 hover:bg-slate-800 backdrop-blur-md border border-slate-600 hover:border-amber-400 text-sm font-medium text-white transition-all cursor-pointer">
             Aging &amp; Longevity
           </button>
-          <button onclick="jumpToCategory('Drug Discovery')" class="px-4 py-2 rounded-lg bg-slate-900/75 hover:bg-slate-800/90 backdrop-blur-md border border-slate-600/80 hover:border-teal-400 text-sm font-medium text-white transition-all">
+          <button onclick="jumpToCategory('Drug Discovery')" class="px-4 py-2 rounded-lg bg-slate-900/80 hover:bg-slate-800 backdrop-blur-md border border-slate-600 hover:border-indigo-400 text-sm font-medium text-white transition-all cursor-pointer">
             Drug Discovery
           </button>
         </div>
@@ -139,18 +139,22 @@
     <section id="digests" class="scroll-mt-24">
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
         <div>
-          <h2 class="font-serif text-3xl font-semibold text-slate-900">Paper Digests</h2>
+          <p class="font-mono text-xs font-semibold uppercase tracking-wider text-teal-800 mb-1">Curated Research Archive</p>
+          <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-slate-950 tracking-tight">Paper Digests</h2>
+          <p class="text-sm sm:text-base text-slate-700 mt-1">
+            Chronological milestones from foundational models to recent translational studies. Click any card for the full biological breakdown.
+          </p>
         </div>
 
         <!-- Search Input -->
-        <div class="relative w-full md:w-72">
+        <div class="relative w-full md:w-72 shrink-0">
           <input
             id="search-input"
             type="text"
             placeholder="Search papers, genes, models..."
-            class="w-full pl-9 pr-4 py-2 text-sm bg-white border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500/30 focus:border-teal-600"
+            class="w-full pl-9 pr-4 py-2.5 text-sm text-slate-900 bg-white border border-slate-300 rounded-lg placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-teal-600/30 focus:border-teal-700 shadow-sm"
           />
-          <svg class="w-4 h-4 text-slate-400 absolute left-3 top-2.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <svg class="w-4 h-4 text-slate-500 absolute left-3 top-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
           </svg>
         </div>
@@ -159,27 +163,28 @@
       <!-- Filter Tabs + Chronological Scroll Controls -->
       <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-6">
         <div id="filter-tabs" class="flex flex-wrap gap-2">
-          <button data-category="All" class="filter-btn px-4 py-1.5 rounded-full text-sm font-medium bg-slate-900 text-white transition-colors">
-            All Topics
+          <button data-category="All" class="filter-btn px-4 py-1.5 rounded-full text-sm font-semibold bg-slate-900 text-white transition-colors cursor-pointer">
+            All Topics (30)
           </button>
-          <button data-category="Oncology" class="filter-btn px-4 py-1.5 rounded-full text-sm font-medium bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 transition-colors">
-            Oncology
+          <button data-category="Oncology" class="filter-btn px-4 py-1.5 rounded-full text-sm font-medium bg-white border border-slate-300 text-slate-800 hover:bg-slate-100 transition-colors cursor-pointer">
+            Oncology (10)
           </button>
-          <button data-category="Aging & Longevity" class="filter-btn px-4 py-1.5 rounded-full text-sm font-medium bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 transition-colors">
-            Aging &amp; Longevity
+          <button data-category="Aging & Longevity" class="filter-btn px-4 py-1.5 rounded-full text-sm font-medium bg-white border border-slate-300 text-slate-800 hover:bg-slate-100 transition-colors cursor-pointer">
+            Aging &amp; Longevity (10)
           </button>
-          <button data-category="Drug Discovery" class="filter-btn px-4 py-1.5 rounded-full text-sm font-medium bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 transition-colors">
-            Drug Discovery
+          <button data-category="Drug Discovery" class="filter-btn px-4 py-1.5 rounded-full text-sm font-medium bg-white border border-slate-300 text-slate-800 hover:bg-slate-100 transition-colors cursor-pointer">
+            Drug Discovery (10)
           </button>
         </div>
 
         <!-- Horizontal Timeline Controls -->
-        <div class="flex items-center justify-end gap-1.5">
+        <div class="flex items-center justify-end gap-2">
+          <span class="text-xs font-mono font-medium text-slate-600 mr-1 hidden sm:inline">Timeline:</span>
           <button
             id="scroll-left-btn"
             type="button"
             aria-label="Scroll toward older papers"
-            class="px-3 py-1.5 rounded-lg bg-white border border-slate-200 hover:border-slate-900 text-xs font-medium text-slate-700 hover:text-slate-950 transition-colors shadow-sm disabled:opacity-40"
+            class="px-3.5 py-1.5 rounded-lg bg-white border border-slate-300 hover:border-slate-900 text-xs font-semibold text-slate-800 hover:text-slate-950 transition-colors shadow-sm disabled:opacity-40 cursor-pointer"
           >
             &larr; Older
           </button>
@@ -187,7 +192,7 @@
             id="scroll-right-btn"
             type="button"
             aria-label="Scroll toward newer papers"
-            class="px-3 py-1.5 rounded-lg bg-white border border-slate-200 hover:border-slate-900 text-xs font-medium text-slate-700 hover:text-slate-950 transition-colors shadow-sm disabled:opacity-40"
+            class="px-3.5 py-1.5 rounded-lg bg-white border border-slate-300 hover:border-slate-900 text-xs font-semibold text-slate-800 hover:text-slate-950 transition-colors shadow-sm disabled:opacity-40 cursor-pointer"
           >
             Newer &rarr;
           </button>
@@ -197,40 +202,47 @@
       <!-- Horizontal Scrollable Articles Rail -->
       <div
         id="articles-grid"
-        class="timeline-rail flex gap-6 overflow-x-auto pb-5 snap-x snap-mandatory scroll-smooth"
+        class="timeline-rail flex gap-6 overflow-x-auto pb-6 snap-x snap-mandatory scroll-smooth"
       >
         <!-- Populated dynamically by JavaScript -->
       </div>
 
-      <p id="no-results" class="hidden text-center text-slate-500 py-10 text-sm">
+      <p id="no-results" class="hidden text-center text-slate-700 font-medium py-10 text-sm bg-white rounded-xl border border-slate-200">
         No paper digests match your current search or filter.
       </p>
     </section>
+
+    <!-- Visual Divider -->
+    <div class="border-t border-slate-200/90"></div>
 
     <!-- Section 2: Split AI Benchmarks & Applied Tools -->
     <section id="benchmarks" class="scroll-mt-24">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
         <div>
-          <h2 class="font-serif text-3xl font-semibold text-slate-900">AI Benchmarks &amp; Applied Tools</h2>
+          <p class="font-mono text-xs font-semibold uppercase tracking-wider text-teal-800 mb-1">Evaluation &amp; Translation</p>
+          <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-slate-950 tracking-tight">AI Benchmarks &amp; Applied Tools</h2>
+          <p class="text-sm sm:text-base text-slate-700 mt-1">
+            Established biological yardsticks testing where AI models succeed and where they still fail.
+          </p>
         </div>
 
         <!-- Tab Switcher -->
-        <div class="inline-flex rounded-lg border border-slate-200 bg-white p-1 self-start">
-          <button id="tab-benchmarks" onclick="switchTrackerTab('benchmarks')" class="px-4 py-1.5 rounded-md text-sm font-medium bg-slate-900 text-white transition-colors">
-            AI Benchmarks
+        <div class="inline-flex rounded-lg border border-slate-300 bg-white p-1 self-start shadow-sm">
+          <button id="tab-benchmarks" onclick="switchTrackerTab('benchmarks')" class="px-4 py-1.5 rounded-md text-sm font-semibold bg-slate-900 text-white transition-colors cursor-pointer">
+            AI Benchmarks (8)
           </button>
-          <button id="tab-tools" onclick="switchTrackerTab('tools')" class="px-4 py-1.5 rounded-md text-sm font-medium text-slate-600 hover:text-slate-900 transition-colors">
-            Applied Tools
+          <button id="tab-tools" onclick="switchTrackerTab('tools')" class="px-4 py-1.5 rounded-md text-sm font-semibold text-slate-700 hover:text-slate-950 transition-colors cursor-pointer">
+            Applied Tools (3)
           </button>
         </div>
       </div>
 
       <!-- Table 1: AI Benchmarks -->
-      <div id="panel-benchmarks" class="bg-white border border-slate-200 rounded-xl overflow-hidden shadow-sm">
+      <div id="panel-benchmarks" class="bg-white border border-slate-300 rounded-xl overflow-hidden shadow-sm">
         <div class="overflow-x-auto">
           <table class="w-full text-left border-collapse">
             <thead>
-              <tr class="bg-slate-50 border-b border-slate-200 text-xs font-mono uppercase tracking-wider text-slate-500">
+              <tr class="bg-slate-100 border-b border-slate-300 text-xs font-mono font-semibold uppercase tracking-wider text-slate-700">
                 <th class="py-3.5 px-5">Benchmark</th>
                 <th class="py-3.5 px-5">Domain</th>
                 <th class="py-3.5 px-5">What It Tests</th>
@@ -238,25 +250,91 @@
                 <th class="py-3.5 px-5">Source</th>
               </tr>
             </thead>
-            <tbody class="divide-y divide-slate-100 text-sm text-slate-700">
-              <tr class="hover:bg-slate-50/70 transition-colors">
-                <td class="py-4 px-5 font-semibold text-slate-900">LongevityBench</td>
-                <td class="py-4 px-5"><span class="px-2.5 py-0.5 rounded-full text-xs font-medium bg-amber-50 text-amber-800 border border-amber-200">Aging &amp; Longevity</span></td>
+            <tbody class="divide-y divide-slate-200 text-sm text-slate-800">
+              <tr class="hover:bg-slate-50 transition-colors">
+                <td class="py-4 px-5 font-semibold text-slate-950">LongevityBench</td>
+                <td class="py-4 px-5 whitespace-nowrap"><span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-50 text-amber-900 border border-amber-300">Aging &amp; Longevity</span></td>
                 <td class="py-4 px-5">17 tasks across clinical, genetics, epigenetics, transcriptomics, and proteomics (26 LLMs).</td>
                 <td class="py-4 px-5">Sharp accuracy drops on cross-modal integration and quantitative biological inference.</td>
                 <td class="py-4 px-5 whitespace-nowrap">
-                  <a href="https://doi.org/10.1016/j.cell.2026.08.014" target="_blank" rel="noopener noreferrer" class="text-teal-700 hover:text-teal-900 font-medium underline underline-offset-2">
+                  <a href="https://doi.org/10.1016/j.cell.2026.08.014" target="_blank" rel="noopener noreferrer" class="text-teal-800 hover:text-teal-950 font-semibold underline underline-offset-2">
                     Cell (Sep 2026) &nearr;
                   </a>
                 </td>
               </tr>
-              <tr class="hover:bg-slate-50/70 transition-colors">
-                <td class="py-4 px-5 font-semibold text-slate-900">LAB-Bench</td>
-                <td class="py-4 px-5"><span class="px-2.5 py-0.5 rounded-full text-xs font-medium bg-slate-100 text-slate-800 border border-slate-200">General Biology</span></td>
+              <tr class="hover:bg-slate-50 transition-colors">
+                <td class="py-4 px-5 font-semibold text-slate-950">LAB-Bench</td>
+                <td class="py-4 px-5 whitespace-nowrap"><span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-900 border border-slate-300">General Biology</span></td>
                 <td class="py-4 px-5">2,400+ multiple-choice tasks covering literature recall, protocol QA, cloning, and figure interpretation.</td>
                 <td class="py-4 px-5">Struggles with multi-step wet-lab figure reasoning, sequence manipulation, and database lookups.</td>
                 <td class="py-4 px-5 whitespace-nowrap">
-                  <a href="https://arxiv.org/abs/2407.10362" target="_blank" rel="noopener noreferrer" class="text-teal-700 hover:text-teal-900 font-medium underline underline-offset-2">
+                  <a href="https://arxiv.org/abs/2407.10362" target="_blank" rel="noopener noreferrer" class="text-teal-800 hover:text-teal-950 font-semibold underline underline-offset-2">
+                    arXiv (FutureHouse) &nearr;
+                  </a>
+                </td>
+              </tr>
+              <tr class="hover:bg-slate-50 transition-colors">
+                <td class="py-4 px-5 font-semibold text-slate-950">ProteinGym</td>
+                <td class="py-4 px-5 whitespace-nowrap"><span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-indigo-50 text-indigo-900 border border-indigo-300">Protein Engineering</span></td>
+                <td class="py-4 px-5">Zero-shot and supervised prediction of mutation effects across ~250+ deep mutational scanning (DMS) assays.</td>
+                <td class="py-4 px-5">Models often fail on epistatic multi-mutant interactions and gain-of-function variants outside evolutionary conservation.</td>
+                <td class="py-4 px-5 whitespace-nowrap">
+                  <a href="https://proteingym.org/" target="_blank" rel="noopener noreferrer" class="text-teal-800 hover:text-teal-950 font-semibold underline underline-offset-2">
+                    NeurIPS / Marks Lab &nearr;
+                  </a>
+                </td>
+              </tr>
+              <tr class="hover:bg-slate-50 transition-colors">
+                <td class="py-4 px-5 font-semibold text-slate-950">Therapeutics Data Commons (TDC)</td>
+                <td class="py-4 px-5 whitespace-nowrap"><span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-indigo-50 text-indigo-900 border border-indigo-300">Drug Discovery</span></td>
+                <td class="py-4 px-5">Standardized ADMET, target binding affinity, drug-response, and clinical trial outcome prediction across 60+ datasets.</td>
+                <td class="py-4 px-5">Performance drops sharply under strict chemical scaffold splits when models must generalize to novel chemotypes.</td>
+                <td class="py-4 px-5 whitespace-nowrap">
+                  <a href="https://tdcommons.ai/" target="_blank" rel="noopener noreferrer" class="text-teal-800 hover:text-teal-950 font-semibold underline underline-offset-2">
+                    TDC Benchmark &nearr;
+                  </a>
+                </td>
+              </tr>
+              <tr class="hover:bg-slate-50 transition-colors">
+                <td class="py-4 px-5 font-semibold text-slate-950">Open Problems in Single-Cell Analysis</td>
+                <td class="py-4 px-5 whitespace-nowrap"><span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-teal-50 text-teal-900 border border-teal-300">Transcriptomics</span></td>
+                <td class="py-4 px-5">Living community benchmark evaluating batch integration, cell-type label projection, and spatial decomposition.</td>
+                <td class="py-4 px-5">Large single-cell foundation models frequently underperform simpler classical baselines on noisy batch integration.</td>
+                <td class="py-4 px-5 whitespace-nowrap">
+                  <a href="https://openproblems.bio/" target="_blank" rel="noopener noreferrer" class="text-teal-800 hover:text-teal-950 font-semibold underline underline-offset-2">
+                    OpenProblems.bio &nearr;
+                  </a>
+                </td>
+              </tr>
+              <tr class="hover:bg-slate-50 transition-colors">
+                <td class="py-4 px-5 font-semibold text-slate-950">Perturb-Bench</td>
+                <td class="py-4 px-5 whitespace-nowrap"><span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-teal-50 text-teal-900 border border-teal-300">Causal Genetics</span></td>
+                <td class="py-4 px-5">Predicts single-cell transcriptional responses to unseen single and combinatorial CRISPR perturbations.</td>
+                <td class="py-4 px-5">Models tend to predict average control-cell drift rather than true epistatic gene-network responses.</td>
+                <td class="py-4 px-5 whitespace-nowrap">
+                  <a href="https://arxiv.org/abs/2406.03638" target="_blank" rel="noopener noreferrer" class="text-teal-800 hover:text-teal-950 font-semibold underline underline-offset-2">
+                    arXiv / Perturb-Bench &nearr;
+                  </a>
+                </td>
+              </tr>
+              <tr class="hover:bg-slate-50 transition-colors">
+                <td class="py-4 px-5 font-semibold text-slate-950">BioASQ</td>
+                <td class="py-4 px-5 whitespace-nowrap"><span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-900 border border-slate-300">Biomedical QA</span></td>
+                <td class="py-4 px-5">Large-scale semantic indexing, biomedical evidence retrieval, and exact/ideal question answering from PubMed.</td>
+                <td class="py-4 px-5">Hallucinates mechanistic citations or conflates preclinical animal findings with clinical trial outcomes.</td>
+                <td class="py-4 px-5 whitespace-nowrap">
+                  <a href="http://www.bioasq.org/" target="_blank" rel="noopener noreferrer" class="text-teal-800 hover:text-teal-950 font-semibold underline underline-offset-2">
+                    BioASQ Challenge &nearr;
+                  </a>
+                </td>
+              </tr>
+              <tr class="hover:bg-slate-50 transition-colors">
+                <td class="py-4 px-5 font-semibold text-slate-950">BixBench</td>
+                <td class="py-4 px-5 whitespace-nowrap"><span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-900 border border-slate-300">Bioinformatics Agents</span></td>
+                <td class="py-4 px-5">End-to-end execution of real computational biology workflows (differential expression, QC, survival modeling).</td>
+                <td class="py-4 px-5">Agents struggle with silent statistical errors, wrong covariate adjustment, and unverified data filtering.</td>
+                <td class="py-4 px-5 whitespace-nowrap">
+                  <a href="https://arxiv.org/abs/2503.00096" target="_blank" rel="noopener noreferrer" class="text-teal-800 hover:text-teal-950 font-semibold underline underline-offset-2">
                     arXiv (FutureHouse) &nearr;
                   </a>
                 </td>
@@ -267,11 +345,11 @@
       </div>
 
       <!-- Table 2: Applied Tools -->
-      <div id="panel-tools" class="hidden bg-white border border-slate-200 rounded-xl overflow-hidden shadow-sm">
+      <div id="panel-tools" class="hidden bg-white border border-slate-300 rounded-xl overflow-hidden shadow-sm">
         <div class="overflow-x-auto">
           <table class="w-full text-left border-collapse">
             <thead>
-              <tr class="bg-slate-50 border-b border-slate-200 text-xs font-mono uppercase tracking-wider text-slate-500">
+              <tr class="bg-slate-100 border-b border-slate-300 text-xs font-mono font-semibold uppercase tracking-wider text-slate-700">
                 <th class="py-3.5 px-5">Tool / Study</th>
                 <th class="py-3.5 px-5">Domain</th>
                 <th class="py-3.5 px-5">Data Modality</th>
@@ -279,36 +357,36 @@
                 <th class="py-3.5 px-5">Source</th>
               </tr>
             </thead>
-            <tbody class="divide-y divide-slate-100 text-sm text-slate-700">
-              <tr class="hover:bg-slate-50/70 transition-colors">
-                <td class="py-4 px-5 font-semibold text-slate-900">ICEBERG</td>
-                <td class="py-4 px-5"><span class="px-2.5 py-0.5 rounded-full text-xs font-medium bg-indigo-50 text-indigo-800 border border-indigo-200">Drug Discovery</span></td>
-                <td class="py-4 px-5 font-mono text-xs text-slate-600">Tandem mass spectrometry</td>
+            <tbody class="divide-y divide-slate-200 text-sm text-slate-800">
+              <tr class="hover:bg-slate-50 transition-colors">
+                <td class="py-4 px-5 font-semibold text-slate-950">ICEBERG</td>
+                <td class="py-4 px-5 whitespace-nowrap"><span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-indigo-50 text-indigo-900 border border-indigo-300">Drug Discovery</span></td>
+                <td class="py-4 px-5 font-mono text-xs text-slate-700">Tandem mass spectrometry</td>
                 <td class="py-4 px-5">Identifies unknown small molecules and metabolites to accelerate drug discovery and diagnostics.</td>
                 <td class="py-4 px-5 whitespace-nowrap">
-                  <a href="https://news.mit.edu/2026/better-way-to-identify-unknown-molecules-1209" target="_blank" rel="noopener noreferrer" class="text-teal-700 hover:text-teal-900 font-medium underline underline-offset-2">
+                  <a href="https://news.mit.edu/2026/better-way-to-identify-unknown-molecules-1209" target="_blank" rel="noopener noreferrer" class="text-teal-800 hover:text-teal-950 font-semibold underline underline-offset-2">
                     MIT (Dec 2026) &nearr;
                   </a>
                 </td>
               </tr>
-              <tr class="hover:bg-slate-50/70 transition-colors">
-                <td class="py-4 px-5 font-semibold text-slate-900">SPACER</td>
-                <td class="py-4 px-5"><span class="px-2.5 py-0.5 rounded-full text-xs font-medium bg-teal-50 text-teal-800 border border-teal-200">Oncology</span></td>
-                <td class="py-4 px-5 font-mono text-xs text-slate-600">Spatial transcriptomics (37 datasets)</td>
+              <tr class="hover:bg-slate-50 transition-colors">
+                <td class="py-4 px-5 font-semibold text-slate-950">SPACER</td>
+                <td class="py-4 px-5 whitespace-nowrap"><span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-teal-50 text-teal-900 border border-teal-300">Oncology</span></td>
+                <td class="py-4 px-5 font-mono text-xs text-slate-700">Spatial transcriptomics (37 datasets)</td>
                 <td class="py-4 px-5">Maps immune cell recruitment barriers and identifies mucins blocking T-cell infiltration.</td>
                 <td class="py-4 px-5 whitespace-nowrap">
-                  <a href="https://doi.org/10.1038/s41551-026-01412-8" target="_blank" rel="noopener noreferrer" class="text-teal-700 hover:text-teal-900 font-medium underline underline-offset-2">
+                  <a href="https://doi.org/10.1038/s41551-026-01412-8" target="_blank" rel="noopener noreferrer" class="text-teal-800 hover:text-teal-950 font-semibold underline underline-offset-2">
                     Nat. Biomed. Eng. &nearr;
                   </a>
                 </td>
               </tr>
-              <tr class="hover:bg-slate-50/70 transition-colors">
-                <td class="py-4 px-5 font-semibold text-slate-900">Proteomic Aging Clocks (Phase 2a)</td>
-                <td class="py-4 px-5"><span class="px-2.5 py-0.5 rounded-full text-xs font-medium bg-indigo-50 text-indigo-800 border border-indigo-200">Drug Discovery</span></td>
-                <td class="py-4 px-5 font-mono text-xs text-slate-600">Clinical plasma proteomics (6 clocks)</td>
+              <tr class="hover:bg-slate-50 transition-colors">
+                <td class="py-4 px-5 font-semibold text-slate-950">Proteomic Aging Clocks (Phase 2a)</td>
+                <td class="py-4 px-5 whitespace-nowrap"><span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-indigo-50 text-indigo-900 border border-indigo-300">Drug Discovery</span></td>
+                <td class="py-4 px-5 font-mono text-xs text-slate-700">Clinical plasma proteomics (6 clocks)</td>
                 <td class="py-4 px-5">Tracks biological age shift and senomorphic markers (SPP1, MMP13) in rentosertib-treated patients.</td>
                 <td class="py-4 px-5 whitespace-nowrap">
-                  <a href="https://doi.org/10.1038/s41587-026-03286-y" target="_blank" rel="noopener noreferrer" class="text-teal-700 hover:text-teal-900 font-medium underline underline-offset-2">
+                  <a href="https://doi.org/10.1038/s41587-026-03286-y" target="_blank" rel="noopener noreferrer" class="text-teal-800 hover:text-teal-950 font-semibold underline underline-offset-2">
                     Nat. Biotechnol. &nearr;
                   </a>
                 </td>
@@ -319,52 +397,122 @@
       </div>
     </section>
 
-    <!-- Section 3: Methods Explainers -->
+    <!-- Visual Divider -->
+    <div class="border-t border-slate-200/90"></div>
+
+    <!-- Section 3: Methods Explainers (Anchored Directly to Featured Papers) -->
     <section id="methods" class="scroll-mt-24">
       <div class="mb-8">
-        <h2 class="font-serif text-3xl font-semibold text-slate-900">Methods Explainers</h2>
+        <p class="font-mono text-xs font-semibold uppercase tracking-wider text-teal-800 mb-1">Assay &amp; Data Context</p>
+        <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-slate-950 tracking-tight">How to Read These Studies: Core Methods</h2>
+        <p class="text-sm sm:text-base text-slate-700 mt-1 max-w-3xl">
+          Understanding the underlying experimental data explains why an AI model succeeds—and which biological artifacts can mislead it. Click any linked study below to open its digest.
+        </p>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-        <div class="bg-white border border-slate-200 rounded-xl p-6 card-hover">
-          <span class="font-mono text-xs text-teal-700 uppercase tracking-wider">Spatial Biology</span>
-          <h3 class="font-serif text-xl font-semibold text-slate-900 mt-2 mb-3">Spatial Transcriptomics &amp; Immune Mapping</h3>
-          <p class="text-sm text-slate-600 leading-relaxed">
-            Unlike bulk or standard single-cell RNA-seq, spatial profiling preserves tissue architecture. AI models trained on these maps can distinguish whether immune cells are genuinely active inside a tumor bed or physically stalled at the boundary.
-          </p>
+        <!-- Card 1 -->
+        <div class="bg-white border border-slate-300 rounded-xl p-6 flex flex-col justify-between card-hover">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="px-2.5 py-0.5 rounded-md font-mono text-xs font-semibold bg-teal-50 text-teal-900 border border-teal-200">Spatial Biology</span>
+              <span class="text-xs font-mono text-slate-500">Tissue Architecture</span>
+            </div>
+            <h3 class="font-serif text-xl font-semibold text-slate-950 mb-3">Spatial Transcriptomics &amp; Immune Mapping</h3>
+            <p class="text-sm text-slate-800 leading-relaxed mb-4">
+              Unlike bulk or standard dissociated single-cell RNA-seq, spatial profiling preserves where cells sit inside a tissue section. Graph and spatial AI models use these coordinates to distinguish whether cytotoxic T cells are actively infiltrating a tumor bed or physically stalled behind stromal and mucin barriers.
+            </p>
+            <div class="bg-slate-50 border-l-4 border-teal-600 rounded-r-lg p-3 mb-5">
+              <p class="text-xs font-semibold text-slate-900 mb-0.5">What AI Models Often Miss:</p>
+              <p class="text-xs text-slate-700 leading-relaxed">Cell-type abundance alone does not equal functional engagement without physical proximity and ligand-receptor co-localization.</p>
+            </div>
+          </div>
+          <div class="pt-3 border-t border-slate-200">
+            <p class="font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-600 mb-2">Featured in Digests:</p>
+            <div class="flex flex-wrap gap-1.5">
+              <button onclick="openArticleById('spacer-2026')" class="text-xs font-semibold text-teal-800 hover:text-teal-950 bg-teal-50/80 hover:bg-teal-100 border border-teal-200 px-2.5 py-1 rounded-md transition-colors cursor-pointer">
+                SPACER (2026) &rarr;
+              </button>
+              <button onclick="openArticleById('pancreatic-spatial-multiomics-2026')" class="text-xs font-semibold text-teal-800 hover:text-teal-950 bg-teal-50/80 hover:bg-teal-100 border border-teal-200 px-2.5 py-1 rounded-md transition-colors cursor-pointer">
+                PDAC Spatial AI &rarr;
+              </button>
+            </div>
+          </div>
         </div>
 
-        <div class="bg-white border border-slate-200 rounded-xl p-6 card-hover">
-          <span class="font-mono text-xs text-teal-700 uppercase tracking-wider">Biomarkers</span>
-          <h3 class="font-serif text-xl font-semibold text-slate-900 mt-2 mb-3">Proteomic Clocks in Clinical Trials</h3>
-          <p class="text-sm text-slate-600 leading-relaxed">
-            Proteomic aging clocks estimate biological age from circulating blood proteins. Comparing multiple independent clocks in interventional trials helps separate reproducible pathway modulation from assay noise.
-          </p>
+        <!-- Card 2 -->
+        <div class="bg-white border border-slate-300 rounded-xl p-6 flex flex-col justify-between card-hover">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="px-2.5 py-0.5 rounded-md font-mono text-xs font-semibold bg-amber-50 text-amber-900 border border-amber-200">Clinical Biomarkers</span>
+              <span class="text-xs font-mono text-slate-500">Plasma Proteomics</span>
+            </div>
+            <h3 class="font-serif text-xl font-semibold text-slate-950 mb-3">Proteomic Clocks in Clinical Trials</h3>
+            <p class="text-sm text-slate-800 leading-relaxed mb-4">
+              Proteomic aging clocks estimate organ-specific and systemic biological age from circulating blood proteins. Comparing multiple independent clocks inside interventional drug trials helps separate reproducible pathway modulation (such as senomorphic suppression) from single-assay noise.
+            </p>
+            <div class="bg-slate-50 border-l-4 border-amber-500 rounded-r-lg p-3 mb-5">
+              <p class="text-xs font-semibold text-slate-900 mb-0.5">What AI Models Often Miss:</p>
+              <p class="text-xs text-slate-700 leading-relaxed">A clock trained on observational mortality can shift acutely due to transient inflammation rather than true tissue rejuvenation.</p>
+            </div>
+          </div>
+          <div class="pt-3 border-t border-slate-200">
+            <p class="font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-600 mb-2">Featured in Digests:</p>
+            <div class="flex flex-wrap gap-1.5">
+              <button onclick="openArticleById('rentosertib-clocks-2026')" class="text-xs font-semibold text-amber-900 hover:text-amber-950 bg-amber-50/80 hover:bg-amber-100 border border-amber-200 px-2.5 py-1 rounded-md transition-colors cursor-pointer">
+                Rentosertib Phase 2a &rarr;
+              </button>
+              <button onclick="openArticleById('organ-aging-proteomics-2023')" class="text-xs font-semibold text-amber-900 hover:text-amber-950 bg-amber-50/80 hover:bg-amber-100 border border-amber-200 px-2.5 py-1 rounded-md transition-colors cursor-pointer">
+                Organ Aging Clocks &rarr;
+              </button>
+            </div>
+          </div>
         </div>
 
-        <div class="bg-white border border-slate-200 rounded-xl p-6 card-hover">
-          <span class="font-mono text-xs text-teal-700 uppercase tracking-wider">Evaluation</span>
-          <h3 class="font-serif text-xl font-semibold text-slate-900 mt-2 mb-3">Why Biological Benchmarks Matter</h3>
-          <p class="text-sm text-slate-600 leading-relaxed">
-            General AI models often score well on textbook trivia while struggling with causal multi-omics interpretation. Domain-specific benchmarks test whether a model can reason accurately over real experimental data and biological constraints.
-          </p>
+        <!-- Card 3 -->
+        <div class="bg-white border border-slate-300 rounded-xl p-6 flex flex-col justify-between card-hover">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="px-2.5 py-0.5 rounded-md font-mono text-xs font-semibold bg-indigo-50 text-indigo-900 border border-indigo-200">Single-Cell &amp; Evaluation</span>
+              <span class="text-xs font-mono text-slate-500">Causal Generalization</span>
+            </div>
+            <h3 class="font-serif text-xl font-semibold text-slate-950 mb-3">Single-Cell Foundation Models &amp; Benchmarks</h3>
+            <p class="text-sm text-slate-800 leading-relaxed mb-4">
+              Single-cell transcriptomic transformers learn gene co-expression patterns across tens of millions of cells to predict perturbation outcomes. Rigorous domain benchmarks test whether these models generalize to unseen cell states and causal gene networks rather than memorizing average expression.
+            </p>
+            <div class="bg-slate-50 border-l-4 border-indigo-600 rounded-r-lg p-3 mb-5">
+              <p class="text-xs font-semibold text-slate-900 mb-0.5">What AI Models Often Miss:</p>
+              <p class="text-xs text-slate-700 leading-relaxed">High accuracy on textbook QA or cell-type clustering does not guarantee reliable out-of-distribution CRISPR perturbation prediction.</p>
+            </div>
+          </div>
+          <div class="pt-3 border-t border-slate-200">
+            <p class="font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-600 mb-2">Featured in Digests:</p>
+            <div class="flex flex-wrap gap-1.5">
+              <button onclick="openArticleById('geneformer-2023')" class="text-xs font-semibold text-indigo-900 hover:text-indigo-950 bg-indigo-50/80 hover:bg-indigo-100 border border-indigo-200 px-2.5 py-1 rounded-md transition-colors cursor-pointer">
+                Geneformer &rarr;
+              </button>
+              <button onclick="openArticleById('scgpt-2024')" class="text-xs font-semibold text-indigo-900 hover:text-indigo-950 bg-indigo-50/80 hover:bg-indigo-100 border border-indigo-200 px-2.5 py-1 rounded-md transition-colors cursor-pointer">
+                scGPT &rarr;
+              </button>
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
     <!-- Section 4: Contributors -->
     <section id="contributors" class="scroll-mt-24">
-      <div class="bg-[#070B14] text-white rounded-2xl p-8 sm:p-10 border border-slate-800">
+      <div class="bg-[#070B14] text-white rounded-2xl p-8 sm:p-10 border border-slate-800 shadow-lg">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           <div class="lg:col-span-5">
-            <p class="font-mono text-xs uppercase tracking-widest text-teal-400 mb-2">Community Contributions</p>
+            <p class="font-mono text-xs font-semibold uppercase tracking-widest text-teal-400 mb-2">Community Contributions</p>
             <h2 class="font-serif text-3xl font-semibold text-white mb-3">Share Your Perspective with the Community</h2>
-            <p class="text-slate-300 text-sm leading-relaxed">
+            <p class="text-slate-200 text-sm sm:text-base leading-relaxed">
               Share your perspective on these topics with the community through a concise paper digest, benchmark note, or translational commentary. Guest contributions include a full author byline and profile link.
             </p>
           </div>
 
-          <div class="lg:col-span-7 bg-slate-900/85 border border-slate-800 rounded-xl p-6">
+          <div class="lg:col-span-7 bg-slate-900/90 border border-slate-700/80 rounded-xl p-6">
             <iframe name="pitch-hidden-frame" id="pitch-hidden-frame" class="hidden" title="Form submission target"></iframe>
             <form
               id="pitch-form"
@@ -378,7 +526,7 @@
               <input type="hidden" name="_template" value="table" />
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label for="pitch-name" class="block text-xs font-medium text-slate-300 mb-1.5">Your Name *</label>
+                  <label for="pitch-name" class="block text-xs font-medium text-slate-200 mb-1.5">Your Name *</label>
                   <input
                     id="pitch-name"
                     name="name"
@@ -389,7 +537,7 @@
                   />
                 </div>
                 <div>
-                  <label for="pitch-email" class="block text-xs font-medium text-slate-300 mb-1.5">Email *</label>
+                  <label for="pitch-email" class="block text-xs font-medium text-slate-200 mb-1.5">Email *</label>
                   <input
                     id="pitch-email"
                     name="email"
@@ -403,7 +551,7 @@
 
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label for="pitch-interest" class="block text-xs font-medium text-slate-300 mb-1.5">Area of Interest *</label>
+                  <label for="pitch-interest" class="block text-xs font-medium text-slate-200 mb-1.5">Area of Interest *</label>
                   <select
                     id="pitch-interest"
                     name="interest"
@@ -417,7 +565,7 @@
                   </select>
                 </div>
                 <div>
-                  <label for="pitch-link" class="block text-xs font-medium text-slate-300 mb-1.5">LinkedIn / Website (Optional)</label>
+                  <label for="pitch-link" class="block text-xs font-medium text-slate-200 mb-1.5">LinkedIn / Website (Optional)</label>
                   <input
                     id="pitch-link"
                     name="linkedin_or_website"
@@ -429,7 +577,7 @@
               </div>
 
               <div>
-                <label for="pitch-topic" class="block text-xs font-medium text-slate-300 mb-1.5">Proposed Topic &amp; Takeaway *</label>
+                <label for="pitch-topic" class="block text-xs font-medium text-slate-200 mb-1.5">Proposed Topic &amp; Takeaway *</label>
                 <textarea
                   id="pitch-topic"
                   name="topic_and_takeaway"
@@ -448,7 +596,7 @@
                 >
                   Send Pitch
                 </button>
-                <p id="pitch-status" class="text-xs text-slate-300"></p>
+                <p id="pitch-status" class="text-xs text-slate-200"></p>
               </div>
             </form>
           </div>
@@ -457,15 +605,15 @@
     </section>
 
     <!-- Section 5: About the Hub -->
-    <section id="about" class="scroll-mt-24 border-t border-slate-200 pt-12">
+    <section id="about" class="scroll-mt-24 border-t border-slate-300 pt-12">
       <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
         <div class="md:col-span-7">
-          <h2 class="font-serif text-2xl font-semibold text-slate-900 mb-3">About BioAI Commons</h2>
-          <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
+          <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-slate-950 mb-3">About BioAI Commons</h2>
+          <p class="text-sm sm:text-base text-slate-700 leading-relaxed">
             An independent public hub tracking artificial intelligence in life sciences through a biological and translational lens. Rather than stopping at model architecture, each digest highlights what a study or dataset reveals about cancer biology, aging mechanisms, and therapeutic discovery.
           </p>
         </div>
-        <div class="md:col-span-5 bg-white border border-slate-200 rounded-xl p-6 shadow-sm">
+        <div class="md:col-span-5 bg-white border border-slate-300 rounded-xl p-6 shadow-sm">
           <p class="font-mono text-xs font-semibold uppercase tracking-wider text-teal-800 mb-3">
             Editor &amp; Curator
           </p>
@@ -473,16 +621,16 @@
             <img
               src="data:image/jpeg;base64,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"
               alt="Priyanka Gupta, PhD"
-              class="w-14 h-14 rounded-full object-cover border-2 border-teal-600/30 shadow-sm shrink-0"
+              class="w-14 h-14 rounded-full object-cover border-2 border-teal-600/40 shadow-sm shrink-0"
             />
-            <p class="text-sm text-slate-800 leading-relaxed">
+            <p class="text-sm text-slate-900 leading-relaxed">
               <strong class="font-semibold text-slate-950">Priyanka Gupta, PhD</strong> — Cancer biologist covering AI, multi-omics, and translational research.
             </p>
           </div>
-          <div class="flex items-center gap-4 text-sm font-medium pt-2 border-t border-slate-100">
-            <a href="mailto:priyanka.res.in@gmail.com" class="text-teal-700 hover:text-teal-900 transition-colors underline underline-offset-2">Email</a>
+          <div class="flex items-center gap-4 text-sm font-semibold pt-2 border-t border-slate-200">
+            <a href="mailto:priyanka.res.in@gmail.com" class="text-teal-800 hover:text-teal-950 transition-colors underline underline-offset-2">Email</a>
             <span class="text-slate-300">|</span>
-            <a href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-teal-700 hover:text-teal-900 transition-colors underline underline-offset-2">
+            <a href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-teal-800 hover:text-teal-950 transition-colors underline underline-offset-2">
               <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 3A2 2 0 0 1 21 5V19A2 2 0 0 1 19 21H5A2 2 0 0 1 3 19V5A2 2 0 0 1 5 3H19M18.5 18.5V13.2A3.26 3.26 0 0 0 15.24 9.94C14.39 9.94 13.4 10.46 12.92 11.24V10.13H10.13V18.5H12.92V13.57C12.92 12.8 13.54 12.17 14.31 12.17A1.4 1.4 0 0 1 15.71 13.57V18.5H18.5M6.88 8.56A1.68 1.68 0 0 0 8.56 6.88C8.56 5.95 7.81 5.19 6.88 5.19A1.69 1.69 0 0 0 5.19 6.88C5.19 7.81 5.95 8.56 6.88 8.56M8.27 18.5V10.13H5.5V18.5H8.27Z"/></svg>
               LinkedIn
             </a>
@@ -493,39 +641,39 @@
   </main>
 
   <!-- Footer -->
-  <footer class="border-t border-slate-200 bg-white mt-12">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+  <footer class="border-t border-slate-300 bg-white mt-12">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-medium text-slate-600">
       <p>&copy; 2026 BioAI Commons. Independent AI in Life Sciences Resource.</p>
       <p>Built for biologists, clinicians, and translational researchers.</p>
     </div>
   </footer>
 
   <!-- Article Reader Modal -->
-  <div id="article-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
-    <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[88vh] overflow-y-auto shadow-2xl border border-slate-200">
-      <div class="sticky top-0 bg-white/95 backdrop-blur border-b border-slate-100 px-6 py-4 flex items-center justify-between">
-        <span id="modal-category" class="px-2.5 py-0.5 rounded-full text-xs font-medium bg-teal-50 text-teal-800 border border-teal-200"></span>
-        <button id="close-modal" class="text-slate-400 hover:text-slate-700 p-1 rounded-lg hover:bg-slate-100 transition-colors" aria-label="Close modal">
+  <div id="article-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/65 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[88vh] overflow-y-auto shadow-2xl border border-slate-300">
+      <div class="sticky top-0 bg-white/95 backdrop-blur border-b border-slate-200 px-6 py-4 flex items-center justify-between z-10">
+        <span id="modal-category" class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-teal-50 text-teal-900 border border-teal-300"></span>
+        <button id="close-modal" class="text-slate-500 hover:text-slate-900 p-1 rounded-lg hover:bg-slate-100 transition-colors cursor-pointer" aria-label="Close modal">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
           </svg>
         </button>
       </div>
       <div class="p-6 sm:p-8">
-        <p id="modal-meta" class="font-mono text-xs text-slate-500 mb-2"></p>
-        <h3 id="modal-title" class="font-serif text-2xl sm:text-3xl font-semibold text-slate-900 leading-snug mb-5"></h3>
+        <p id="modal-meta" class="font-mono text-xs font-medium text-slate-600 mb-2"></p>
+        <h3 id="modal-title" class="font-serif text-2xl sm:text-3xl font-semibold text-slate-950 leading-snug mb-5"></h3>
 
-        <!-- Why the Biology Matters Box -->
-        <div class="bg-teal-50/70 border-l-4 border-teal-600 rounded-r-lg p-4 mb-6">
-          <p class="font-mono text-xs uppercase tracking-wider text-teal-800 font-semibold mb-1">Why the Biology Matters</p>
-          <p id="modal-biology" class="text-sm text-slate-800 leading-relaxed"></p>
+        <!-- Why the Biology Matters Box (High-Contrast) -->
+        <div class="bg-teal-50 border-l-4 border-teal-700 rounded-r-lg p-4 mb-6">
+          <p class="font-mono text-xs uppercase tracking-wider text-teal-900 font-bold mb-1">Why the Biology Matters</p>
+          <p id="modal-biology" class="text-sm sm:text-[15px] text-slate-900 leading-relaxed font-medium"></p>
         </div>
 
-        <div id="modal-body" class="space-y-4 text-sm sm:text-base text-slate-700 leading-relaxed"></div>
+        <div id="modal-body" class="space-y-4 text-sm sm:text-base text-slate-800 leading-relaxed"></div>
 
-        <div class="mt-6 pt-5 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-500">
-          <span id="modal-dataset" class="font-mono"></span>
-          <a id="modal-link" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-teal-700 hover:text-teal-900 font-semibold underline underline-offset-2">
+        <div class="mt-6 pt-5 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-600">
+          <span id="modal-dataset" class="font-mono font-medium"></span>
+          <a id="modal-link" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-teal-800 hover:text-teal-950 font-semibold underline underline-offset-2">
             Read Original Paper &nearr;
           </a>
         </div>
@@ -543,6 +691,8 @@
       {
         id: 'clam-pathology-2021',
         category: 'Oncology',
+        visualType: 'histology',
+        visualLabel: 'H&E Whole-Slide Attention',
         journal: 'Nature Biomedical Engineering',
         date: 'March 2021',
         yearOrder: 202103,
@@ -560,6 +710,8 @@
       {
         id: 'porpoise-multimodal-2022',
         category: 'Oncology',
+        visualType: 'multimodal',
+        visualLabel: 'Histology + Multi-Omic Fusion',
         journal: 'Cancer Cell',
         date: 'August 2022',
         yearOrder: 202208,
@@ -577,6 +729,8 @@
       {
         id: 'geneformer-2023',
         category: 'Oncology',
+        visualType: 'singlecell',
+        visualLabel: '30M-Cell Gene Network Attention',
         journal: 'Nature',
         date: 'June 2023',
         yearOrder: 202306,
@@ -594,6 +748,8 @@
       {
         id: 'scgpt-2024',
         category: 'Oncology',
+        visualType: 'singlecell',
+        visualLabel: 'Single-Cell Multi-Omic Tokens',
         journal: 'Nature Methods',
         date: 'February 2024',
         yearOrder: 202402,
@@ -611,6 +767,8 @@
       {
         id: 'conch-pathology-2024',
         category: 'Oncology',
+        visualType: 'histology',
+        visualLabel: '1.17M Image–Text Alignment',
         journal: 'Nature Medicine',
         date: 'March 2024',
         yearOrder: 202403,
@@ -628,6 +786,8 @@
       {
         id: 'chief-pathology-2024',
         category: 'Oncology',
+        visualType: 'histology',
+        visualLabel: '60K Slide Genomic Inference',
         journal: 'Nature',
         date: 'September 2024',
         yearOrder: 202409,
@@ -645,6 +805,8 @@
       {
         id: 'tahoe100m-2025',
         category: 'Oncology',
+        visualType: 'singlecell',
+        visualLabel: '100M Single-Cell Drug Atlas',
         journal: 'bioRxiv / Tahoe Therapeutics',
         date: 'April 2025',
         yearOrder: 202504,
@@ -662,6 +824,8 @@
       {
         id: 'spatial-tme-foundation-2025',
         category: 'Oncology',
+        visualType: 'spatial',
+        visualLabel: '1,000+ Spatial TME Niches',
         journal: 'Nature Genetics',
         date: 'September 2025',
         yearOrder: 202509,
@@ -679,6 +843,8 @@
       {
         id: 'pancreatic-spatial-multiomics-2026',
         category: 'Oncology',
+        visualType: 'spatial',
+        visualLabel: 'PDAC CAF–Macrophage Graph',
         journal: 'Cancer Discovery',
         date: 'June 2026',
         yearOrder: 202606,
@@ -696,6 +862,8 @@
       {
         id: 'spacer-2026',
         category: 'Oncology',
+        visualType: 'spatial',
+        visualLabel: '37-Cohort Spatial Immune Map',
         journal: 'Nature Biomedical Engineering',
         date: 'October 2026',
         yearOrder: 202610,
@@ -713,6 +881,8 @@
       {
         id: 'senescent-pbmc-multiomics-2022',
         category: 'Aging & Longevity',
+        visualType: 'aging_immune',
+        visualLabel: 'Aged PBMC Multi-Omic Atlas',
         journal: 'Nature Aging',
         date: 'October 2022',
         yearOrder: 202210,
@@ -730,6 +900,8 @@
       {
         id: 'ai-senolytics-2023',
         category: 'Aging & Longevity',
+        visualType: 'aging_clock',
+        visualLabel: 'GNN Senolytic Discovery',
         journal: 'Nature Aging',
         date: 'May 2023',
         yearOrder: 202305,
@@ -747,6 +919,8 @@
       {
         id: 'organ-aging-proteomics-2023',
         category: 'Aging & Longevity',
+        visualType: 'aging_clock',
+        visualLabel: '11-Organ Proteomic Clocks',
         journal: 'Nature',
         date: 'December 2023',
         yearOrder: 202312,
@@ -764,6 +938,8 @@
       {
         id: 'multiomics-nonlinear-aging-2024',
         category: 'Aging & Longevity',
+        visualType: 'aging_wave',
+        visualLabel: 'Nonlinear Aging Waves (44 & 60)',
         journal: 'Nature Aging',
         date: 'August 2024',
         yearOrder: 202408,
@@ -781,6 +957,8 @@
       {
         id: 'ukb-proteomics-disease-2024',
         category: 'Aging & Longevity',
+        visualType: 'aging_clock',
+        visualLabel: '41.9K UKB Proteomic Risk',
         journal: 'Nature Medicine',
         date: 'August 2024',
         yearOrder: 202408,
@@ -798,6 +976,8 @@
       {
         id: 'ukb-proteomic-clock-mortality-2024',
         category: 'Aging & Longevity',
+        visualType: 'aging_clock',
+        visualLabel: '204-Protein Cross-Ancestry Clock',
         journal: 'Nature Medicine',
         date: 'August 2024',
         yearOrder: 202408,
@@ -815,6 +995,8 @@
       {
         id: 'immune-aging-breast-cancer-2024',
         category: 'Aging & Longevity',
+        visualType: 'aging_immune',
+        visualLabel: 'Age-Stratified Breast TME',
         journal: 'Cancer Immunology Research',
         date: 'November 2024',
         yearOrder: 202411,
@@ -832,6 +1014,8 @@
       {
         id: 'metabolomic-epigenetic-cancer-aging-2025',
         category: 'Aging & Longevity',
+        visualType: 'aging_wave',
+        visualLabel: 'Metabolome + Methylation Clock',
         journal: 'Cancer Discovery',
         date: 'March 2025',
         yearOrder: 202503,
@@ -849,6 +1033,8 @@
       {
         id: 'proteomic-metabolomic-aging-cancer-2025',
         category: 'Aging & Longevity',
+        visualType: 'aging_wave',
+        visualLabel: 'Immuno-Metabolic Aging Risk',
         journal: 'Nature Aging',
         date: 'July 2025',
         yearOrder: 202507,
@@ -866,6 +1052,8 @@
       {
         id: 'aging-liver-ois-2026',
         category: 'Aging & Longevity',
+        visualType: 'aging_immune',
+        visualLabel: 'OIS Clearance & Spp1+ Niche',
         journal: 'Nature Aging',
         date: 'November 2026',
         yearOrder: 202611,
@@ -883,6 +1071,8 @@
       {
         id: 'alphafold2-2021',
         category: 'Drug Discovery',
+        visualType: 'structure',
+        visualLabel: 'Sequence &rarr; 3D Proteome Fold',
         journal: 'Nature',
         date: 'July 2021',
         yearOrder: 202107,
@@ -900,6 +1090,8 @@
       {
         id: 'diffdock-2023',
         category: 'Drug Discovery',
+        visualType: 'docking',
+        visualLabel: 'Generative Diffusion Docking',
         journal: 'ICLR / Computational Structural Biology',
         date: 'February 2023',
         yearOrder: 202302,
@@ -917,6 +1109,8 @@
       {
         id: 'alphafold3-2024',
         category: 'Drug Discovery',
+        visualType: 'docking',
+        visualLabel: 'Joint Protein–Ligand Complex',
         journal: 'Nature',
         date: 'May 2024',
         yearOrder: 202405,
@@ -934,6 +1128,8 @@
       {
         id: 'esm3-2024',
         category: 'Drug Discovery',
+        visualType: 'structure',
+        visualLabel: 'Sequence + Structure + Function',
         journal: 'Science',
         date: 'July 2024',
         yearOrder: 202407,
@@ -951,6 +1147,8 @@
       {
         id: 'boltz1-2024',
         category: 'Drug Discovery',
+        visualType: 'docking',
+        visualLabel: 'Open-Source Complex Modeling',
         journal: 'bioRxiv / Open Structural Biology',
         date: 'November 2024',
         yearOrder: 202411,
@@ -968,6 +1166,8 @@
       {
         id: 'evo2-2025',
         category: 'Drug Discovery',
+        visualType: 'genome',
+        visualLabel: '1M-Base Genome Context Window',
         journal: 'bioRxiv / Arc Institute',
         date: 'February 2025',
         yearOrder: 202502,
@@ -985,6 +1185,8 @@
       {
         id: 'txgemma-2025',
         category: 'Drug Discovery',
+        visualType: 'pipeline',
+        visualLabel: '66 TDC Therapeutic Tasks',
         journal: 'arXiv / Google Research',
         date: 'April 2025',
         yearOrder: 202504,
@@ -1002,6 +1204,8 @@
       {
         id: 'virtual-lab-nanobodies-2025',
         category: 'Drug Discovery',
+        visualType: 'structure',
+        visualLabel: 'Closed-Loop Nanobody Design',
         journal: 'Nature',
         date: 'July 2025',
         yearOrder: 202507,
@@ -1019,6 +1223,8 @@
       {
         id: 'nrdd-target-id-2026',
         category: 'Drug Discovery',
+        visualType: 'pipeline',
+        visualLabel: 'Genomics &rarr; Clinical Target Triage',
         journal: 'Nature Reviews Drug Discovery',
         date: 'April 2026',
         yearOrder: 202604,
@@ -1036,6 +1242,8 @@
       {
         id: 'rentosertib-clocks-2026',
         category: 'Drug Discovery',
+        visualType: 'pipeline',
+        visualLabel: 'Phase 2a IPF Clinical Readout',
         journal: 'Nature Biotechnology',
         date: 'September 2026',
         yearOrder: 202609,
@@ -1066,9 +1274,164 @@
     const scrollRightBtn = document.getElementById('scroll-right-btn');
 
     function getCategoryBadgeClass(cat) {
-      if (cat === 'Oncology') return 'bg-teal-50 text-teal-800 border-teal-200';
-      if (cat === 'Aging & Longevity') return 'bg-amber-50 text-amber-800 border-amber-200';
-      return 'bg-indigo-50 text-indigo-800 border-indigo-200';
+      if (cat === 'Oncology') return 'bg-teal-50 text-teal-900 border-teal-300';
+      if (cat === 'Aging & Longevity') return 'bg-amber-50 text-amber-900 border-amber-300';
+      return 'bg-indigo-50 text-indigo-900 border-indigo-300';
+    }
+
+    function getCalloutAccentClass(cat) {
+      if (cat === 'Oncology') return 'bg-teal-50/75 border-l-4 border-teal-600 text-teal-950';
+      if (cat === 'Aging & Longevity') return 'bg-amber-50/75 border-l-4 border-amber-500 text-amber-950';
+      return 'bg-indigo-50/75 border-l-4 border-indigo-600 text-indigo-950';
+    }
+
+    function getCalloutTitleClass(cat) {
+      if (cat === 'Oncology') return 'text-teal-900';
+      if (cat === 'Aging & Longevity') return 'text-amber-900';
+      return 'text-indigo-900';
+    }
+
+    // Crisp, domain-matched biological figure headers for every paper card
+    function getCardVisualBanner(art) {
+      const schemes = {
+        'Oncology': {
+          bg: 'from-teal-950 via-slate-900 to-teal-900',
+          stroke: '#2DD4BF',
+          accent: '#5EEAD4',
+          pill: 'bg-teal-500/20 text-teal-200 border-teal-400/30',
+        },
+        'Aging & Longevity': {
+          bg: 'from-slate-900 via-amber-950/90 to-slate-900',
+          stroke: '#FBBF24',
+          accent: '#FDE68A',
+          pill: 'bg-amber-500/20 text-amber-200 border-amber-400/30',
+        },
+        'Drug Discovery': {
+          bg: 'from-indigo-950 via-slate-900 to-indigo-900',
+          stroke: '#818CF8',
+          accent: '#C7D2FE',
+          pill: 'bg-indigo-500/20 text-indigo-200 border-indigo-400/30',
+        },
+      };
+      const s = schemes[art.category] || schemes['Oncology'];
+
+      const svgs = {
+        histology: `<svg viewBox="0 0 280 56" class="w-full h-14 opacity-90" fill="none">
+          <rect x="12" y="10" width="36" height="36" rx="4" stroke="${s.stroke}" stroke-width="1.4" fill="${s.stroke}" fill-opacity="0.12"/>
+          <rect x="20" y="18" width="12" height="12" rx="2" fill="${s.accent}" fill-opacity="0.7"/>
+          <path d="M56 28H84" stroke="${s.accent}" stroke-width="1.5" stroke-dasharray="3 2"/>
+          <circle cx="106" cy="28" r="14" stroke="${s.stroke}" stroke-width="1.4" fill="${s.stroke}" fill-opacity="0.15"/>
+          <circle cx="106" cy="28" r="6" fill="${s.accent}"/>
+          <path d="M128 28H156" stroke="${s.accent}" stroke-width="1.5"/>
+          <rect x="164" y="14" width="104" height="28" rx="6" stroke="${s.stroke}" stroke-width="1.2" fill="#0F172A" fill-opacity="0.6"/>
+          <line x1="176" y1="24" x2="246" y2="24" stroke="${s.accent}" stroke-width="2" stroke-linecap="round"/>
+          <line x1="176" y1="32" x2="224" y2="32" stroke="${s.stroke}" stroke-width="2" stroke-linecap="round"/>
+        </svg>`,
+        multimodal: `<svg viewBox="0 0 280 56" class="w-full h-14 opacity-90" fill="none">
+          <rect x="14" y="10" width="34" height="16" rx="3" stroke="${s.stroke}" stroke-width="1.3"/>
+          <rect x="14" y="30" width="34" height="16" rx="3" stroke="${s.accent}" stroke-width="1.3"/>
+          <path d="M52 18L86 28L52 38" stroke="${s.accent}" stroke-width="1.4"/>
+          <polygon points="104,12 122,28 104,44 86,28" stroke="${s.stroke}" stroke-width="1.5" fill="${s.stroke}" fill-opacity="0.2"/>
+          <path d="M126 28H162" stroke="${s.accent}" stroke-width="1.5"/>
+          <path d="M170 38C188 38 198 16 220 16C242 16 250 32 266 22" stroke="${s.accent}" stroke-width="2" stroke-linecap="round"/>
+        </svg>`,
+        singlecell: `<svg viewBox="0 0 280 56" class="w-full h-14 opacity-90" fill="none">
+          <circle cx="34" cy="22" r="5" fill="${s.accent}"/><circle cx="48" cy="34" r="4" fill="${s.stroke}"/>
+          <circle cx="26" cy="36" r="3.5" fill="${s.stroke}"/><circle cx="54" cy="18" r="3" fill="${s.accent}"/>
+          <path d="M68 28H98" stroke="${s.accent}" stroke-width="1.5" stroke-dasharray="3 2"/>
+          <rect x="106" y="14" width="52" height="28" rx="5" stroke="${s.stroke}" stroke-width="1.4" fill="${s.stroke}" fill-opacity="0.15"/>
+          <circle cx="122" cy="28" r="3" fill="${s.accent}"/><circle cx="132" cy="22" r="3" fill="${s.accent}"/><circle cx="142" cy="33" r="3" fill="${s.accent}"/>
+          <line x1="122" y1="28" x2="132" y2="22" stroke="${s.accent}" stroke-width="1.2"/>
+          <line x1="132" y1="22" x2="142" y2="33" stroke="${s.accent}" stroke-width="1.2"/>
+          <path d="M166 28H196" stroke="${s.accent}" stroke-width="1.5"/>
+          <circle cx="222" cy="28" r="13" stroke="${s.accent}" stroke-width="1.5" fill="${s.accent}" fill-opacity="0.2"/>
+          <circle cx="246" cy="22" r="7" stroke="${s.stroke}" stroke-width="1.3"/>
+        </svg>`,
+        spatial: `<svg viewBox="0 0 280 56" class="w-full h-14 opacity-90" fill="none">
+          <circle cx="42" cy="28" r="18" stroke="${s.stroke}" stroke-width="1.4" stroke-dasharray="3 2" fill="${s.stroke}" fill-opacity="0.1"/>
+          <circle cx="42" cy="28" r="8" fill="${s.accent}" fill-opacity="0.8"/>
+          <circle cx="18" cy="18" r="3.5" fill="#F8FAFC"/><circle cx="16" cy="36" r="3.5" fill="#F8FAFC"/>
+          <path d="M70 28H106" stroke="${s.accent}" stroke-width="1.5"/>
+          <circle cx="132" cy="20" r="4" fill="${s.accent}"/><circle cx="152" cy="18" r="4" fill="${s.stroke}"/>
+          <circle cx="144" cy="38" r="4" fill="${s.accent}"/><circle cx="124" cy="36" r="4" fill="${s.stroke}"/>
+          <line x1="132" y1="20" x2="152" y2="18" stroke="${s.accent}" stroke-width="1.2"/>
+          <line x1="132" y1="20" x2="144" y2="38" stroke="${s.accent}" stroke-width="1.2"/>
+          <line x1="124" y1="36" x2="144" y2="38" stroke="${s.stroke}" stroke-width="1.2"/>
+          <path d="M170 28H204" stroke="${s.accent}" stroke-width="1.5"/>
+          <rect x="212" y="14" width="54" height="28" rx="5" stroke="${s.accent}" stroke-width="1.4" fill="${s.accent}" fill-opacity="0.15"/>
+          <circle cx="239" cy="28" r="6" fill="${s.accent}"/>
+        </svg>`,
+        aging_immune: `<svg viewBox="0 0 280 56" class="w-full h-14 opacity-90" fill="none">
+          <circle cx="34" cy="28" r="14" stroke="${s.stroke}" stroke-width="1.5" fill="${s.stroke}" fill-opacity="0.15"/>
+          <circle cx="34" cy="28" r="5" fill="${s.accent}"/>
+          <path d="M56 28H92" stroke="${s.accent}" stroke-width="1.5" stroke-dasharray="3 2"/>
+          <circle cx="116" cy="28" r="15" stroke="${s.accent}" stroke-width="1.5" fill="${s.accent}" fill-opacity="0.2"/>
+          <circle cx="144" cy="20" r="6" fill="${s.stroke}"/><circle cx="146" cy="36" r="5" fill="${s.stroke}"/>
+          <path d="M164 28H200" stroke="${s.accent}" stroke-width="1.5"/>
+          <path d="M210 36L228 24L244 30L264 16" stroke="${s.accent}" stroke-width="2" stroke-linecap="round"/>
+        </svg>`,
+        aging_clock: `<svg viewBox="0 0 280 56" class="w-full h-14 opacity-90" fill="none">
+          <circle cx="38" cy="28" r="16" stroke="${s.accent}" stroke-width="1.5" fill="${s.stroke}" fill-opacity="0.15"/>
+          <path d="M38 18V28L45 33" stroke="${s.accent}" stroke-width="1.8" stroke-linecap="round"/>
+          <path d="M64 28H98" stroke="${s.accent}" stroke-width="1.5"/>
+          <rect x="106" y="16" width="12" height="24" rx="2" fill="${s.stroke}"/>
+          <rect x="124" y="12" width="12" height="28" rx="2" fill="${s.accent}"/>
+          <rect x="142" y="20" width="12" height="20" rx="2" fill="${s.stroke}"/>
+          <path d="M166 28H200" stroke="${s.accent}" stroke-width="1.5"/>
+          <path d="M210 38C226 36 238 20 264 16" stroke="${s.accent}" stroke-width="2" stroke-linecap="round"/>
+        </svg>`,
+        aging_wave: `<svg viewBox="0 0 280 56" class="w-full h-14 opacity-90" fill="none">
+          <path d="M16 38H74C86 38 92 18 106 18C120 18 128 34 146 34C164 34 172 14 192 14C212 14 226 28 264 26" stroke="${s.accent}" stroke-width="2.2" stroke-linecap="round"/>
+          <circle cx="106" cy="18" r="4" fill="#F8FAFC"/>
+          <circle cx="192" cy="14" r="4" fill="#F8FAFC"/>
+        </svg>`,
+        structure: `<svg viewBox="0 0 280 56" class="w-full h-14 opacity-90" fill="none">
+          <path d="M20 20C34 10 46 46 60 28C74 10 86 46 100 28" stroke="${s.accent}" stroke-width="2.2" stroke-linecap="round"/>
+          <path d="M114 28H148" stroke="${s.stroke}" stroke-width="1.5" stroke-dasharray="3 2"/>
+          <polygon points="178,12 202,22 196,44 166,42 158,22" stroke="${s.accent}" stroke-width="1.6" fill="${s.stroke}" fill-opacity="0.22"/>
+          <circle cx="178" cy="28" r="5" fill="${s.accent}"/>
+          <path d="M212 28H240" stroke="${s.stroke}" stroke-width="1.5"/>
+          <circle cx="254" cy="28" r="9" stroke="${s.accent}" stroke-width="1.6"/>
+        </svg>`,
+        docking: `<svg viewBox="0 0 280 56" class="w-full h-14 opacity-90" fill="none">
+          <path d="M24 14C44 14 48 42 24 42" stroke="${s.stroke}" stroke-width="2.2" stroke-linecap="round"/>
+          <polygon points="54,22 66,28 54,34 44,28" fill="${s.accent}"/>
+          <path d="M78 28H116" stroke="${s.accent}" stroke-width="1.5" stroke-dasharray="3 2"/>
+          <circle cx="148" cy="28" r="16" stroke="${s.stroke}" stroke-width="1.5" fill="${s.stroke}" fill-opacity="0.16"/>
+          <polygon points="148,20 156,28 148,36 140,28" fill="${s.accent}"/>
+          <path d="M174 28H210" stroke="${s.accent}" stroke-width="1.5"/>
+          <rect x="218" y="16" width="46" height="24" rx="5" stroke="${s.accent}" stroke-width="1.4" fill="${s.accent}" fill-opacity="0.15"/>
+        </svg>`,
+        genome: `<svg viewBox="0 0 280 56" class="w-full h-14 opacity-90" fill="none">
+          <path d="M18 18C38 18 44 38 64 38C84 38 90 18 110 18" stroke="${s.accent}" stroke-width="2"/>
+          <path d="M18 38C38 38 44 18 64 18C84 18 90 38 110 38" stroke="${s.stroke}" stroke-width="2"/>
+          <path d="M126 28H164" stroke="${s.accent}" stroke-width="1.5"/>
+          <rect x="174" y="14" width="90" height="28" rx="5" stroke="${s.stroke}" stroke-width="1.4" fill="${s.stroke}" fill-opacity="0.16"/>
+          <circle cx="218" cy="28" r="5" fill="${s.accent}"/>
+        </svg>`,
+        pipeline: `<svg viewBox="0 0 280 56" class="w-full h-14 opacity-90" fill="none">
+          <rect x="16" y="16" width="48" height="24" rx="5" stroke="${s.stroke}" stroke-width="1.4" fill="${s.stroke}" fill-opacity="0.15"/>
+          <path d="M68 28H102" stroke="${s.accent}" stroke-width="1.5"/>
+          <rect x="106" y="14" width="64" height="28" rx="6" stroke="${s.accent}" stroke-width="1.5" fill="${s.accent}" fill-opacity="0.2"/>
+          <path d="M174 28H208" stroke="${s.accent}" stroke-width="1.5"/>
+          <circle cx="236" cy="28" r="14" stroke="${s.stroke}" stroke-width="1.5" fill="${s.stroke}" fill-opacity="0.15"/>
+          <path d="M230 28L235 33L244 23" stroke="${s.accent}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>`
+      };
+
+      const graphic = svgs[art.visualType] || svgs.pipeline;
+
+      return `
+        <div class="relative bg-gradient-to-r ${s.bg} px-4 pt-3 pb-2 border-b border-slate-200 overflow-hidden">
+          <div class="flex items-center justify-between gap-2 mb-1">
+            <span class="px-2 py-0.5 rounded text-[10px] font-mono font-semibold border ${s.pill}">
+              ${art.visualLabel}
+            </span>
+            <span class="font-mono text-[10px] text-slate-300">${art.date}</span>
+          </div>
+          ${graphic}
+        </div>
+      `;
     }
 
     function updateTimelineIndicator(totalCount) {
@@ -1106,34 +1469,40 @@
 
       filtered.forEach((art) => {
         const card = document.createElement('article');
-        card.className = 'w-[315px] sm:w-[355px] shrink-0 snap-start bg-white border border-slate-200 rounded-xl p-6 flex flex-col justify-between card-hover cursor-pointer';
+        card.className = 'w-[325px] sm:w-[365px] shrink-0 snap-start bg-white border border-slate-300 rounded-xl overflow-hidden flex flex-col justify-between card-hover cursor-pointer shadow-sm';
         card.onclick = () => openModal(art);
 
         card.innerHTML = `
           <div>
-            <div class="flex items-center justify-between gap-2 mb-3">
-              <span class="px-2.5 py-0.5 rounded-full text-xs font-medium border ${getCategoryBadgeClass(art.category)}">
-                ${art.category}
-              </span>
-              <span class="font-mono text-[11px] text-slate-500">${art.date}</span>
+            ${getCardVisualBanner(art)}
+            <div class="p-6 pb-4">
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold border ${getCategoryBadgeClass(art.category)}">
+                  ${art.category}
+                </span>
+                <span class="text-xs font-semibold text-slate-600 italic truncate">${art.journal}</span>
+              </div>
+              <h3 class="font-serif text-[1.32rem] font-semibold text-slate-950 leading-snug mb-2.5">
+                ${art.title}
+              </h3>
+              <p class="text-[14.5px] text-slate-800 leading-relaxed">
+                ${art.summary}
+              </p>
             </div>
-            <h3 class="font-serif text-xl font-semibold text-slate-900 leading-snug mb-2">
-              ${art.title}
-            </h3>
-            <p class="text-xs font-medium text-slate-500 italic mb-3">${art.journal}</p>
-            <p class="text-sm text-slate-600 leading-relaxed mb-4">
-              ${art.summary}
-            </p>
           </div>
-          <div class="mt-auto space-y-3">
-            <div class="bg-slate-50 border border-slate-100 rounded-lg p-3.5">
-              <p class="font-mono text-[10px] uppercase tracking-wider text-teal-700 font-semibold mb-1">Why the Biology Matters</p>
-              <p class="text-xs text-slate-700 leading-relaxed">${art.whyBiologyMatters}</p>
+          <div class="px-6 pb-6 mt-auto space-y-3.5">
+            <div class="${getCalloutAccentClass(art.category)} rounded-r-lg p-3.5 shadow-2xs">
+              <p class="font-mono text-[11px] uppercase tracking-wide ${getCalloutTitleClass(art.category)} font-bold mb-1">
+                Why the Biology Matters
+              </p>
+              <p class="text-[13.5px] text-slate-900 leading-relaxed font-medium">
+                ${art.whyBiologyMatters}
+              </p>
             </div>
-            <div class="flex items-center justify-between pt-1 text-xs font-medium">
-              <span class="text-slate-500">Read digest &rarr;</span>
-              <a href="${art.url}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="text-teal-700 hover:text-teal-900 underline underline-offset-2">
-                Paper &nearr;
+            <div class="flex items-center justify-between pt-1 text-xs font-semibold">
+              <span class="text-slate-700 hover:text-slate-950">Read full digest &rarr;</span>
+              <a href="${art.url}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="text-teal-800 hover:text-teal-950 underline underline-offset-2">
+                Original Paper &nearr;
               </a>
             </div>
           </div>
@@ -1146,11 +1515,11 @@
     }
 
     scrollLeftBtn.addEventListener('click', () => {
-      grid.scrollBy({ left: -740, behavior: 'smooth' });
+      grid.scrollBy({ left: -760, behavior: 'smooth' });
     });
 
     scrollRightBtn.addEventListener('click', () => {
-      grid.scrollBy({ left: 740, behavior: 'smooth' });
+      grid.scrollBy({ left: 760, behavior: 'smooth' });
     });
 
     grid.addEventListener('scroll', () => {
@@ -1165,9 +1534,9 @@
       btn.addEventListener('click', () => {
         activeCategory = btn.dataset.category;
         document.querySelectorAll('.filter-btn').forEach((b) => {
-          b.className = 'filter-btn px-4 py-1.5 rounded-full text-sm font-medium bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 transition-colors';
+          b.className = 'filter-btn px-4 py-1.5 rounded-full text-sm font-medium bg-white border border-slate-300 text-slate-800 hover:bg-slate-100 transition-colors cursor-pointer';
         });
-        btn.className = 'filter-btn px-4 py-1.5 rounded-full text-sm font-medium bg-slate-900 text-white transition-colors';
+        btn.className = 'filter-btn px-4 py-1.5 rounded-full text-sm font-semibold bg-slate-900 text-white transition-colors cursor-pointer';
         renderArticles();
       });
     });
@@ -1193,13 +1562,13 @@
       const toolsPanel = document.getElementById('panel-tools');
 
       if (tab === 'benchmarks') {
-        benchBtn.className = 'px-4 py-1.5 rounded-md text-sm font-medium bg-slate-900 text-white transition-colors';
-        toolsBtn.className = 'px-4 py-1.5 rounded-md text-sm font-medium text-slate-600 hover:text-slate-900 transition-colors';
+        benchBtn.className = 'px-4 py-1.5 rounded-md text-sm font-semibold bg-slate-900 text-white transition-colors cursor-pointer';
+        toolsBtn.className = 'px-4 py-1.5 rounded-md text-sm font-semibold text-slate-700 hover:text-slate-950 transition-colors cursor-pointer';
         benchPanel.classList.remove('hidden');
         toolsPanel.classList.add('hidden');
       } else {
-        toolsBtn.className = 'px-4 py-1.5 rounded-md text-sm font-medium bg-slate-900 text-white transition-colors';
-        benchBtn.className = 'px-4 py-1.5 rounded-md text-sm font-medium text-slate-600 hover:text-slate-900 transition-colors';
+        toolsBtn.className = 'px-4 py-1.5 rounded-md text-sm font-semibold bg-slate-900 text-white transition-colors cursor-pointer';
+        benchBtn.className = 'px-4 py-1.5 rounded-md text-sm font-semibold text-slate-700 hover:text-slate-950 transition-colors cursor-pointer';
         toolsPanel.classList.remove('hidden');
         benchPanel.classList.add('hidden');
       }
@@ -1211,9 +1580,14 @@
     const modal = document.getElementById('article-modal');
     const closeModalBtn = document.getElementById('close-modal');
 
+    function openArticleById(articleId) {
+      const found = ARTICLES.find((a) => a.id === articleId);
+      if (found) openModal(found);
+    }
+
     function openModal(art) {
       document.getElementById('modal-category').textContent = art.category;
-      document.getElementById('modal-category').className = `px-2.5 py-0.5 rounded-full text-xs font-medium border ${getCategoryBadgeClass(art.category)}`;
+      document.getElementById('modal-category').className = `px-2.5 py-0.5 rounded-full text-xs font-semibold border ${getCategoryBadgeClass(art.category)}`;
       document.getElementById('modal-meta').textContent = `${art.journal} • ${art.date}`;
       document.getElementById('modal-title').textContent = art.title;
       document.getElementById('modal-biology').textContent = art.whyBiologyMatters;
@@ -1242,8 +1616,8 @@
       if (e.key === 'Escape') closeModal();
     });
 
-        // =========================================================================
-    // 4B. CONTRIBUTOR PITCH FORM (Standard POST via hidden iframe + email link)
+    // =========================================================================
+    // 4B. CONTRIBUTOR PITCH FORM
     // =========================================================================
     (function initPitchForm() {
       const form = document.getElementById('pitch-form');
@@ -1296,14 +1670,13 @@
         burst: false,
       };
 
-      // High-vibrancy jewel-toned palette
       const PALETTE = [
-        [20, 240, 210],   // vivid teal
-        [56, 200, 255],   // bright cyan-sky
-        [120, 130, 255],  // electric indigo
-        [210, 120, 255],  // luminous violet
-        [255, 105, 180],  // vibrant rose-pink
-        [255, 205, 55],   // warm gold-amber
+        [20, 240, 210],
+        [56, 200, 255],
+        [120, 130, 255],
+        [210, 120, 255],
+        [255, 105, 180],
+        [255, 205, 55],
       ];
 
       function buildParticles() {
@@ -1379,7 +1752,6 @@
       function animate() {
         time += 0.009;
 
-        // Subtle motion trail fade instead of hard clearRect for luminous, dynamic flow
         ctx.globalCompositeOperation = 'source-over';
         ctx.fillStyle = 'rgba(7, 11, 20, 0.28)';
         ctx.fillRect(0, 0, width, height);
