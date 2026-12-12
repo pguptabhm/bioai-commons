@@ -36,6 +36,10 @@
       box-shadow: 0 16px 32px -12px rgba(15, 23, 42, 0.14);
       border-color: #94A3B8;
     }
+    .dot-grid {
+      background-image: radial-gradient(#CBD5E1 1px, transparent 1px);
+      background-size: 14px 14px;
+    }
     .timeline-rail {
       scrollbar-width: thin;
       scrollbar-color: #64748B #E2E8F0;
@@ -657,9 +661,9 @@
         <p id="modal-meta" class="font-mono text-xs font-medium text-slate-600 mb-2"></p>
         <h3 id="modal-title" class="font-serif text-2xl sm:text-3xl font-semibold text-slate-950 leading-snug mb-5"></h3>
 
-        <!-- Optional Original Paper Figure in Modal -->
+        <!-- Original Paper Figure in Modal -->
         <div id="modal-figure-wrap" class="hidden mb-6 rounded-xl overflow-hidden border border-slate-200 bg-slate-50">
-          <img id="modal-figure-img" src="" alt="" class="w-full max-h-72 object-contain bg-white" />
+          <img id="modal-figure-img" src="" alt="" class="w-full max-h-80 object-contain bg-white p-2" />
           <p id="modal-figure-caption" class="px-4 py-2 text-xs font-mono text-slate-600 border-t border-slate-200"></p>
         </div>
 
@@ -710,6 +714,7 @@
       {
         id: 'porpoise-multimodal-2022',
         category: 'Oncology',
+        figure: null,
         journal: 'Cancer Cell',
         date: 'August 2022',
         yearOrder: 202208,
@@ -727,6 +732,8 @@
       {
         id: 'geneformer-2023',
         category: 'Oncology',
+        figure: 'https://media.springernature.com/lw685/springer-static/image/art%3A10.1038%2Fs41586-023-06139-9/MediaObjects/41586_2023_6139_Fig1_HTML.png',
+        figureCaption: 'Fig. 1: Geneformer pretraining and in silico network perturbation workflow (Theodoris et al., Nature)',
         journal: 'Nature',
         date: 'June 2023',
         yearOrder: 202306,
@@ -744,6 +751,8 @@
       {
         id: 'scgpt-2024',
         category: 'Oncology',
+        figure: 'https://media.springernature.com/lw685/springer-static/image/art%3A10.1038%2Fs41592-024-02201-0/MediaObjects/41592_2024_2201_Fig1_HTML.png',
+        figureCaption: 'Fig. 1: scGPT generative single-cell multi-omics architecture (Cui et al., Nat. Methods)',
         journal: 'Nature Methods',
         date: 'February 2024',
         yearOrder: 202402,
@@ -761,6 +770,8 @@
       {
         id: 'conch-pathology-2024',
         category: 'Oncology',
+        figure: 'https://media.springernature.com/lw685/springer-static/image/art%3A10.1038%2Fs41591-024-02856-4/MediaObjects/41591_2024_2856_Fig1_HTML.png',
+        figureCaption: 'Fig. 1: CONCH visual-language pretraining and zero-shot pathology tasks (Lu et al., Nat. Med.)',
         journal: 'Nature Medicine',
         date: 'March 2024',
         yearOrder: 202403,
@@ -778,6 +789,8 @@
       {
         id: 'chief-pathology-2024',
         category: 'Oncology',
+        figure: 'https://media.springernature.com/lw685/springer-static/image/art%3A10.1038%2Fs41586-024-07894-z/MediaObjects/41586_2024_7894_Fig1_HTML.png',
+        figureCaption: 'Fig. 1: CHIEF pan-cancer whole-slide pathology foundation framework (Wang et al., Nature)',
         journal: 'Nature',
         date: 'September 2024',
         yearOrder: 202409,
@@ -795,6 +808,7 @@
       {
         id: 'tahoe100m-2025',
         category: 'Oncology',
+        figure: null,
         journal: 'bioRxiv / Tahoe Therapeutics',
         date: 'April 2025',
         yearOrder: 202504,
@@ -812,6 +826,8 @@
       {
         id: 'spatial-tme-foundation-2025',
         category: 'Oncology',
+        figure: 'https://media.springernature.com/lw685/springer-static/image/art%3A10.1038%2Fs41588-025-02318-4/MediaObjects/41588_2025_2318_Fig1_HTML.png',
+        figureCaption: 'Fig. 1: Pan-cancer spatial multi-omics tumor–immune niche mapping (Nat. Genetics)',
         journal: 'Nature Genetics',
         date: 'September 2025',
         yearOrder: 202509,
@@ -829,6 +845,7 @@
       {
         id: 'pancreatic-spatial-multiomics-2026',
         category: 'Oncology',
+        figure: null,
         journal: 'Cancer Discovery',
         date: 'June 2026',
         yearOrder: 202606,
@@ -846,6 +863,8 @@
       {
         id: 'spacer-2026',
         category: 'Oncology',
+        figure: 'https://media.springernature.com/lw685/springer-static/image/art%3A10.1038%2Fs41551-026-01412-8/MediaObjects/41551_2026_1412_Fig1_HTML.png',
+        figureCaption: 'Fig. 1: SPACER spatial immune-barrier framework across 37 cancer datasets (Nat. Biomed. Eng.)',
         journal: 'Nature Biomedical Engineering',
         date: 'October 2026',
         yearOrder: 202610,
@@ -863,6 +882,8 @@
       {
         id: 'senescent-pbmc-multiomics-2022',
         category: 'Aging & Longevity',
+        figure: 'https://media.springernature.com/lw685/springer-static/image/art%3A10.1038%2Fs43587-022-00298-6/MediaObjects/43587_2022_298_Fig1_HTML.png',
+        figureCaption: 'Fig. 1: Single-cell transcriptomic and proteomic profiling of aged human PBMCs (Nat. Aging)',
         journal: 'Nature Aging',
         date: 'October 2022',
         yearOrder: 202210,
@@ -880,6 +901,8 @@
       {
         id: 'ai-senolytics-2023',
         category: 'Aging & Longevity',
+        figure: 'https://media.springernature.com/lw685/springer-static/image/art%3A10.1038%2Fs43587-023-00415-z/MediaObjects/43587_2023_415_Fig1_HTML.png',
+        figureCaption: 'Fig. 1: Deep neural network screening pipeline for small-molecule senolytics (Wong et al., Nat. Aging)',
         journal: 'Nature Aging',
         date: 'May 2023',
         yearOrder: 202305,
@@ -897,6 +920,8 @@
       {
         id: 'organ-aging-proteomics-2023',
         category: 'Aging & Longevity',
+        figure: 'https://media.springernature.com/lw685/springer-static/image/art%3A10.1038%2Fs41586-023-06802-1/MediaObjects/41586_2023_6802_Fig1_HTML.png',
+        figureCaption: 'Fig. 1: Organ-specific plasma proteomic aging clocks across 11 human organs (Oh et al., Nature)',
         journal: 'Nature',
         date: 'December 2023',
         yearOrder: 202312,
@@ -914,6 +939,8 @@
       {
         id: 'multiomics-nonlinear-aging-2024',
         category: 'Aging & Longevity',
+        figure: 'https://media.springernature.com/lw685/springer-static/image/art%3A10.1038%2Fs43587-024-00692-2/MediaObjects/43587_2024_692_Fig1_HTML.png',
+        figureCaption: 'Fig. 1: Nonlinear multi-omic waves across human adulthood (Shen et al., Nat. Aging)',
         journal: 'Nature Aging',
         date: 'August 2024',
         yearOrder: 202408,
@@ -931,6 +958,8 @@
       {
         id: 'ukb-proteomics-disease-2024',
         category: 'Aging & Longevity',
+        figure: 'https://media.springernature.com/lw685/springer-static/image/art%3A10.1038%2Fs41591-024-03142-z/MediaObjects/41591_2024_3142_Fig1_HTML.png',
+        figureCaption: 'Fig. 1: Sparse plasma proteomic disease risk prediction across 67 conditions (Carrasco-Zanini et al., Nat. Med.)',
         journal: 'Nature Medicine',
         date: 'August 2024',
         yearOrder: 202408,
@@ -948,6 +977,8 @@
       {
         id: 'ukb-proteomic-clock-mortality-2024',
         category: 'Aging & Longevity',
+        figure: 'https://media.springernature.com/lw685/springer-static/image/art%3A10.1038%2Fs41591-024-03164-7/MediaObjects/41591_2024_3164_Fig1_HTML.png',
+        figureCaption: 'Fig. 1: Cross-ancestry 204-protein aging clock and mortality risk (Argentieri et al., Nat. Med.)',
         journal: 'Nature Medicine',
         date: 'August 2024',
         yearOrder: 202408,
@@ -965,6 +996,7 @@
       {
         id: 'immune-aging-breast-cancer-2024',
         category: 'Aging & Longevity',
+        figure: null,
         journal: 'Cancer Immunology Research',
         date: 'November 2024',
         yearOrder: 202411,
@@ -982,6 +1014,7 @@
       {
         id: 'metabolomic-epigenetic-cancer-aging-2025',
         category: 'Aging & Longevity',
+        figure: null,
         journal: 'Cancer Discovery',
         date: 'March 2025',
         yearOrder: 202503,
@@ -999,6 +1032,8 @@
       {
         id: 'proteomic-metabolomic-aging-cancer-2025',
         category: 'Aging & Longevity',
+        figure: 'https://media.springernature.com/lw685/springer-static/image/art%3A10.1038%2Fs43587-025-00894-2/MediaObjects/43587_2025_894_Fig1_HTML.png',
+        figureCaption: 'Fig. 1: Integrated proteomic and metabolomic aging signatures (Nat. Aging)',
         journal: 'Nature Aging',
         date: 'July 2025',
         yearOrder: 202507,
@@ -1016,6 +1051,8 @@
       {
         id: 'aging-liver-ois-2026',
         category: 'Aging & Longevity',
+        figure: 'https://media.springernature.com/lw685/springer-static/image/art%3A10.1038%2Fs43587-026-01275-z/MediaObjects/43587_2026_1275_Fig1_HTML.png',
+        figureCaption: 'Fig. 1: Senescent hepatocyte clearance and Spp1+ macrophage remodeling (Nat. Aging)',
         journal: 'Nature Aging',
         date: 'November 2026',
         yearOrder: 202611,
@@ -1052,6 +1089,7 @@
       {
         id: 'diffdock-2023',
         category: 'Drug Discovery',
+        figure: null,
         journal: 'ICLR / Computational Structural Biology',
         date: 'February 2023',
         yearOrder: 202302,
@@ -1069,6 +1107,8 @@
       {
         id: 'alphafold3-2024',
         category: 'Drug Discovery',
+        figure: 'https://media.springernature.com/lw685/springer-static/image/art%3A10.1038%2Fs41586-024-07487-w/MediaObjects/41586_2024_7487_Fig1_HTML.png',
+        figureCaption: 'Fig. 1: AlphaFold 3 diffusion architecture for joint biomolecular complexes (Abramson et al., Nature)',
         journal: 'Nature',
         date: 'May 2024',
         yearOrder: 202405,
@@ -1086,6 +1126,7 @@
       {
         id: 'esm3-2024',
         category: 'Drug Discovery',
+        figure: null,
         journal: 'Science',
         date: 'July 2024',
         yearOrder: 202407,
@@ -1103,6 +1144,7 @@
       {
         id: 'boltz1-2024',
         category: 'Drug Discovery',
+        figure: null,
         journal: 'bioRxiv / Open Structural Biology',
         date: 'November 2024',
         yearOrder: 202411,
@@ -1120,6 +1162,7 @@
       {
         id: 'evo2-2025',
         category: 'Drug Discovery',
+        figure: null,
         journal: 'bioRxiv / Arc Institute',
         date: 'February 2025',
         yearOrder: 202502,
@@ -1137,6 +1180,7 @@
       {
         id: 'txgemma-2025',
         category: 'Drug Discovery',
+        figure: null,
         journal: 'arXiv / Google Research',
         date: 'April 2025',
         yearOrder: 202504,
@@ -1154,6 +1198,8 @@
       {
         id: 'virtual-lab-nanobodies-2025',
         category: 'Drug Discovery',
+        figure: 'https://media.springernature.com/lw685/springer-static/image/art%3A10.1038%2Fs41586-025-09442-9/MediaObjects/41586_2025_9442_Fig1_HTML.png',
+        figureCaption: 'Fig. 1: Virtual Lab multi-agent nanobody design and experimental validation (Swanson et al., Nature)',
         journal: 'Nature',
         date: 'July 2025',
         yearOrder: 202507,
@@ -1171,6 +1217,8 @@
       {
         id: 'nrdd-target-id-2026',
         category: 'Drug Discovery',
+        figure: 'https://media.springernature.com/lw685/springer-static/image/art%3A10.1038%2Fs41573-026-01184-9/MediaObjects/41573_2026_1184_Fig1_HTML.png',
+        figureCaption: 'Fig. 1: AI-assisted target identification and translational validation workflow (Nat. Rev. Drug Discov.)',
         journal: 'Nature Reviews Drug Discovery',
         date: 'April 2026',
         yearOrder: 202604,
@@ -1188,6 +1236,8 @@
       {
         id: 'rentosertib-clocks-2026',
         category: 'Drug Discovery',
+        figure: 'https://media.springernature.com/lw685/springer-static/image/art%3A10.1038%2Fs41587-026-03286-y/MediaObjects/41587_2026_3286_Fig1_HTML.png',
+        figureCaption: 'Fig. 1: Six proteomic aging clocks tracking Phase 2a IPF senomorphic response (Nat. Biotechnol.)',
         journal: 'Nature Biotechnology',
         date: 'September 2026',
         yearOrder: 202609,
@@ -1235,19 +1285,52 @@
       return 'text-indigo-900';
     }
 
-    // Renders ONLY real paper figures when present; hides cleanly if unavailable
-    function getCardFigureBlock(art) {
-      if (!art.figure) return '';
+    function getFallbackAccentText(cat) {
+      if (cat === 'Oncology') return 'text-teal-800';
+      if (cat === 'Aging & Longevity') return 'text-amber-800';
+      return 'text-indigo-800';
+    }
+
+    // Uniform h-40 bottom visual frame: real Figure 1 when available,
+    // or a clean white Study Scope & Dataset panel (also used on image error)
+    function getCardBottomFigure(art) {
+      const fallbackInner = `
+        <div class="w-full h-full dot-grid bg-slate-50/70 p-4 flex flex-col justify-between text-left">
+          <div>
+            <p class="font-mono text-[10px] font-bold uppercase tracking-wider ${getFallbackAccentText(art.category)} mb-1.5">
+              Dataset &amp; Study Scope
+            </p>
+            <p class="text-[13px] font-semibold text-slate-900 leading-snug">
+              ${art.dataset}
+            </p>
+          </div>
+          <div class="flex items-center justify-between pt-2 border-t border-slate-200/80">
+            <span class="text-[11px] font-medium text-slate-600 italic truncate pr-2">${art.journal}</span>
+            <span class="font-mono text-[10px] font-semibold text-slate-700 shrink-0">Figures in paper &nearr;</span>
+          </div>
+        </div>
+      `;
+
+      if (!art.figure) {
+        return `
+          <div class="h-40 rounded-lg border border-slate-200 bg-white overflow-hidden">
+            ${fallbackInner}
+          </div>
+        `;
+      }
+
       return `
-        <div class="relative bg-white border-b border-slate-200 overflow-hidden group">
+        <div class="relative h-40 rounded-lg border border-slate-200 bg-white overflow-hidden group">
           <img
             src="${art.figure}"
             alt="${art.title}"
             loading="lazy"
-            onerror="this.parentElement.style.display='none'"
-            class="w-full h-44 object-contain bg-white p-2 transition-transform duration-300 group-hover:scale-[1.03]"
+            onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+            class="w-full h-full object-contain bg-white p-2 transition-transform duration-300 group-hover:scale-[1.03]"
           />
-          ${art.figureCaption ? `<p class="px-3.5 py-1.5 bg-slate-900/90 text-[10.5px] font-mono text-slate-100 truncate">${art.figureCaption}</p>` : ''}
+          <div class="hidden w-full h-full">
+            ${fallbackInner}
+          </div>
         </div>
       `;
     }
@@ -1287,29 +1370,26 @@
 
       filtered.forEach((art) => {
         const card = document.createElement('article');
-        card.className = 'w-[325px] sm:w-[365px] shrink-0 snap-start bg-white border border-slate-300 rounded-xl overflow-hidden flex flex-col justify-between card-hover cursor-pointer shadow-sm';
+        card.className = 'w-[330px] sm:w-[370px] shrink-0 snap-start bg-white border border-slate-300 rounded-xl p-6 flex flex-col justify-between card-hover cursor-pointer shadow-sm';
         card.onclick = () => openModal(art);
 
         card.innerHTML = `
           <div>
-            ${getCardFigureBlock(art)}
-            <div class="p-6 pb-4">
-              <div class="flex items-center justify-between gap-2 mb-3">
-                <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold border ${getCategoryBadgeClass(art.category)}">
-                  ${art.category}
-                </span>
-                <span class="font-mono text-xs font-medium text-slate-600">${art.date}</span>
-              </div>
-              <h3 class="font-serif text-[1.32rem] font-semibold text-slate-950 leading-snug mb-1.5">
-                ${art.title}
-              </h3>
-              <p class="text-xs font-semibold text-slate-600 italic mb-3">${art.journal}</p>
-              <p class="text-[14.5px] text-slate-800 leading-relaxed">
-                ${art.summary}
-              </p>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold border ${getCategoryBadgeClass(art.category)}">
+                ${art.category}
+              </span>
+              <span class="font-mono text-xs font-medium text-slate-600">${art.date}</span>
             </div>
+            <h3 class="font-serif text-[1.35rem] font-semibold text-slate-950 leading-snug mb-1.5">
+              ${art.title}
+            </h3>
+            <p class="text-xs font-semibold text-slate-600 italic mb-3">${art.journal}</p>
+            <p class="text-[14.5px] text-slate-800 leading-relaxed mb-4">
+              ${art.summary}
+            </p>
           </div>
-          <div class="px-6 pb-6 mt-auto space-y-3.5">
+          <div class="mt-auto space-y-3.5">
             <div class="${getCalloutAccentClass(art.category)} rounded-r-lg p-3.5 shadow-2xs">
               <p class="font-mono text-[11px] uppercase tracking-wide ${getCalloutTitleClass(art.category)} font-bold mb-1">
                 Why the Biology Matters
@@ -1318,7 +1398,8 @@
                 ${art.whyBiologyMatters}
               </p>
             </div>
-            <div class="flex items-center justify-end pt-1 text-xs font-semibold">
+            ${getCardBottomFigure(art)}
+            <div class="flex items-center justify-end pt-0.5 text-xs font-semibold">
               <a href="${art.url}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="text-teal-800 hover:text-teal-950 underline underline-offset-2">
                 Original Paper &nearr;
               </a>
@@ -1333,11 +1414,11 @@
     }
 
     scrollLeftBtn.addEventListener('click', () => {
-      grid.scrollBy({ left: -760, behavior: 'smooth' });
+      grid.scrollBy({ left: -780, behavior: 'smooth' });
     });
 
     scrollRightBtn.addEventListener('click', () => {
-      grid.scrollBy({ left: 760, behavior: 'smooth' });
+      grid.scrollBy({ left: 780, behavior: 'smooth' });
     });
 
     grid.addEventListener('scroll', () => {
