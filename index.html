@@ -556,15 +556,113 @@
       </div>
     </section>
 
-    <!-- Section 4: Contributors -->
-    <section id="contributors" class="scroll-mt-24">
+    <!-- Visual Divider -->
+    <div class="border-t border-slate-200/90"></div>
+
+    <!-- Section 4: Contributors (Spotlight + Pitch Box) -->
+    <section id="contributors" class="scroll-mt-24 space-y-8">
+      <div>
+        <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-slate-950 tracking-tight">Contributors</h2>
+        <p class="text-sm sm:text-base text-slate-700 mt-1">
+          Research perspectives and paper snapshots from scientists across machine learning and biology.
+        </p>
+      </div>
+
+      <!-- Featured Contributor Spotlight Card -->
+      <article class="bg-white border border-slate-300 rounded-2xl overflow-hidden shadow-sm">
+        <div class="grid grid-cols-1 lg:grid-cols-12">
+          <!-- Left Column: Author Byline -->
+          <div class="lg:col-span-4 bg-slate-50/85 border-b lg:border-b-0 lg:border-r border-slate-200 p-6 sm:p-8 flex flex-col justify-between gap-6">
+            <div>
+              <span class="inline-flex items-center px-2.5 py-1 rounded-full font-mono text-[11px] font-semibold uppercase tracking-wider bg-indigo-50 text-indigo-900 border border-indigo-200 mb-6">
+                Contributor Spotlight
+              </span>
+
+              <div class="flex items-center lg:flex-col lg:items-start gap-4">
+                <div class="relative shrink-0">
+                  <img
+                    src="libo-sun.jpg"
+                    alt="Libo Sun"
+                    onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+                    class="w-20 h-20 rounded-full object-cover border-2 border-indigo-600/30 shadow-sm bg-slate-200"
+                  />
+                  <div class="hidden w-20 h-20 rounded-full bg-slate-900 text-white border-2 border-indigo-500/40 shadow-sm flex items-center justify-center font-serif text-2xl font-semibold tracking-tight">
+                    LS
+                  </div>
+                </div>
+                <div>
+                  <h3 class="font-serif text-2xl font-semibold text-slate-950 leading-tight">
+                    Libo Sun
+                  </h3>
+                  <p class="text-sm font-medium text-slate-700 mt-1">
+                    CS PhD Candidate &amp; Data Scientist
+                  </p>
+                  <p class="text-xs font-mono text-slate-500 mt-0.5">
+                    Auburn University
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="pt-4 border-t border-slate-200/90">
+              <a
+                href="https://www.linkedin.com/in/fishee/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-white border border-slate-300 hover:border-slate-900 text-xs font-semibold text-slate-800 hover:text-slate-950 transition-colors shadow-2xs"
+              >
+                <svg class="w-4 h-4 fill-current text-[#0A66C2]" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M19 3A2 2 0 0 1 21 5V19A2 2 0 0 1 19 21H5A2 2 0 0 1 3 19V5A2 2 0 0 1 5 3H19M18.5 18.5V13.2A3.26 3.26 0 0 0 15.24 9.94C14.39 9.94 13.4 10.46 12.92 11.24V10.13H10.13V18.5H12.92V13.57C12.92 12.8 13.54 12.17 14.31 12.17A1.4 1.4 0 0 1 15.71 13.57V18.5H18.5M6.88 8.56A1.68 1.68 0 0 0 8.56 6.88C8.56 5.95 7.81 5.19 6.88 5.19A1.69 1.69 0 0 0 5.19 6.88C5.19 7.81 5.95 8.56 6.88 8.56M8.27 18.5V10.13H5.5V18.5H8.27Z"/>
+                </svg>
+                LinkedIn Profile &nearr;
+              </a>
+            </div>
+          </div>
+
+          <!-- Right Column: Paper Snapshot -->
+          <div class="lg:col-span-8 p-6 sm:p-8 flex flex-col justify-between">
+            <div>
+              <p class="font-mono text-xs font-semibold text-indigo-800 mb-2">
+                Transactions on Machine Learning Research &middot; November 2026
+              </p>
+              <h4 class="font-serif text-2xl sm:text-[1.65rem] font-semibold text-slate-950 leading-snug mb-2">
+                Regularize or Localize: When Training-Time KV-Cache Geometry Pays Under Quantization
+              </h4>
+              <p class="text-xs font-medium text-slate-600 mb-5">
+                Libo Sun, Po-Wei Harn, Zewei Zhang, Peixiong He, Xiao Qin
+              </p>
+
+              <div class="space-y-3.5 text-[15px] text-slate-800 leading-relaxed">
+                <p>
+                  Language models reading long inputs keep a growing &ldquo;key/value cache&rdquo;, and that cache is often what exhausts memory. The usual remedy is to compress it to a few bits per number. We asked whether training can make the cache compress better. Using 110-million-parameter models trained on 10 billion tokens of web text, we added a regularizer that acts directly on the cache. It worked as designed: cache anisotropy (vectors crowding into a few shared directions) fell by 94%, and the model tolerated crude 3-bit compression far better than the baseline.
+                </p>
+                <p>
+                  The advantage did not survive a better compressor. Under a standard token-local scheme, all seven training variants performed about the same, and the regularized model carried a small accuracy cost. In this regime, choosing the right quantizer mattered more than retraining.
+                </p>
+              </div>
+            </div>
+
+            <!-- Bio-Bridge Callout -->
+            <div class="mt-6 bg-indigo-50/75 border-l-4 border-indigo-600 rounded-r-lg p-4">
+              <p class="font-mono text-[11px] uppercase tracking-wider text-indigo-900 font-bold mb-1">
+                Why It Matters for Biomedical AI
+              </p>
+              <p class="text-sm text-slate-900 leading-relaxed font-medium">
+                No biological data were used; the relevance to biomedical AI is the memory bottleneck shared by long-context Transformer models.
+              </p>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Contributor Pitch Box -->
       <div class="bg-[#070B14] text-white rounded-2xl p-8 sm:p-10 border border-slate-800 shadow-lg">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           <div class="lg:col-span-5">
             <p class="font-mono text-xs font-semibold uppercase tracking-widest text-teal-400 mb-2">Community Contributions</p>
-            <h2 class="font-serif text-3xl font-semibold text-white mb-3">Share Your Perspective with the Community</h2>
+            <h3 class="font-serif text-3xl font-semibold text-white mb-3">Share Your Perspective with the Community</h3>
             <p class="text-slate-200 text-sm sm:text-base leading-relaxed">
-              Share your perspective on these topics with the community through a concise paper digest, benchmark note, or translational commentary. Guest contributions include a full author byline and profile link.
+              Scientists, researchers, postdocs, and PhD students are invited to contribute a concise perspective, paper snapshot, benchmark finding, or translational takeaway. Published pieces include a full author byline and profile link.
             </p>
           </div>
 
