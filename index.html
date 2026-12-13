@@ -335,3 +335,1570 @@
                 <td class="py-4 px-5 whitespace-nowrap"><span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-indigo-50 text-indigo-900 border border-indigo-300">Protein Engineering</span></td>
                 <td class="py-4 px-5">Zero-shot and supervised prediction of mutation effects across ~250+ deep mutational scanning (DMS) assays.</td>
                 <td class="py-4 px-5">Models often fail on epistatic multi-mutant interactions and gain-of-function variants outside evolutionary conservation.</td>
+                <td class="py-4 px-5 whitespace-nowrap">
+                  <a href="https://proteingym.org/" target="_blank" rel="noopener noreferrer" class="text-teal-800 hover:text-teal-950 font-semibold underline underline-offset-2">
+                    NeurIPS / Marks Lab &nearr;
+                  </a>
+                </td>
+              </tr>
+              <tr class="hover:bg-slate-50 transition-colors">
+                <td class="py-4 px-5 font-semibold text-slate-950">Therapeutics Data Commons (TDC)</td>
+                <td class="py-4 px-5 whitespace-nowrap"><span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-indigo-50 text-indigo-900 border border-indigo-300">Drug Discovery</span></td>
+                <td class="py-4 px-5">Standardized ADMET, target binding affinity, drug-response, and clinical trial outcome prediction across 60+ datasets.</td>
+                <td class="py-4 px-5">Performance drops sharply under strict chemical scaffold splits when models must generalize to novel chemotypes.</td>
+                <td class="py-4 px-5 whitespace-nowrap">
+                  <a href="https://tdcommons.ai/" target="_blank" rel="noopener noreferrer" class="text-teal-800 hover:text-teal-950 font-semibold underline underline-offset-2">
+                    TDC Benchmark &nearr;
+                  </a>
+                </td>
+              </tr>
+              <tr class="hover:bg-slate-50 transition-colors">
+                <td class="py-4 px-5 font-semibold text-slate-950">Open Problems in Single-Cell Analysis</td>
+                <td class="py-4 px-5 whitespace-nowrap"><span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-teal-50 text-teal-900 border border-teal-300">Transcriptomics</span></td>
+                <td class="py-4 px-5">Living community benchmark evaluating batch integration, cell-type label projection, and spatial decomposition.</td>
+                <td class="py-4 px-5">Large single-cell foundation models frequently underperform simpler classical baselines on noisy batch integration.</td>
+                <td class="py-4 px-5 whitespace-nowrap">
+                  <a href="https://openproblems.bio/" target="_blank" rel="noopener noreferrer" class="text-teal-800 hover:text-teal-950 font-semibold underline underline-offset-2">
+                    OpenProblems.bio &nearr;
+                  </a>
+                </td>
+              </tr>
+              <tr class="hover:bg-slate-50 transition-colors">
+                <td class="py-4 px-5 font-semibold text-slate-950">Perturb-Bench</td>
+                <td class="py-4 px-5 whitespace-nowrap"><span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-teal-50 text-teal-900 border border-teal-300">Causal Genetics</span></td>
+                <td class="py-4 px-5">Predicts single-cell transcriptional responses to unseen single and combinatorial CRISPR perturbations.</td>
+                <td class="py-4 px-5">Models tend to predict average control-cell drift rather than true epistatic gene-network responses.</td>
+                <td class="py-4 px-5 whitespace-nowrap">
+                  <a href="https://arxiv.org/abs/2406.03638" target="_blank" rel="noopener noreferrer" class="text-teal-800 hover:text-teal-950 font-semibold underline underline-offset-2">
+                    arXiv / Perturb-Bench &nearr;
+                  </a>
+                </td>
+              </tr>
+              <tr class="hover:bg-slate-50 transition-colors">
+                <td class="py-4 px-5 font-semibold text-slate-950">BioASQ</td>
+                <td class="py-4 px-5 whitespace-nowrap"><span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-900 border border-slate-300">Biomedical QA</span></td>
+                <td class="py-4 px-5">Large-scale semantic indexing, biomedical evidence retrieval, and exact/ideal question answering from PubMed.</td>
+                <td class="py-4 px-5">Hallucinates mechanistic citations or conflates preclinical animal findings with clinical trial outcomes.</td>
+                <td class="py-4 px-5 whitespace-nowrap">
+                  <a href="http://www.bioasq.org/" target="_blank" rel="noopener noreferrer" class="text-teal-800 hover:text-teal-950 font-semibold underline underline-offset-2">
+                    BioASQ Challenge &nearr;
+                  </a>
+                </td>
+              </tr>
+              <tr class="hover:bg-slate-50 transition-colors">
+                <td class="py-4 px-5 font-semibold text-slate-950">BixBench</td>
+                <td class="py-4 px-5 whitespace-nowrap"><span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-900 border border-slate-300">Bioinformatics Agents</span></td>
+                <td class="py-4 px-5">End-to-end execution of real computational biology workflows (differential expression, QC, survival modeling).</td>
+                <td class="py-4 px-5">Agents struggle with silent statistical errors, wrong covariate adjustment, and unverified data filtering.</td>
+                <td class="py-4 px-5 whitespace-nowrap">
+                  <a href="https://arxiv.org/abs/2503.00096" target="_blank" rel="noopener noreferrer" class="text-teal-800 hover:text-teal-950 font-semibold underline underline-offset-2">
+                    arXiv (FutureHouse) &nearr;
+                  </a>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Table 2: Applied Tools -->
+      <div id="panel-tools" class="hidden bg-white border border-slate-300 rounded-xl overflow-hidden shadow-sm">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-slate-100 border-b border-slate-300 text-xs font-mono font-semibold uppercase tracking-wider text-slate-700">
+                <th class="py-3.5 px-5">Tool / Study</th>
+                <th class="py-3.5 px-5">Domain</th>
+                <th class="py-3.5 px-5">Data Modality</th>
+                <th class="py-3.5 px-5">Key Biological Takeaway</th>
+                <th class="py-3.5 px-5">Source</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200 text-sm text-slate-800">
+              <tr class="hover:bg-slate-50 transition-colors">
+                <td class="py-4 px-5 font-semibold text-slate-950">ICEBERG</td>
+                <td class="py-4 px-5 whitespace-nowrap"><span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-indigo-50 text-indigo-900 border border-indigo-300">Drug Discovery</span></td>
+                <td class="py-4 px-5 font-mono text-xs text-slate-700">Tandem mass spectrometry</td>
+                <td class="py-4 px-5">Identifies unknown small molecules and metabolites to accelerate drug discovery and diagnostics.</td>
+                <td class="py-4 px-5 whitespace-nowrap">
+                  <a href="https://news.mit.edu/2026/better-way-to-identify-unknown-molecules-1209" target="_blank" rel="noopener noreferrer" class="text-teal-800 hover:text-teal-950 font-semibold underline underline-offset-2">
+                    MIT (Dec 2026) &nearr;
+                  </a>
+                </td>
+              </tr>
+              <tr class="hover:bg-slate-50 transition-colors">
+                <td class="py-4 px-5 font-semibold text-slate-950">SPACER</td>
+                <td class="py-4 px-5 whitespace-nowrap"><span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-teal-50 text-teal-900 border border-teal-300">Oncology</span></td>
+                <td class="py-4 px-5 font-mono text-xs text-slate-700">Spatial transcriptomics (37 datasets)</td>
+                <td class="py-4 px-5">Maps immune cell recruitment barriers and identifies mucins blocking T-cell infiltration.</td>
+                <td class="py-4 px-5 whitespace-nowrap">
+                  <a href="https://doi.org/10.1038/s41551-026-01412-8" target="_blank" rel="noopener noreferrer" class="text-teal-800 hover:text-teal-950 font-semibold underline underline-offset-2">
+                    Nat. Biomed. Eng. &nearr;
+                  </a>
+                </td>
+              </tr>
+              <tr class="hover:bg-slate-50 transition-colors">
+                <td class="py-4 px-5 font-semibold text-slate-950">Proteomic Aging Clocks (Phase 2a)</td>
+                <td class="py-4 px-5 whitespace-nowrap"><span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-indigo-50 text-indigo-900 border border-indigo-300">Drug Discovery</span></td>
+                <td class="py-4 px-5 font-mono text-xs text-slate-700">Clinical plasma proteomics (6 clocks)</td>
+                <td class="py-4 px-5">Tracks biological age shift and senomorphic markers (SPP1, MMP13) in rentosertib-treated patients.</td>
+                <td class="py-4 px-5 whitespace-nowrap">
+                  <a href="https://doi.org/10.1038/s41587-026-03286-y" target="_blank" rel="noopener noreferrer" class="text-teal-800 hover:text-teal-950 font-semibold underline underline-offset-2">
+                    Nat. Biotechnol. &nearr;
+                  </a>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Visual Divider -->
+    <div class="border-t border-slate-200/90"></div>
+
+    <!-- Section 3: Methods Explainers (Anchored Directly to Featured Papers) -->
+    <section id="methods" class="scroll-mt-24">
+      <div class="mb-8">
+        <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-slate-950 tracking-tight">How to Read These Studies: Core Methods</h2>
+        <p class="text-sm sm:text-base text-slate-700 mt-1 max-w-3xl">
+          Understanding the underlying experimental data explains why an AI model succeeds—and which biological artifacts can mislead it. Click any linked study below to open its digest.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <!-- Card 1 -->
+        <div class="bg-white border border-slate-300 rounded-xl p-6 flex flex-col justify-between card-hover">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="px-2.5 py-0.5 rounded-md font-mono text-xs font-semibold bg-teal-50 text-teal-900 border border-teal-200">Spatial Biology</span>
+              <span class="text-xs font-mono text-slate-500">Tissue Architecture</span>
+            </div>
+            <h3 class="font-serif text-xl font-semibold text-slate-950 mb-3">Spatial Transcriptomics &amp; Immune Mapping</h3>
+            <p class="text-sm text-slate-800 leading-relaxed mb-4">
+              Unlike bulk or standard dissociated single-cell RNA-seq, spatial profiling preserves where cells sit inside a tissue section. Graph and spatial AI models use these coordinates to distinguish whether cytotoxic T cells are actively infiltrating a tumor bed or physically stalled behind stromal and mucin barriers.
+            </p>
+            <div class="bg-slate-50 border-l-4 border-teal-600 rounded-r-lg p-3 mb-5">
+              <p class="text-xs font-semibold text-slate-900 mb-0.5">What AI Models Often Miss:</p>
+              <p class="text-xs text-slate-700 leading-relaxed">Cell-type abundance alone does not equal functional engagement without physical proximity and ligand-receptor co-localization.</p>
+            </div>
+          </div>
+          <div class="pt-3 border-t border-slate-200">
+            <p class="font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-600 mb-2">Featured in Digests:</p>
+            <div class="flex flex-wrap gap-1.5">
+              <button onclick="openArticleById('spacer-2026')" class="text-xs font-semibold text-teal-800 hover:text-teal-950 bg-teal-50/80 hover:bg-teal-100 border border-teal-200 px-2.5 py-1 rounded-md transition-colors cursor-pointer">
+                SPACER (2026) &rarr;
+              </button>
+              <button onclick="openArticleById('pancreatic-spatial-multiomics-2026')" class="text-xs font-semibold text-teal-800 hover:text-teal-950 bg-teal-50/80 hover:bg-teal-100 border border-teal-200 px-2.5 py-1 rounded-md transition-colors cursor-pointer">
+                PDAC Spatial AI &rarr;
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="bg-white border border-slate-300 rounded-xl p-6 flex flex-col justify-between card-hover">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="px-2.5 py-0.5 rounded-md font-mono text-xs font-semibold bg-amber-50 text-amber-900 border border-amber-200">Clinical Biomarkers</span>
+              <span class="text-xs font-mono text-slate-500">Plasma Proteomics</span>
+            </div>
+            <h3 class="font-serif text-xl font-semibold text-slate-950 mb-3">Proteomic Clocks in Clinical Trials</h3>
+            <p class="text-sm text-slate-800 leading-relaxed mb-4">
+              Proteomic aging clocks estimate organ-specific and systemic biological age from circulating blood proteins. Comparing multiple independent clocks inside interventional drug trials helps separate reproducible pathway modulation (such as senomorphic suppression) from single-assay noise.
+            </p>
+            <div class="bg-slate-50 border-l-4 border-amber-500 rounded-r-lg p-3 mb-5">
+              <p class="text-xs font-semibold text-slate-900 mb-0.5">What AI Models Often Miss:</p>
+              <p class="text-xs text-slate-700 leading-relaxed">A clock trained on observational mortality can shift acutely due to transient inflammation rather than true tissue rejuvenation.</p>
+            </div>
+          </div>
+          <div class="pt-3 border-t border-slate-200">
+            <p class="font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-600 mb-2">Featured in Digests:</p>
+            <div class="flex flex-wrap gap-1.5">
+              <button onclick="openArticleById('rentosertib-clocks-2026')" class="text-xs font-semibold text-amber-900 hover:text-amber-950 bg-amber-50/80 hover:bg-amber-100 border border-amber-200 px-2.5 py-1 rounded-md transition-colors cursor-pointer">
+                Rentosertib Phase 2a &rarr;
+              </button>
+              <button onclick="openArticleById('organ-aging-proteomics-2023')" class="text-xs font-semibold text-amber-900 hover:text-amber-950 bg-amber-50/80 hover:bg-amber-100 border border-amber-200 px-2.5 py-1 rounded-md transition-colors cursor-pointer">
+                Organ Aging Clocks &rarr;
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="bg-white border border-slate-300 rounded-xl p-6 flex flex-col justify-between card-hover">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="px-2.5 py-0.5 rounded-md font-mono text-xs font-semibold bg-indigo-50 text-indigo-900 border border-indigo-200">Single-Cell &amp; Evaluation</span>
+              <span class="text-xs font-mono text-slate-500">Causal Generalization</span>
+            </div>
+            <h3 class="font-serif text-xl font-semibold text-slate-950 mb-3">Single-Cell Foundation Models &amp; Benchmarks</h3>
+            <p class="text-sm text-slate-800 leading-relaxed mb-4">
+              Single-cell transcriptomic transformers learn gene co-expression patterns across tens of millions of cells to predict perturbation outcomes. Rigorous domain benchmarks test whether these models generalize to unseen cell states and causal gene networks rather than memorizing average expression.
+            </p>
+            <div class="bg-slate-50 border-l-4 border-indigo-600 rounded-r-lg p-3 mb-5">
+              <p class="text-xs font-semibold text-slate-900 mb-0.5">What AI Models Often Miss:</p>
+              <p class="text-xs text-slate-700 leading-relaxed">High accuracy on textbook QA or cell-type clustering does not guarantee reliable out-of-distribution CRISPR perturbation prediction.</p>
+            </div>
+          </div>
+          <div class="pt-3 border-t border-slate-200">
+            <p class="font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-600 mb-2">Featured in Digests:</p>
+            <div class="flex flex-wrap gap-1.5">
+              <button onclick="openArticleById('geneformer-2023')" class="text-xs font-semibold text-indigo-900 hover:text-indigo-950 bg-indigo-50/80 hover:bg-indigo-100 border border-indigo-200 px-2.5 py-1 rounded-md transition-colors cursor-pointer">
+                Geneformer &rarr;
+              </button>
+              <button onclick="openArticleById('scgpt-2024')" class="text-xs font-semibold text-indigo-900 hover:text-indigo-950 bg-indigo-50/80 hover:bg-indigo-100 border border-indigo-200 px-2.5 py-1 rounded-md transition-colors cursor-pointer">
+                scGPT &rarr;
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Visual Divider -->
+    <div class="border-t border-slate-200/90"></div>
+
+    <!-- Section 4: Contributors (Spotlight + Pitch Box) -->
+    <section id="contributors" class="scroll-mt-24 space-y-8">
+      <div>
+        <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-slate-950 tracking-tight">Contributors</h2>
+      </div>
+
+      <!-- Featured Contributor Spotlight Card -->
+      <article class="bg-white border border-slate-300 rounded-2xl overflow-hidden shadow-md">
+        <div class="grid grid-cols-1 lg:grid-cols-12">
+          <!-- Left Column: Larger Headshot + Complete LinkedIn Bio -->
+          <div class="lg:col-span-4 bg-slate-50 border-b lg:border-b-0 lg:border-r border-slate-200 p-6 sm:p-8 flex flex-col justify-start">
+            <div class="mb-6">
+              <span class="inline-flex items-center px-3.5 py-1.5 rounded-full font-mono text-xs font-bold uppercase tracking-wider bg-slate-900 text-white shadow-xs">
+                Contributor Spotlight
+              </span>
+            </div>
+
+            <div class="flex flex-col sm:flex-row lg:flex-col items-start gap-6">
+              <div class="relative shrink-0">
+                <img
+                  src="libo-sun.jpg"
+                  alt="Libo Sun"
+                  onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+                  class="w-36 h-36 sm:w-40 sm:h-40 rounded-full object-cover border-4 border-white ring-2 ring-indigo-600/30 shadow-md bg-slate-200"
+                />
+                <div class="hidden w-36 h-36 sm:w-40 sm:h-40 rounded-full bg-slate-900 text-white border-4 border-white ring-2 ring-indigo-500/40 shadow-md flex items-center justify-center font-serif text-4xl font-bold tracking-tight">
+                  LS
+                </div>
+              </div>
+              <div>
+                <h3 class="font-serif text-3xl font-bold text-slate-950 leading-tight">
+                  Libo Sun
+                </h3>
+                <p class="text-[15px] font-semibold text-slate-900 mt-1.5 leading-snug">
+                  CS PhD Candidate &amp; Data Scientist
+                </p>
+                <p class="text-sm text-slate-700 mt-1 leading-relaxed">
+                  Advancing AI through Evolutionary Algorithms
+                </p>
+                <div class="mt-3 pt-3 border-t border-slate-200/90 space-y-0.5 text-xs font-medium text-slate-600">
+                  <p class="font-semibold text-slate-800">Auburn University</p>
+                  <p>Aurora, Ontario, Canada</p>
+                </div>
+
+                <div class="mt-5">
+                  <a
+                    href="https://www.linkedin.com/in/fishee/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-white border border-slate-300 hover:border-slate-900 text-sm font-semibold text-slate-900 transition-colors shadow-xs"
+                  >
+                    <svg class="w-4 h-4 fill-current text-[#0A66C2]" viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M19 3A2 2 0 0 1 21 5V19A2 2 0 0 1 19 21H5A2 2 0 0 1 3 19V5A2 2 0 0 1 5 3H19M18.5 18.5V13.2A3.26 3.26 0 0 0 15.24 9.94C14.39 9.94 13.4 10.46 12.92 11.24V10.13H10.13V18.5H12.92V13.57C12.92 12.8 13.54 12.17 14.31 12.17A1.4 1.4 0 0 1 15.71 13.57V18.5H18.5M6.88 8.56A1.68 1.68 0 0 0 8.56 6.88C8.56 5.95 7.81 5.19 6.88 5.19A1.69 1.69 0 0 0 5.19 6.88C5.19 7.81 5.95 8.56 6.88 8.56M8.27 18.5V10.13H5.5V18.5H8.27Z"/>
+                    </svg>
+                    LinkedIn Profile &nearr;
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Paper Snapshot -->
+          <div class="lg:col-span-8 p-6 sm:p-8 flex flex-col justify-between">
+            <div>
+              <p class="font-mono text-xs sm:text-sm font-bold text-indigo-800 mb-2">
+                Transactions on Machine Learning Research &middot; November 2026
+              </p>
+              <h4 class="font-serif text-2xl sm:text-[1.75rem] font-bold text-slate-950 leading-snug mb-2.5">
+                Regularize or Localize: When Training-Time KV-Cache Geometry Pays Under Quantization
+              </h4>
+              <p class="text-sm font-medium text-slate-700 mb-5">
+                <strong class="font-bold text-slate-950">Libo Sun</strong>, Po-Wei Harn, Zewei Zhang, Peixiong He, Xiao Qin
+              </p>
+
+              <div class="space-y-3.5 text-[15.5px] text-slate-800 leading-relaxed">
+                <p>
+                  Language models reading long inputs keep a growing &ldquo;key/value cache&rdquo;, and that cache is often what exhausts memory. The usual remedy is to compress it to a few bits per number. We asked whether training can make the cache compress better. Using 110-million-parameter models trained on 10 billion tokens of web text, we added a regularizer that acts directly on the cache. It worked as designed: cache anisotropy (vectors crowding into a few shared directions) fell by 94%, and the model tolerated crude 3-bit compression far better than the baseline.
+                </p>
+                <p>
+                  The advantage did not survive a better compressor. Under a standard token-local scheme, all seven training variants performed about the same, and the regularized model carried a small accuracy cost. In this regime, choosing the right quantizer mattered more than retraining.
+                </p>
+              </div>
+            </div>
+
+            <!-- Bio-Bridge Callout -->
+            <div class="mt-6 bg-indigo-50 border-l-4 border-indigo-700 rounded-r-lg p-4 sm:p-5">
+              <p class="font-mono text-xs uppercase tracking-wider text-indigo-950 font-bold mb-1.5">
+                Why It Matters for Biomedical AI
+              </p>
+              <p class="text-[15px] text-slate-950 leading-relaxed font-semibold">
+                No biological data were used; the relevance to biomedical AI is the memory bottleneck shared by long-context Transformer models.
+              </p>
+            </div>
+
+            <!-- Paper Link -->
+            <div class="mt-5 pt-4 border-t border-slate-200 flex items-center justify-end">
+              <a
+                href="https://arxiv.org/abs/2607.17019"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-slate-900 hover:bg-indigo-900 text-white text-sm font-semibold transition-colors shadow-xs"
+              >
+                Read Paper &nearr;
+              </a>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Contributor Pitch Box -->
+      <div class="bg-[#070B14] text-white rounded-2xl p-8 sm:p-10 border border-slate-800 shadow-lg">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <div class="lg:col-span-5">
+            <p class="font-mono text-xs font-semibold uppercase tracking-widest text-teal-400 mb-2">Community Contributions</p>
+            <h3 class="font-serif text-3xl font-semibold text-white mb-3">Share Your Perspective with the Community</h3>
+            <p class="text-slate-200 text-sm sm:text-base leading-relaxed">
+              Scientists, researchers, postdocs, and PhD students are invited to contribute a concise perspective, paper snapshot, benchmark finding, or translational takeaway. Published pieces include a full author byline and profile link.
+            </p>
+          </div>
+
+          <div class="lg:col-span-7 bg-slate-900/90 border border-slate-700/80 rounded-xl p-6">
+            <iframe name="pitch-hidden-frame" id="pitch-hidden-frame" class="hidden" title="Form submission target"></iframe>
+            <form
+              id="pitch-form"
+              action="https://formsubmit.co/priyanka.res.in@gmail.com"
+              method="POST"
+              target="pitch-hidden-frame"
+              class="space-y-4"
+            >
+              <input type="hidden" name="_subject" id="pitch-subject" value="BioAI Commons Contributor Pitch" />
+              <input type="hidden" name="_captcha" value="false" />
+              <input type="hidden" name="_template" value="table" />
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="pitch-name" class="block text-xs font-medium text-slate-200 mb-1.5">Your Name *</label>
+                  <input
+                    id="pitch-name"
+                    name="name"
+                    type="text"
+                    required
+                    placeholder="Dr. Maya Lin"
+                    class="w-full px-3.5 py-2 rounded-lg bg-slate-950 border border-slate-700 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-teal-400"
+                  />
+                </div>
+                <div>
+                  <label for="pitch-email" class="block text-xs font-medium text-slate-200 mb-1.5">Email *</label>
+                  <input
+                    id="pitch-email"
+                    name="email"
+                    type="email"
+                    required
+                    placeholder="maya.lin@example.org"
+                    class="w-full px-3.5 py-2 rounded-lg bg-slate-950 border border-slate-700 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-teal-400"
+                  />
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="pitch-interest" class="block text-xs font-medium text-slate-200 mb-1.5">Area of Interest *</label>
+                  <select
+                    id="pitch-interest"
+                    name="interest"
+                    required
+                    class="w-full px-3.5 py-2 rounded-lg bg-slate-950 border border-slate-700 text-sm text-white focus:outline-none focus:border-teal-400"
+                  >
+                    <option value="Oncology">Oncology</option>
+                    <option value="Aging & Longevity">Aging &amp; Longevity</option>
+                    <option value="Drug Discovery">Drug Discovery</option>
+                    <option value="Benchmarks & Methods">Benchmarks &amp; Methods</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="pitch-link" class="block text-xs font-medium text-slate-200 mb-1.5">LinkedIn / Website (Optional)</label>
+                  <input
+                    id="pitch-link"
+                    name="linkedin_or_website"
+                    type="text"
+                    placeholder="https://linkedin.com/in/... or website"
+                    class="w-full px-3.5 py-2 rounded-lg bg-slate-950 border border-slate-700 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-teal-400"
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label for="pitch-topic" class="block text-xs font-medium text-slate-200 mb-1.5">Proposed Topic &amp; Takeaway *</label>
+                <textarea
+                  id="pitch-topic"
+                  name="topic_and_takeaway"
+                  rows="3"
+                  required
+                  placeholder="Share the paper or topic you want to cover and the key biological takeaway..."
+                  class="w-full px-3.5 py-2 rounded-lg bg-slate-950 border border-slate-700 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-teal-400"
+                ></textarea>
+              </div>
+
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-1">
+                <button
+                  id="pitch-submit-btn"
+                  type="submit"
+                  class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg bg-teal-500 hover:bg-teal-400 text-slate-950 font-semibold text-sm transition-colors cursor-pointer"
+                >
+                  Send Pitch
+                </button>
+                <p id="pitch-status" class="text-xs text-slate-200"></p>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 5: About the Hub -->
+    <section id="about" class="scroll-mt-24 border-t border-slate-300 pt-12">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
+        <div class="md:col-span-7">
+          <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-slate-950 mb-3">About BioAI Commons</h2>
+          <p class="text-sm sm:text-base text-slate-700 leading-relaxed">
+            An independent public hub tracking artificial intelligence in life sciences through a biological and translational lens. Rather than stopping at model architecture, each digest highlights what a study or dataset reveals about cancer biology, aging mechanisms, and therapeutic discovery.
+          </p>
+        </div>
+        <div class="md:col-span-5 bg-white border border-slate-300 rounded-xl p-6 shadow-sm">
+          <p class="font-mono text-xs font-semibold uppercase tracking-wider text-teal-800 mb-3">
+            Editor &amp; Curator
+          </p>
+          <div class="flex items-start gap-4 mb-4">
+            <img
+              src="data:image/jpeg;base64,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"
+              alt="Priyanka Gupta, PhD"
+              class="w-14 h-14 rounded-full object-cover border-2 border-teal-600/40 shadow-sm shrink-0"
+            />
+            <p class="text-sm text-slate-900 leading-relaxed">
+              <strong class="font-semibold text-slate-950">Priyanka Gupta, PhD</strong> — Cancer biologist covering AI, multi-omics, and translational research.
+            </p>
+          </div>
+          <div class="flex items-center gap-4 text-sm font-semibold pt-2 border-t border-slate-200">
+            <a href="mailto:priyanka.res.in@gmail.com" class="text-teal-800 hover:text-teal-950 transition-colors underline underline-offset-2">Email</a>
+            <span class="text-slate-300">|</span>
+            <a href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-teal-800 hover:text-teal-950 transition-colors underline underline-offset-2">
+              <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 3A2 2 0 0 1 21 5V19A2 2 0 0 1 19 21H5A2 2 0 0 1 3 19V5A2 2 0 0 1 5 3H19M18.5 18.5V13.2A3.26 3.26 0 0 0 15.24 9.94C14.39 9.94 13.4 10.46 12.92 11.24V10.13H10.13V18.5H12.92V13.57C12.92 12.8 13.54 12.17 14.31 12.17A1.4 1.4 0 0 1 15.71 13.57V18.5H18.5M6.88 8.56A1.68 1.68 0 0 0 8.56 6.88C8.56 5.95 7.81 5.19 6.88 5.19A1.69 1.69 0 0 0 5.19 6.88C5.19 7.81 5.95 8.56 6.88 8.56M8.27 18.5V10.13H5.5V18.5H8.27Z"/></svg>
+              LinkedIn
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-slate-300 bg-white mt-12">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-medium text-slate-600">
+      <p>&copy; 2026 BioAI Commons &middot; San Diego, California</p>
+      <p>Built for biologists, clinicians, and translational researchers.</p>
+    </div>
+  </footer>
+
+  <!-- Article Reader Modal -->
+  <div id="article-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/65 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[88vh] overflow-y-auto shadow-2xl border border-slate-300">
+      <div class="sticky top-0 bg-white/95 backdrop-blur border-b border-slate-200 px-6 py-4 flex items-center justify-between z-10">
+        <span id="modal-category" class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-teal-50 text-teal-900 border border-teal-300"></span>
+        <button id="close-modal" class="text-slate-500 hover:text-slate-900 p-1 rounded-lg hover:bg-slate-100 transition-colors cursor-pointer" aria-label="Close modal">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <div class="p-6 sm:p-8">
+        <p id="modal-meta" class="font-mono text-xs font-medium text-slate-600 mb-2"></p>
+        <h3 id="modal-title" class="font-serif text-2xl sm:text-3xl font-semibold text-slate-950 leading-snug mb-5"></h3>
+
+        <!-- Original Paper Figure in Modal -->
+        <div id="modal-figure-wrap" class="hidden mb-6 rounded-xl overflow-hidden border border-slate-200 bg-slate-50">
+          <img id="modal-figure-img" src="" alt="" class="w-full max-h-80 object-contain bg-white p-2" />
+          <p id="modal-figure-caption" class="px-4 py-2 text-xs font-mono text-slate-600 border-t border-slate-200"></p>
+        </div>
+
+        <!-- Why the Biology Matters Box (High-Contrast) -->
+        <div class="bg-teal-50 border-l-4 border-teal-700 rounded-r-lg p-4 mb-6">
+          <p class="font-mono text-xs uppercase tracking-wider text-teal-900 font-bold mb-1">Why the Biology Matters</p>
+          <p id="modal-biology" class="text-sm sm:text-[15px] text-slate-900 leading-relaxed font-medium"></p>
+        </div>
+
+        <div id="modal-body" class="space-y-4 text-sm sm:text-base text-slate-800 leading-relaxed"></div>
+
+        <div class="mt-6 pt-5 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-600">
+          <span id="modal-dataset" class="font-mono font-medium"></span>
+          <a id="modal-link" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-teal-800 hover:text-teal-950 font-semibold underline underline-offset-2">
+            Original Paper &nearr;
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script>
+    // =========================================================================
+    // 1. PAPER DIGESTS ARCHIVE (30 Studies: 10 Oncology, 10 Aging & Longevity,
+    //    10 Drug Discovery — Ordered Chronologically: Older -> Newer)
+    // =========================================================================
+    const ARTICLES = [
+      {
+        id: 'clam-pathology-2021',
+        category: 'Oncology',
+        figure: 'https://media.springernature.com/lw685/springer-static/image/art%3A10.1038%2Fs41551-020-00682-w/MediaObjects/41551_2020_682_Fig1_HTML.png',
+        figureCaption: 'Fig. 1: Weakly supervised whole-slide attention heatmap (Lu et al., Nat. Biomed. Eng.)',
+        journal: 'Nature Biomedical Engineering',
+        date: 'March 2021',
+        yearOrder: 202103,
+        title: 'CLAM: Data-Efficient Weakly Supervised Deep Learning for Whole-Slide Pathology',
+        summary: 'Attention-based multiple-instance learning classifies cancer subtypes and pinpoints diagnostic tissue regions directly from routine H&E slides without pixel-level manual annotations.',
+        whyBiologyMatters: 'Removes the bottleneck of pathologist region-of-interest labeling, enabling scalable morphologic biomarker discovery across multi-institutional tumor cohorts.',
+        dataset: 'TCGA & Brigham and Women’s Hospital whole-slide cohorts',
+        url: 'https://doi.org/10.1038/s41551-020-00682-w',
+        fullText: [
+          'Gigapixel whole-slide pathology images contain rich prognostic and molecular information, but training models traditionally required labor-intensive manual outlines of tumor regions.',
+          'CLAM uses attention-gated clustering over slide patches to learn diagnostic morphology using only slide-level clinical labels.',
+          'Attention heatmaps align closely with histologic hallmarks confirmed by pathologists, offering interpretable morphology-to-genotype links.'
+        ]
+      },
+      {
+        id: 'porpoise-multimodal-2022',
+        category: 'Oncology',
+        figure: null,
+        journal: 'Cancer Cell',
+        date: 'August 2022',
+        yearOrder: 202208,
+        title: 'Pan-Cancer Multimodal Deep Learning Integrating Histology and Molecular Profiles',
+        summary: 'A weakly supervised multimodal fusion network combines whole-slide pathology images with bulk transcriptomic, mutation, and copy-number profiles across 14 cancer types.',
+        whyBiologyMatters: 'Identifies morphologic and molecular correlates of patient survival, showing how tumor-infiltrating lymphocyte patterns interact with genomic pathways.',
+        dataset: 'TCGA Pan-Cancer (6,592 slides across 14 tumor types)',
+        url: 'https://doi.org/10.1016/j.ccell.2022.07.004',
+        fullText: [
+          'Single-modality biomarkers often miss prognostic interactions between tissue architecture and intracellular signaling pathways.',
+          'By fusing histopathology patches with multi-omic molecular features, this framework stratifies patient survival across 14 solid tumor types more accurately than either modality alone.',
+          'Interpretability attribution reveals how stromal density, necrosis, and immune infiltration map onto specific transcriptional programs.'
+        ]
+      },
+      {
+        id: 'geneformer-2023',
+        category: 'Oncology',
+        figure: 'https://media.springernature.com/lw685/springer-static/image/art%3A10.1038%2Fs41586-023-06139-9/MediaObjects/41586_2023_6139_Fig1_HTML.png',
+        figureCaption: 'Fig. 1: Geneformer pretraining and in silico network perturbation workflow (Theodoris et al., Nature)',
+        journal: 'Nature',
+        date: 'June 2023',
+        yearOrder: 202306,
+        title: 'Geneformer: Transfer Learning in Network Biology from Single-Cell Transcriptomes',
+        summary: 'Pretrained on 30 million single-cell transcriptomes, Geneformer learns context-dependent gene regulatory networks to predict dosage sensitivity and therapeutic targets in silico.',
+        whyBiologyMatters: 'Enables in silico gene-perturbation screens in rare tumor and disease cell states where large experimental CRISPR screens are impractical.',
+        dataset: 'Genecorpus-30M single-cell transcriptomic corpus',
+        url: 'https://doi.org/10.1038/s41586-023-06139-9',
+        fullText: [
+          'Mapping gene network hierarchies in specific human cell states has traditionally required massive perturbation datasets.',
+          'Geneformer ranks genes by expression within each cell and uses self-attention to capture regulatory relationships across 30 million single-cell profiles.',
+          'Fine-tuning on disease-specific cohorts nominates candidate transcriptional regulators whose in silico deletion shifts malignant or diseased states toward healthy phenotypes.'
+        ]
+      },
+      {
+        id: 'scgpt-2024',
+        category: 'Oncology',
+        figure: 'https://media.springernature.com/lw685/springer-static/image/art%3A10.1038%2Fs41592-024-02201-0/MediaObjects/41592_2024_2201_Fig1_HTML.png',
+        figureCaption: 'Fig. 1: scGPT generative single-cell multi-omics architecture (Cui et al., Nat. Methods)',
+        journal: 'Nature Methods',
+        date: 'February 2024',
+        yearOrder: 202402,
+        title: 'scGPT: Foundation Model for Single-Cell Multi-Omics Integration and Perturbation',
+        summary: 'A generative transformer trained across >33 million cells integrates scRNA-seq, scATAC-seq, and spatial profiles while predicting transcriptional responses to genetic perturbations.',
+        whyBiologyMatters: 'Provides a unified representation for annotating tumor microenvironment states, integrating chromatin accessibility with gene expression, and prioritizing combination targets.',
+        dataset: '33M+ human single-cell multi-omic profiles',
+        url: 'https://doi.org/10.1038/s41592-024-02201-0',
+        fullText: [
+          'Integrating single-cell RNA, chromatin accessibility, and spatial datasets across batches and tumor cohorts remains technically challenging.',
+          'scGPT adapts generative pretraining to single-cell expression tokens, enabling zero-shot cell annotation, multi-omic alignment, and perturbation response prediction.',
+          'In oncology workflows, learned gene-embedding networks highlight co-regulated immune and tumor-intrinsic pathways.'
+        ]
+      },
+      {
+        id: 'conch-pathology-2024',
+        category: 'Oncology',
+        figure: 'https://media.springernature.com/lw685/springer-static/image/art%3A10.1038%2Fs41591-024-02856-4/MediaObjects/41591_2024_2856_Fig1_HTML.png',
+        figureCaption: 'Fig. 1: CONCH visual-language pretraining and zero-shot pathology tasks (Lu et al., Nat. Med.)',
+        journal: 'Nature Medicine',
+        date: 'March 2024',
+        yearOrder: 202403,
+        title: 'CONCH: Visual-Language Foundation Model for Computational Histopathology',
+        summary: 'Trained on over 1.17 million histopathology image–caption pairs, CONCH enables zero-shot cancer subtyping, cross-modal retrieval, and tissue segmentation without task-specific retraining.',
+        whyBiologyMatters: 'Bridges pathology image features with biomedical text, accelerating biomarker discovery in rare cancers with limited labeled training slides.',
+        dataset: '1.17M histopathology image–text pairs across 33 tasks',
+        url: 'https://doi.org/10.1038/s41591-024-02856-4',
+        fullText: [
+          'Supervised pathology models typically fail when applied to rare tumor subtypes that lack thousands of labeled training examples.',
+          'CONCH uses contrastive visual-language pretraining on biomedical literature figures and pathology captions to align histologic morphology with diagnostic terminology.',
+          'The model generalizes across zero-shot tumor subtyping, grading, and spatial segmentation benchmarks.'
+        ]
+      },
+      {
+        id: 'chief-pathology-2024',
+        category: 'Oncology',
+        figure: 'https://media.springernature.com/lw685/springer-static/image/art%3A10.1038%2Fs41586-024-07894-z/MediaObjects/41586_2024_7894_Fig1_HTML.png',
+        figureCaption: 'Fig. 1: CHIEF pan-cancer whole-slide pathology foundation framework (Wang et al., Nature)',
+        journal: 'Nature',
+        date: 'September 2024',
+        yearOrder: 202409,
+        title: 'CHIEF: Generalizable Pathology Foundation Model for Cancer Diagnosis and Genomic Prediction',
+        summary: 'Pretrained on 60,530 whole-slide images across 19 anatomical sites, CHIEF predicts tumor origin, driver mutations, microsatellite instability, and patient survival.',
+        whyBiologyMatters: 'Shows how pan-cancer histologic representations infer actionable genomic alterations and immunotherapy biomarkers directly from routine H&E slides.',
+        dataset: '60,530 whole-slide images across 19 cancer types',
+        url: 'https://doi.org/10.1038/s41586-024-07894-z',
+        fullText: [
+          'Rapid molecular triage in oncology is often delayed by sequencing turnaround times or limited tissue availability.',
+          'CHIEF combines unsupervised tile feature extraction with weakly supervised whole-slide attention across 19 tumor sites.',
+          'The model accurately infers key driver mutations and survival outcomes across independent international hospital cohorts.'
+        ]
+      },
+      {
+        id: 'tahoe100m-2025',
+        category: 'Oncology',
+        figure: null,
+        journal: 'bioRxiv / Tahoe Therapeutics',
+        date: 'April 2025',
+        yearOrder: 202504,
+        title: 'Tahoe-100M: Gigascale Single-Cell Drug Perturbation Atlas Across Cancer Cell Lines',
+        summary: 'Profiles 100 million single cells across 50 cancer cell lines treated with 1,100 small-molecule perturbations to map cell-state-specific drug responses at unprecedented scale.',
+        whyBiologyMatters: 'Captures heterogeneous subpopulation resistance and pathway rewiring that bulk viability assays miss across diverse tumor lineages.',
+        dataset: '100M single-cell transcriptomes (50 cancer lines × 1,100 drugs)',
+        url: 'https://doi.org/10.1101/2025.02.20.639398',
+        fullText: [
+          'Bulk drug screens average away resistant tumor subpopulations and context-dependent transcriptional responses.',
+          'Tahoe-100M scales single-cell combinatorial indexing to 100 million cells across 50 cancer models and over a thousand compounds.',
+          'The atlas trains virtual-cell foundation models to predict how untested compounds shift malignant transcriptional states.'
+        ]
+      },
+      {
+        id: 'spatial-tme-foundation-2025',
+        category: 'Oncology',
+        figure: 'https://media.springernature.com/lw685/springer-static/image/art%3A10.1038%2Fs41588-025-02318-4/MediaObjects/41588_2025_2318_Fig1_HTML.png',
+        figureCaption: 'Fig. 1: Pan-cancer spatial multi-omics tumor–immune niche mapping (Nat. Genetics)',
+        journal: 'Nature Genetics',
+        date: 'September 2025',
+        yearOrder: 202509,
+        title: 'Pan-Cancer Spatial Multi-Omics Atlas Maps Recurrent Tumor–Immune Niche Architectures',
+        summary: 'Integrates spatial transcriptomics and multiplex proteomics across >1,000 human tumor sections to define conserved cellular neighborhoods governing immunotherapy response.',
+        whyBiologyMatters: 'Identifies spatially organized tertiary lymphoid and myeloid-exclusion niches that predict checkpoint blockade outcomes across solid tumors.',
+        dataset: '1,000+ spatial transcriptomic & proteomic human tumor sections',
+        url: 'https://doi.org/10.1038/s41588-025-02318-4',
+        fullText: [
+          'Tumor immune composition alone fails to explain why patients with similar T-cell counts respond differently to checkpoint inhibitors.',
+          'By harmonizing spatial transcriptomics and multiplex protein imaging across over 1,000 tumors, researchers cataloged recurrent multicellular niches.',
+          'Spatial proximity between exhausted CD8+ T cells and immunosuppressive macrophage hubs strongly predicted resistance.'
+        ]
+      },
+      {
+        id: 'pancreatic-spatial-multiomics-2026',
+        category: 'Oncology',
+        figure: null,
+        journal: 'Cancer Discovery',
+        date: 'June 2026',
+        yearOrder: 202606,
+        title: 'Spatial Multi-Omics and AI Graph Modeling Decode Stromal–Immune Crosstalk in PDAC',
+        summary: 'Combines spatial transcriptomics, proteomics, and graph neural networks in pancreatic ductal adenocarcinoma to map how cancer-associated fibroblast subtypes remodel myeloid suppression.',
+        whyBiologyMatters: 'Pinpoints targetable CAF–macrophage signaling axes in desmoplastic pancreatic tumors where single-agent immunotherapy has historically failed.',
+        dataset: 'Human PDAC spatial transcriptomics, CODEX proteomics & matched scRNA-seq',
+        url: 'https://doi.org/10.1158/2159-8290.CD-25-1412',
+        fullText: [
+          'Pancreatic ductal adenocarcinoma is characterized by dense desmoplastic stroma that physically and biochemically excludes cytotoxic T cells.',
+          'Using graph neural networks trained on paired spatial transcriptomic and proteomic maps, researchers resolved distinct fibroblast–macrophage neighborhoods.',
+          'Perturbing dominant stromal ligand–receptor hubs sensitizes preclinical PDAC models to checkpoint blockade.'
+        ]
+      },
+      {
+        id: 'spacer-2026',
+        category: 'Oncology',
+        figure: 'https://media.springernature.com/lw685/springer-static/image/art%3A10.1038%2Fs41551-026-01412-8/MediaObjects/41551_2026_1412_Fig1_HTML.png',
+        figureCaption: 'Fig. 1: SPACER spatial immune-barrier framework across 37 cancer datasets (Nat. Biomed. Eng.)',
+        journal: 'Nature Biomedical Engineering',
+        date: 'October 2026',
+        yearOrder: 202610,
+        title: 'Spatial Mapping of Immune Barriers in Solid Tumors via SPACER',
+        summary: 'Researchers at UT MD Anderson Cancer Center developed SPACER, an AI framework trained across 37 spatial cancer datasets to map what draws immune cells into tumors and what keeps them out.',
+        whyBiologyMatters: 'Identifies mucins as a physical barrier excluding T cells from tumor beds, pointing toward concrete combination immunotherapy targets.',
+        dataset: '37 spatial transcriptomics cancer datasets',
+        url: 'https://doi.org/10.1038/s41551-026-01412-8',
+        fullText: [
+          'Immune checkpoint blockade fails in a large share of solid tumors because cytotoxic T cells remain trapped at the tumor margin rather than infiltrating the core. Standard bulk sequencing misses these spatial barriers.',
+          'SPACER analyzes high-resolution spatial transcriptomics across 37 cancer datasets to model cell-to-cell signaling gradients and structural obstacles inside the tumor microenvironment.',
+          'A central finding of the study is that mucin-rich regions act as a physical and biochemical shield that prevents T-cell entry. Targeting these barrier pathways alongside checkpoint inhibitors offers a testable translational strategy.'
+        ]
+      },
+      {
+        id: 'senescent-pbmc-multiomics-2022',
+        category: 'Aging & Longevity',
+        figure: 'https://media.springernature.com/lw685/springer-static/image/art%3A10.1038%2Fs43587-022-00298-6/MediaObjects/43587_2022_298_Fig1_HTML.png',
+        figureCaption: 'Fig. 1: Single-cell transcriptomic and proteomic profiling of aged human PBMCs (Nat. Aging)',
+        journal: 'Nature Aging',
+        date: 'October 2022',
+        yearOrder: 202210,
+        title: 'Single-Cell Transcriptomic and Proteomic Profiling of Aged Human Immune Cells',
+        summary: 'Multi-omic single-cell profiling maps how human peripheral immune subsets accumulate senescence signatures, metabolic stress, and pro-inflammatory SASP factors across age.',
+        whyBiologyMatters: 'Pinpoints cell-type-specific immune aging trajectories that impair tumor surveillance and heighten chronic inflammation in older adults.',
+        dataset: 'Human longitudinal PBMC scRNA-seq & targeted plasma proteomics',
+        url: 'https://doi.org/10.1038/s43587-022-00298-6',
+        fullText: [
+          'Immune system remodeling with age weakens antitumor cytotoxicity while driving systemic low-grade inflammation.',
+          'Combining single-cell transcriptomics with circulating proteomic panels resolves which T-cell and myeloid populations acquire senescent-like secretory phenotypes.',
+          'These cell-resolved signatures provide quantitative biomarkers for evaluating immunomodulatory and senotherapeutic interventions.'
+        ]
+      },
+      {
+        id: 'ai-senolytics-2023',
+        category: 'Aging & Longevity',
+        figure: 'https://media.springernature.com/lw685/springer-static/image/art%3A10.1038%2Fs43587-023-00415-z/MediaObjects/43587_2023_415_Fig1_HTML.png',
+        figureCaption: 'Fig. 1: Deep neural network screening pipeline for small-molecule senolytics (Wong et al., Nat. Aging)',
+        journal: 'Nature Aging',
+        date: 'May 2023',
+        yearOrder: 202305,
+        title: 'Discovering Small-Molecule Senolytics with Deep Neural Networks',
+        summary: 'Graph neural networks trained on phenotypic cellular viability screens identified structurally distinct senolytic compounds that selectively clear senescent cells in aged mice.',
+        whyBiologyMatters: 'Expands chemical diversity beyond repurposed oncology kinase inhibitors, yielding oral senolytic candidates with improved tolerability profiles.',
+        dataset: 'Chemical screening library & aged murine kidney/tissue validation',
+        url: 'https://doi.org/10.1038/s43587-023-00415-z',
+        fullText: [
+          'First-generation senolytics often carry dose-limiting hematologic toxicities because they rely on narrow anti-apoptotic pathway targets.',
+          'Using message-passing neural networks trained on senescent versus proliferating cell screens, researchers filtered over 800,000 compounds to isolate selective candidates.',
+          'Top hits reduced senescent-cell burden and senescence-associated gene expression in aged mice, demonstrating AI-guided phenotypic discovery in aging biology.'
+        ]
+      },
+      {
+        id: 'organ-aging-proteomics-2023',
+        category: 'Aging & Longevity',
+        figure: 'https://media.springernature.com/lw685/springer-static/image/art%3A10.1038%2Fs41586-023-06802-1/MediaObjects/41586_2023_6802_Fig1_HTML.png',
+        figureCaption: 'Fig. 1: Organ-specific plasma proteomic aging clocks across 11 human organs (Oh et al., Nature)',
+        journal: 'Nature',
+        date: 'December 2023',
+        yearOrder: 202312,
+        title: 'Organ Aging Signatures in the Plasma Proteome Track Disease and Mortality Risk',
+        summary: 'Machine learning models trained on organ-enriched plasma proteins estimate biological aging rates for 11 major organs—including heart, brain, liver, and immune system—from a single blood draw.',
+        whyBiologyMatters: 'Reveals that accelerated aging in specific organs predicts organ-linked diseases and mortality independently of chronological age.',
+        dataset: '5,676 adults across 5 cohorts (~5,000 plasma proteins)',
+        url: 'https://doi.org/10.1038/s41586-023-06802-1',
+        fullText: [
+          'Individuals age asynchronously across tissues, yet single composite clocks obscure which organ system is driving clinical risk.',
+          'By mapping organ-enriched transcripts to circulating plasma proteins, researchers trained 11 organ-specific proteomic aging models.',
+          'Accelerated heart or brain aging strongly associated with heart failure and cognitive decline, offering organ-resolved endpoints for preventive trials.'
+        ]
+      },
+      {
+        id: 'multiomics-nonlinear-aging-2024',
+        category: 'Aging & Longevity',
+        figure: 'https://media.springernature.com/lw685/springer-static/image/art%3A10.1038%2Fs43587-024-00692-2/MediaObjects/43587_2024_692_Fig1_HTML.png',
+        figureCaption: 'Fig. 1: Nonlinear multi-omic waves across human adulthood (Shen et al., Nat. Aging)',
+        journal: 'Nature Aging',
+        date: 'August 2024',
+        yearOrder: 202408,
+        title: 'Nonlinear Multi-Omic Dynamics of Human Aging Across Transcriptome, Proteome, and Metabolome',
+        summary: 'Longitudinal multi-omic profiling of 108 adults reveals that human molecular aging accelerates in two sharp nonlinear waves around ages 44 and 60 rather than progressing linearly.',
+        whyBiologyMatters: 'Identifies mid-life shifts in lipid/alcohol metabolism and late-life shifts in immune regulation and kidney/cardiovascular pathways relevant to cancer and chronic disease onset.',
+        dataset: '108 longitudinal participants (>135,000 multi-omic features & microbes)',
+        url: 'https://doi.org/10.1038/s43587-024-00692-2',
+        fullText: [
+          'Most aging clocks assume steady linear molecular drift across adulthood, potentially missing critical inflection windows.',
+          'Integrating transcriptomics, proteomics, metabolomics, cytokines, and microbiome profiles over multi-year follow-up uncovered pronounced molecular remodeling peaks near ages 44 and 60.',
+          'The 60-year transition prominently involves immune dysregulation and oxidative stress pathways linked to age-associated malignancy.'
+        ]
+      },
+      {
+        id: 'ukb-proteomics-disease-2024',
+        category: 'Aging & Longevity',
+        figure: 'https://media.springernature.com/lw685/springer-static/image/art%3A10.1038%2Fs41591-024-03142-z/MediaObjects/41591_2024_3142_Fig1_HTML.png',
+        figureCaption: 'Fig. 1: Sparse plasma proteomic disease risk prediction across 67 conditions (Carrasco-Zanini et al., Nat. Med.)',
+        journal: 'Nature Medicine',
+        date: 'August 2024',
+        yearOrder: 202408,
+        title: 'Proteomic Signatures Improve Risk Prediction for Common and Rare Diseases',
+        summary: 'Machine learning models trained on ~3,000 plasma proteins in 41,931 UK Biobank participants outperform standard clinical biomarkers across 67 diseases, including multiple cancers.',
+        whyBiologyMatters: 'Demonstrates that sparse protein panels (5–20 proteins) capture pre-diagnostic systemic aging and oncogenic signaling years before clinical diagnosis.',
+        dataset: 'UK Biobank Pharma Proteomics Project (41,931 individuals)',
+        url: 'https://doi.org/10.1038/s41591-024-03142-z',
+        fullText: [
+          'Blood-based early detection and risk stratification often rely on single-analyte tests with limited sensitivity across heterogeneous diseases.',
+          'Using sparse feature selection across nearly 3,000 plasma proteins, researchers built compact protein risk scores covering 67 incident conditions.',
+          'Proteomic signatures substantially improved prediction for hematologic and solid malignancies alongside age-related organ pathologies.'
+        ]
+      },
+      {
+        id: 'ukb-proteomic-clock-mortality-2024',
+        category: 'Aging & Longevity',
+        figure: 'https://media.springernature.com/lw685/springer-static/image/art%3A10.1038%2Fs41591-024-03164-7/MediaObjects/41591_2024_3164_Fig1_HTML.png',
+        figureCaption: 'Fig. 1: Cross-ancestry 204-protein aging clock and mortality risk (Argentieri et al., Nat. Med.)',
+        journal: 'Nature Medicine',
+        date: 'August 2024',
+        yearOrder: 202408,
+        title: 'Proteomic Aging Clock Predicts Multimorbidity and Cancer Mortality in 45,441 Adults',
+        summary: 'A 204-protein aging signature validated across UK, Chinese, and Finnish cohorts tracks biological age acceleration and strongly predicts 18 chronic diseases and cancer incidence.',
+        whyBiologyMatters: 'Provides a cross-ancestry proteomic biomarker linking accelerated biological aging to solid-tumor risk and all-cause mortality.',
+        dataset: 'UK Biobank, China Kadoorie Biobank & FinnGen (45,441 participants)',
+        url: 'https://doi.org/10.1038/s41591-024-03164-7',
+        fullText: [
+          'Validating aging biomarkers across diverse genetic and environmental backgrounds is essential before clinical deployment.',
+          'Trained on plasma proteomics in the UK Biobank and replicated in independent Asian and European cohorts, a 204-protein clock accurately captured biological age gaps.',
+          'Individuals with elevated proteomic age gaps experienced significantly higher incidence of lung, liver, and colorectal cancers as well as multimorbidity.'
+        ]
+      },
+      {
+        id: 'immune-aging-breast-cancer-2024',
+        category: 'Aging & Longevity',
+        figure: null,
+        journal: 'Cancer Immunology Research',
+        date: 'November 2024',
+        yearOrder: 202411,
+        title: 'Age-Associated Immune Remodeling Shapes Antitumor Immunity in Breast Cancer',
+        summary: 'Single-cell transcriptomic and spatial immune profiling across young versus older breast cancer patients reveals age-driven shifts in cytotoxic T cells and immunosuppressive myeloid subsets.',
+        whyBiologyMatters: 'Explains why older cancer patients exhibit distinct tumor immune microenvironments and highlights age-tailored immunotherapy biomarkers.',
+        dataset: 'Human breast tumor scRNA-seq & spatial immune cohorts across age groups',
+        url: 'https://doi.org/10.1158/2326-6066.CIR-24-0196',
+        fullText: [
+          'Although breast cancer incidence rises sharply with age, preclinical and clinical biomarker studies often pool patients without stratifying by host immune age.',
+          'Comparative single-cell analysis across younger and older cohorts uncovers reduced CD8+ effector functionality alongside expanded regulatory and myeloid compartments in aged tumors.',
+          'Incorporating host immune-aging metrics improves stratification for checkpoint and combination immunotherapy regimens.'
+        ]
+      },
+      {
+        id: 'metabolomic-epigenetic-cancer-aging-2025',
+        category: 'Aging & Longevity',
+        figure: null,
+        journal: 'Cancer Discovery',
+        date: 'March 2025',
+        yearOrder: 202503,
+        title: 'Metabolomic and Epigenetic Age Acceleration Converge in Early-Onset and Aged Cancers',
+        summary: 'Multi-omic integration of plasma metabolomics and DNA methylation clocks reveals how dysregulated one-carbon and lipid metabolites accelerate epigenetic aging in solid tumors.',
+        whyBiologyMatters: 'Connects systemic metabolic aging directly to chromatin remodeling and tumor progression, nominating dietary and metabolic co-targets.',
+        dataset: 'Matched plasma metabolomics, tumor methylome & transcriptomics cohorts',
+        url: 'https://doi.org/10.1158/2159-8290.CD-24-0982',
+        fullText: [
+          'Both biological age acceleration and metabolic reprogramming are hallmarks of tumorigenesis, yet how circulating metabolites reshape the tumor epigenome remains underexplored.',
+          'Integrating untargeted LC-MS metabolomics with methylation clocks identified specific acylcarnitine and methyl-donor imbalances linked to accelerated tissue age.',
+          'These metabolic-epigenetic modules stratify recurrence risk independently of chronological age.'
+        ]
+      },
+      {
+        id: 'proteomic-metabolomic-aging-cancer-2025',
+        category: 'Aging & Longevity',
+        figure: 'https://media.springernature.com/lw685/springer-static/image/art%3A10.1038%2Fs43587-025-00894-2/MediaObjects/43587_2025_894_Fig1_HTML.png',
+        figureCaption: 'Fig. 1: Integrated proteomic and metabolomic aging signatures (Nat. Aging)',
+        journal: 'Nature Aging',
+        date: 'July 2025',
+        yearOrder: 202507,
+        title: 'Integrated Plasma Proteomic and Metabolomic Signatures Link Biological Aging to Cancer Risk',
+        summary: 'Multi-omic integration of plasma proteomics and NMR/MS metabolomics identifies shared immuno-metabolic aging modules driving incident gastrointestinal and lung cancers.',
+        whyBiologyMatters: 'Demonstrates that combining circulating proteins with small-molecule metabolites outperforms single-omic clocks for predicting age-related tumorigenesis.',
+        dataset: 'Prospective biobank cohort (matched plasma proteomics & metabolomics)',
+        url: 'https://doi.org/10.1038/s43587-025-00894-2',
+        fullText: [
+          'Proteomic and metabolomic layers capture complementary facets of tissue aging—from inflammatory signaling to mitochondrial and lipid turnover.',
+          'Integrating both modalities reveals coordinated immuno-metabolic shifts that precede solid tumor diagnosis by several years.',
+          'Key pathway nodes highlight actionable metabolic and inflammatory targets for cancer interception in high-risk older adults.'
+        ]
+      },
+      {
+        id: 'aging-liver-ois-2026',
+        category: 'Aging & Longevity',
+        figure: 'https://media.springernature.com/lw685/springer-static/image/art%3A10.1038%2Fs43587-026-01275-z/MediaObjects/43587_2026_1275_Fig1_HTML.png',
+        figureCaption: 'Fig. 1: Senescent hepatocyte clearance and Spp1+ macrophage remodeling (Nat. Aging)',
+        journal: 'Nature Aging',
+        date: 'November 2026',
+        yearOrder: 202611,
+        title: 'Impaired Senescent-Cell Clearance and Spp1+ Macrophages Drive Liver Tumor Initiation',
+        summary: 'A Nature Aging study shows that aging delays clearance of oncogene-induced senescent hepatocytes, allowing Spp1+ macrophages to remodel the liver microenvironment and promote tumor formation.',
+        whyBiologyMatters: 'Depleting Spp1+ macrophages or applying intermittent senolytics (dasatinib plus quercetin) reduced liver tumor incidence in aged mice, linking immune aging directly to cancer risk.',
+        dataset: 'NRASG12V aged mouse model, scRNA-seq (GSE350286), bulk RNA-seq (GSE350330)',
+        url: 'https://doi.org/10.1038/s43587-026-01275-z',
+        fullText: [
+          'Advanced age is one of the strongest risk factors for hepatocellular carcinoma, yet the cellular mechanisms connecting aged tissue microenvironments to tumor initiation have remained unclear.',
+          'Using an oncogenic NRAS model in young versus aged mice alongside single-cell transcriptomics, researchers found that aged livers fail to clear oncogene-induced senescent cells efficiently. Instead, Spp1+ macrophages accumulate and sustain chronic inflammation permissive to malignant transformation.',
+          'Importantly, the same SPP1+ macrophage enrichment appeared in liver tissue from older patients with cirrhosis and liver cancer, pointing to senolytic and macrophage-targeted prevention strategies.'
+        ]
+      },
+      {
+        id: 'alphafold2-2021',
+        category: 'Drug Discovery',
+        figure: 'https://media.springernature.com/lw685/springer-static/image/art%3A10.1038%2Fs41586-021-03819-2/MediaObjects/41586_2021_3819_Fig1_HTML.png',
+        figureCaption: 'Fig. 1: Evoformer + Structure Module architecture (Jumper et al., Nature)',
+        journal: 'Nature',
+        date: 'July 2021',
+        yearOrder: 202107,
+        title: 'AlphaFold2: Highly Accurate Protein Structure Prediction at Proteome Scale',
+        summary: 'DeepMind introduced AlphaFold2, an attention-based neural network that predicts 3D atomic protein structures from amino acid sequences with near-experimental accuracy.',
+        whyBiologyMatters: 'Unlocked structural hypotheses across the human proteome, enabling structure-guided pocket discovery and mutation impact analysis for previously uncharacterized targets.',
+        dataset: 'CASP14 benchmark & Human Proteome (20,000+ structures)',
+        url: 'https://doi.org/10.1038/s41586-021-03819-2',
+        fullText: [
+          'Experimental structure determination via X-ray crystallography and cryo-EM has historically covered only a fraction of human proteins, leaving many disease-relevant targets without structural maps.',
+          'AlphaFold2 integrates evolutionary multiple sequence alignments with geometric spatial attention to infer atomic coordinates at sub-angstrom median backbone accuracy.',
+          'For translational teams, proteome-wide structural coverage accelerates binding-site identification, variant interpretation, and early hit prioritization.'
+        ]
+      },
+      {
+        id: 'diffdock-2023',
+        category: 'Drug Discovery',
+        figure: null,
+        journal: 'ICLR / Computational Structural Biology',
+        date: 'February 2023',
+        yearOrder: 202302,
+        title: 'DiffDock: Diffusion Steps, Twists, and Turns for Molecular Docking',
+        summary: 'Formulates blind protein–ligand docking as a generative diffusion process over ligand translation, rotation, and torsion angles rather than traditional physics scoring grids.',
+        whyBiologyMatters: 'Substantially improves binding-pose accuracy on computationally predicted protein structures where rigid-receptor assumptions often fail.',
+        dataset: 'PDBBind blind docking benchmark',
+        url: 'https://arxiv.org/abs/2210.01776',
+        fullText: [
+          'Predicting how a small-molecule candidate binds to a protein pocket is central to virtual screening, particularly when working with AlphaFold-predicted structures.',
+          'DiffDock replaces exhaustive search heuristics with a diffusion generative model over ligand degrees of freedom, paired with a learned confidence estimator.',
+          'Higher pose accuracy on flexible and apo targets helps medicinal chemists prioritize plausible binding geometries earlier in hit-to-lead workflows.'
+        ]
+      },
+      {
+        id: 'alphafold3-2024',
+        category: 'Drug Discovery',
+        figure: 'https://media.springernature.com/lw685/springer-static/image/art%3A10.1038%2Fs41586-024-07487-w/MediaObjects/41586_2024_7487_Fig1_HTML.png',
+        figureCaption: 'Fig. 1: AlphaFold 3 diffusion architecture for joint biomolecular complexes (Abramson et al., Nature)',
+        journal: 'Nature',
+        date: 'May 2024',
+        yearOrder: 202405,
+        title: 'AlphaFold 3: Joint Structure Prediction of Biomolecular Interactions',
+        summary: 'A diffusion-based architecture predicts joint 3D structures of complexes containing proteins, DNA, RNA, small-molecule ligands, ions, and post-translational modifications.',
+        whyBiologyMatters: 'Moves beyond single protein chains to model drug–target binding, covalent modifications, and antibody–antigen interfaces in one unified framework.',
+        dataset: 'Protein Data Bank (PDB) multi-molecular complexes',
+        url: 'https://doi.org/10.1038/s41586-024-07487-w',
+        fullText: [
+          'Cellular function and therapeutic efficacy depend on interactions among proteins, nucleic acids, cofactors, and small molecules rather than isolated protein monomers.',
+          'AlphaFold 3 replaces specialized structural modules with a Pairformer and diffusion network capable of predicting raw atomic coordinates across diverse chemical entities.',
+          'Improved accuracy on protein–ligand and antibody–antigen complexes directly supports structure-based lead optimization and biologics engineering.'
+        ]
+      },
+      {
+        id: 'esm3-2024',
+        category: 'Drug Discovery',
+        figure: null,
+        journal: 'Science',
+        date: 'July 2024',
+        yearOrder: 202407,
+        title: 'ESM3: Simulating 500 Million Years of Evolution with a Multimodal Protein Language Model',
+        summary: 'ESM3 simultaneously reasons over protein sequence, 3D structure, and molecular function tokens to generate novel functional proteins and engineered enzymes.',
+        whyBiologyMatters: 'Allows programmable co-design of structural scaffolds and active-site motifs for biologics, biosensors, and targeted protein therapeutics.',
+        dataset: '2.78 billion natural & metagenomic protein sequences/structures',
+        url: 'https://doi.org/10.1126/science.ads0018',
+        fullText: [
+          'Designing proteins that satisfy both geometric fold stability and catalytic or binding function remains difficult when sequence and structure are modeled separately.',
+          'ESM3 discretizes sequence, backbone coordinates, and functional annotations into a shared masked language model trained across billions of proteins.',
+          'Researchers demonstrated de novo generation of a functional fluorescent protein with low sequence identity to natural templates, illustrating programmable protein design.'
+        ]
+      },
+      {
+        id: 'boltz1-2024',
+        category: 'Drug Discovery',
+        figure: null,
+        journal: 'bioRxiv / Open Structural Biology',
+        date: 'November 2024',
+        yearOrder: 202411,
+        title: 'Boltz-1: Democratizing Open-Source Biomolecular Interaction Modeling',
+        summary: 'MIT researchers released Boltz-1, the first fully open-source model matching AlphaFold 3 accuracy on protein–ligand, protein–DNA/RNA, and protein–protein complex prediction.',
+        whyBiologyMatters: 'Gives academic labs and biotech teams unrestricted commercial and research access to state-of-the-art complex structure prediction.',
+        dataset: 'CASP15 & PDB biomolecular complex benchmarks',
+        url: 'https://doi.org/10.1101/2024.11.19.624167',
+        fullText: [
+          'Proprietary licensing restrictions on frontier structure-prediction models have limited integration into internal drug discovery pipelines.',
+          'Boltz-1 reproduces full biomolecular complex prediction—including small-molecule ligands and nucleic acids—under a permissive MIT license.',
+          'Open weights and training code allow researchers to fine-tune complex prediction on proprietary screening series.'
+        ]
+      },
+      {
+        id: 'evo2-2025',
+        category: 'Drug Discovery',
+        figure: null,
+        journal: 'bioRxiv / Arc Institute',
+        date: 'February 2025',
+        yearOrder: 202502,
+        title: 'Evo 2: Genome Modeling Across All Domains of Life at Single-Nucleotide Resolution',
+        summary: 'Trained on 9.3 trillion nucleotides with a 1-million-token context window, Evo 2 predicts coding and noncoding variant pathogenicity and designs synthetic regulatory elements.',
+        whyBiologyMatters: 'Accurately scores BRCA1/BRCA2 coding and splice-region variants zero-shot while enabling programmable design of cell-type-specific enhancers.',
+        dataset: 'OpenGenome2 (9.3T nucleotides across prokaryotes & eukaryotes)',
+        url: 'https://doi.org/10.1101/2025.02.18.638918',
+        fullText: [
+          'Interpreting noncoding mutations and designing long-range regulatory circuits requires models capable of spanning hundreds of kilobases at single-base resolution.',
+          'Evo 2 uses StripedHyena 2 architecture to model 1-million-base contexts across all domains of life.',
+          'Zero-shot likelihood scores rival specialized variant-effect predictors on clinical BRCA1/2 mutations and guide de novo chromatin-accessible enhancer design.'
+        ]
+      },
+      {
+        id: 'txgemma-2025',
+        category: 'Drug Discovery',
+        figure: null,
+        journal: 'arXiv / Google Research',
+        date: 'April 2025',
+        yearOrder: 202504,
+        title: 'TxGemma: Open Agentic Models for End-to-End Therapeutic Development',
+        summary: 'A suite of open-weight models trained on 66 therapeutic tasks spanning target biology, small-molecule ADMET properties, clinical trial outcomes, and mechanistic explanation.',
+        whyBiologyMatters: 'Combines quantitative property prediction with natural-language mechanistic reasoning to assist medicinal chemistry and translational triage.',
+        dataset: 'Therapeutics Data Commons (66 biomedical & ADMET tasks)',
+        url: 'https://arxiv.org/abs/2504.06196',
+        fullText: [
+          'Drug discovery teams rely on fragmented point models for toxicity, permeability, and target activity that lack conversational interpretability.',
+          'TxGemma fine-tunes open language models across 66 Therapeutics Data Commons tasks, pairing predictive accuracy with interactive mechanistic explanations.',
+          'Embedded in an agentic workflow, the models query external databases and literature to contextualize candidate liabilities.'
+        ]
+      },
+      {
+        id: 'virtual-lab-nanobodies-2025',
+        category: 'Drug Discovery',
+        figure: 'https://media.springernature.com/lw685/springer-static/image/art%3A10.1038%2Fs41586-025-09442-9/MediaObjects/41586_2025_9442_Fig1_HTML.png',
+        figureCaption: 'Fig. 1: Virtual Lab multi-agent nanobody design and experimental validation (Swanson et al., Nature)',
+        journal: 'Nature',
+        date: 'July 2025',
+        yearOrder: 202507,
+        title: 'The Virtual Lab of AI Agents Designs Novel SARS-CoV-2 Nanobodies Validated in Vitro',
+        summary: 'An interdisciplinary team of LLM scientist agents collaborated with human researchers to design, score, and experimentally validate 92 new nanobody binders.',
+        whyBiologyMatters: 'Demonstrates end-to-end closed-loop biologics design—from agentic computational hypothesis generation to wet-lab binding validation.',
+        dataset: '92 experimentally synthesized & tested nanobody candidates',
+        url: 'https://doi.org/10.1038/s41586-025-09442-9',
+        fullText: [
+          'Coordinating protein language models, docking tools, and structural filters typically requires intensive manual scripting across specialists.',
+          'Researchers organized domain-specialized AI agents (immunologist, computational biologist, critic) guided by a human PI to propose nanobody variants against emerging viral epitopes.',
+          'Wet-lab validation confirmed two high-affinity binders with improved cross-variant stability.'
+        ]
+      },
+      {
+        id: 'nrdd-target-id-2026',
+        category: 'Drug Discovery',
+        figure: 'https://media.springernature.com/lw685/springer-static/image/art%3A10.1038%2Fs41573-026-01184-9/MediaObjects/41573_2026_1184_Fig1_HTML.png',
+        figureCaption: 'Fig. 1: AI-assisted target identification and translational validation workflow (Nat. Rev. Drug Discov.)',
+        journal: 'Nature Reviews Drug Discovery',
+        date: 'April 2026',
+        yearOrder: 202604,
+        title: 'Target Identification and Assessment in the Era of AI',
+        summary: 'A comprehensive review examining how machine learning integrates human genomics, multi-omics, and disease models to surface novel drug targets while highlighting where experimental validation still governs clinical success.',
+        whyBiologyMatters: 'Reinforces that a flawed biological target remains the most expensive failure mode in drug development, even when molecule generation is accelerated by AI.',
+        dataset: 'Cross-pipeline target discovery & clinical translation review',
+        url: 'https://doi.org/10.1038/s41573-026-01184-9',
+        fullText: [
+          'Selecting the right biological target sets the probability of success for every preclinical and clinical step that follows.',
+          'This review outlines how machine learning helps teams navigate complex human genomic and proteomic datasets to rank candidate targets by therapeutic hypothesis, druggability, safety, and combination potential.',
+          'Crucially, the authors emphasize that computational rankings are hypotheses rather than biological proof: rigorous wet-lab and translational validation remains essential to bridge early speed with Phase 2 and Phase 3 clinical efficacy.'
+        ]
+      },
+      {
+        id: 'rentosertib-clocks-2026',
+        category: 'Drug Discovery',
+        figure: 'https://media.springernature.com/lw685/springer-static/image/art%3A10.1038%2Fs41587-026-03286-y/MediaObjects/41587_2026_3286_Fig1_HTML.png',
+        figureCaption: 'Fig. 1: Six proteomic aging clocks tracking Phase 2a IPF senomorphic response (Nat. Biotechnol.)',
+        journal: 'Nature Biotechnology',
+        date: 'September 2026',
+        yearOrder: 202609,
+        title: 'Six Proteomic Aging Clocks Track Senomorphic Response in a Phase 2a Trial',
+        summary: 'An analysis of Phase 2a clinical data for rentosertib, an AI-designed TNIK inhibitor for idiopathic pulmonary fibrosis, used six independent proteomic clocks to measure biological age shifts.',
+        whyBiologyMatters: 'Demonstrates that an AI-designed antifibrotic candidate suppressed senescence-associated proteins including SPP1 and MMP13 in human patients.',
+        dataset: 'Phase 2a IPF clinical plasma proteomics',
+        url: 'https://doi.org/10.1038/s41587-026-03286-y',
+        fullText: [
+          'Validating whether an AI-designed molecule meaningfully modifies aging-related biology in humans remains a major hurdle in translational medicine.',
+          'In this study, researchers evaluated blood samples from a Phase 2a idiopathic pulmonary fibrosis trial of rentosertib (a TNIK inhibitor) using six distinct proteomic aging clocks.',
+          'Across treated patients, the clocks detected consistent signals of biological age deceleration accompanied by reductions in key fibrosis and senescence markers, including SPP1 and MMP13. The work highlights how multi-clock proteomic panels can serve as secondary translational endpoints.'
+        ]
+      }
+    ];
+
+    // Ensure strict chronological order: Older -> Newer
+    ARTICLES.sort((a, b) => a.yearOrder - b.yearOrder);
+
+    // =========================================================================
+    // 2. RENDER & COMPACT UNIFORM HORIZONTAL SCROLL RAIL (Older -> Newer)
+    // =========================================================================
+    let activeCategory = 'All';
+    const grid = document.getElementById('articles-grid');
+    const noResults = document.getElementById('no-results');
+    const searchInput = document.getElementById('search-input');
+    const scrollLeftBtn = document.getElementById('scroll-left-btn');
+    const scrollRightBtn = document.getElementById('scroll-right-btn');
+
+    function getCategoryBadgeClass(cat) {
+      if (cat === 'Oncology') return 'bg-teal-50 text-teal-900 border-teal-300';
+      if (cat === 'Aging & Longevity') return 'bg-amber-50 text-amber-900 border-amber-300';
+      return 'bg-indigo-50 text-indigo-900 border-indigo-300';
+    }
+
+    function getCalloutAccentClass(cat) {
+      if (cat === 'Oncology') return 'bg-teal-50/80 border-l-4 border-teal-600 text-teal-950';
+      if (cat === 'Aging & Longevity') return 'bg-amber-50/80 border-l-4 border-amber-500 text-amber-950';
+      return 'bg-indigo-50/80 border-l-4 border-indigo-600 text-indigo-950';
+    }
+
+    function getCalloutTitleClass(cat) {
+      if (cat === 'Oncology') return 'text-teal-900';
+      if (cat === 'Aging & Longevity') return 'text-amber-900';
+      return 'text-indigo-900';
+    }
+
+    function getFallbackAccentText(cat) {
+      if (cat === 'Oncology') return 'text-teal-800';
+      if (cat === 'Aging & Longevity') return 'text-amber-800';
+      return 'text-indigo-800';
+    }
+
+    // Compact h-32 bottom visual frame so every card fits cleanly in one viewport
+    function getCardBottomFigure(art) {
+      const fallbackInner = `
+        <div class="w-full h-full dot-grid bg-slate-50/75 p-3.5 flex flex-col justify-between text-left">
+          <div>
+            <p class="font-mono text-[10px] font-bold uppercase tracking-wider ${getFallbackAccentText(art.category)} mb-1">
+              Dataset &amp; Study Scope
+            </p>
+            <p class="text-xs font-semibold text-slate-900 leading-snug line-clamp-2">
+              ${art.dataset}
+            </p>
+          </div>
+          <div class="flex items-center justify-between pt-1.5 border-t border-slate-200/80">
+            <span class="text-[11px] font-medium text-slate-600 italic truncate pr-2">${art.journal}</span>
+            <span class="font-mono text-[10px] font-semibold text-slate-700 shrink-0">Open digest &rarr;</span>
+          </div>
+        </div>
+      `;
+
+      if (!art.figure) {
+        return `
+          <div class="h-32 rounded-lg border border-slate-200 bg-white overflow-hidden">
+            ${fallbackInner}
+          </div>
+        `;
+      }
+
+      return `
+        <div class="relative h-32 rounded-lg border border-slate-200 bg-white overflow-hidden group">
+          <img
+            src="${art.figure}"
+            alt="${art.title}"
+            loading="lazy"
+            onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+            class="w-full h-full object-contain bg-white p-1.5 transition-transform duration-300 group-hover:scale-[1.03]"
+          />
+          <div class="hidden w-full h-full">
+            ${fallbackInner}
+          </div>
+        </div>
+      `;
+    }
+
+    function updateTimelineIndicator(totalCount) {
+      if (totalCount === 0) {
+        scrollLeftBtn.disabled = true;
+        scrollRightBtn.disabled = true;
+        return;
+      }
+      const maxScroll = grid.scrollWidth - grid.clientWidth;
+      scrollLeftBtn.disabled = grid.scrollLeft <= 8;
+      scrollRightBtn.disabled = maxScroll <= 8 || grid.scrollLeft >= maxScroll - 8;
+    }
+
+    function renderArticles() {
+      const query = searchInput.value.trim().toLowerCase();
+      const filtered = ARTICLES.filter((art) => {
+        const matchesCat = activeCategory === 'All' || art.category === activeCategory;
+        const matchesQuery =
+          !query ||
+          art.title.toLowerCase().includes(query) ||
+          art.summary.toLowerCase().includes(query) ||
+          art.whyBiologyMatters.toLowerCase().includes(query) ||
+          art.journal.toLowerCase().includes(query) ||
+          art.dataset.toLowerCase().includes(query);
+        return matchesCat && matchesQuery;
+      });
+
+      grid.innerHTML = '';
+      if (filtered.length === 0) {
+        noResults.classList.remove('hidden');
+        updateTimelineIndicator(0);
+        return;
+      }
+      noResults.classList.add('hidden');
+
+      filtered.forEach((art) => {
+        const card = document.createElement('article');
+        card.className = 'w-[330px] sm:w-[365px] shrink-0 snap-start bg-white border border-slate-300 rounded-xl p-5 flex flex-col gap-3 card-hover cursor-pointer shadow-sm';
+        card.onclick = () => openModal(art);
+
+        card.innerHTML = `
+          <div class="flex items-center justify-between gap-2">
+            <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold border ${getCategoryBadgeClass(art.category)}">
+              ${art.category}
+            </span>
+            <span class="font-mono text-xs font-medium text-slate-600">${art.date}</span>
+          </div>
+
+          <div>
+            <h3 class="font-serif text-[1.22rem] font-semibold text-slate-950 leading-snug line-clamp-2 min-h-[3.1rem]">
+              ${art.title}
+            </h3>
+            <p class="text-xs font-semibold text-slate-600 italic mt-1 truncate">${art.journal}</p>
+          </div>
+
+          <p class="text-[13.5px] text-slate-800 leading-relaxed line-clamp-3 min-h-[3.85rem]">
+            ${art.summary}
+          </p>
+
+          <div class="${getCalloutAccentClass(art.category)} rounded-r-lg p-3 h-[6.4rem] flex flex-col justify-start overflow-hidden">
+            <p class="font-mono text-[10.5px] uppercase tracking-wide ${getCalloutTitleClass(art.category)} font-bold mb-1">
+              Why the Biology Matters
+            </p>
+            <p class="text-[13px] text-slate-900 leading-snug font-medium line-clamp-3">
+              ${art.whyBiologyMatters}
+            </p>
+          </div>
+
+          ${getCardBottomFigure(art)}
+
+          <div class="flex items-center justify-between pt-0.5 text-xs font-semibold">
+            <span class="text-slate-500 font-medium">Read full digest &rarr;</span>
+            <a href="${art.url}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="text-teal-800 hover:text-teal-950 underline underline-offset-2">
+              Original Paper &nearr;
+            </a>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+
+      grid.scrollTo({ left: 0, behavior: 'auto' });
+      requestAnimationFrame(() => updateTimelineIndicator(filtered.length));
+    }
+
+    scrollLeftBtn.addEventListener('click', () => {
+      grid.scrollBy({ left: -770, behavior: 'smooth' });
+    });
+
+    scrollRightBtn.addEventListener('click', () => {
+      grid.scrollBy({ left: 770, behavior: 'smooth' });
+    });
+
+    grid.addEventListener('scroll', () => {
+      updateTimelineIndicator(grid.children.length);
+    }, { passive: true });
+
+    window.addEventListener('resize', () => {
+      updateTimelineIndicator(grid.children.length);
+    });
+
+    document.querySelectorAll('.filter-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeCategory = btn.dataset.category;
+        document.querySelectorAll('.filter-btn').forEach((b) => {
+          b.className = 'filter-btn px-4 py-1.5 rounded-full text-sm font-medium bg-white border border-slate-300 text-slate-800 hover:bg-slate-100 transition-colors cursor-pointer';
+        });
+        btn.className = 'filter-btn px-4 py-1.5 rounded-full text-sm font-semibold bg-slate-900 text-white transition-colors cursor-pointer';
+        renderArticles();
+      });
+    });
+
+    function jumpToCategory(cat) {
+      const targetBtn = document.querySelector(`.filter-btn[data-category="${cat}"]`);
+      if (targetBtn) targetBtn.click();
+      document.getElementById('digests').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    searchInput.addEventListener('input', () => {
+      renderArticles();
+    });
+    renderArticles();
+
+    // =========================================================================
+    // 3. BENCHMARKS VS APPLIED TOOLS TAB SWITCHER
+    // =========================================================================
+    function switchTrackerTab(tab) {
+      const benchBtn = document.getElementById('tab-benchmarks');
+      const toolsBtn = document.getElementById('tab-tools');
+      const benchPanel = document.getElementById('panel-benchmarks');
+      const toolsPanel = document.getElementById('panel-tools');
+
+      if (tab === 'benchmarks') {
+        benchBtn.className = 'px-4 py-1.5 rounded-md text-sm font-semibold bg-slate-900 text-white transition-colors cursor-pointer';
+        toolsBtn.className = 'px-4 py-1.5 rounded-md text-sm font-semibold text-slate-700 hover:text-slate-950 transition-colors cursor-pointer';
+        benchPanel.classList.remove('hidden');
+        toolsPanel.classList.add('hidden');
+      } else {
+        toolsBtn.className = 'px-4 py-1.5 rounded-md text-sm font-semibold bg-slate-900 text-white transition-colors cursor-pointer';
+        benchBtn.className = 'px-4 py-1.5 rounded-md text-sm font-semibold text-slate-700 hover:text-slate-950 transition-colors cursor-pointer';
+        toolsPanel.classList.remove('hidden');
+        benchPanel.classList.add('hidden');
+      }
+    }
+
+    // =========================================================================
+    // 4. ARTICLE READER MODAL
+    // =========================================================================
+    const modal = document.getElementById('article-modal');
+    const closeModalBtn = document.getElementById('close-modal');
+
+    function openArticleById(articleId) {
+      const found = ARTICLES.find((a) => a.id === articleId);
+      if (found) openModal(found);
+    }
+
+    function openModal(art) {
+      document.getElementById('modal-category').textContent = art.category;
+      document.getElementById('modal-category').className = `px-2.5 py-0.5 rounded-full text-xs font-semibold border ${getCategoryBadgeClass(art.category)}`;
+      document.getElementById('modal-meta').textContent = `${art.journal} • ${art.date}`;
+      document.getElementById('modal-title').textContent = art.title;
+
+      const figWrap = document.getElementById('modal-figure-wrap');
+      const figImg = document.getElementById('modal-figure-img');
+      const figCap = document.getElementById('modal-figure-caption');
+      if (art.figure) {
+        figWrap.classList.remove('hidden');
+        figImg.src = art.figure;
+        figImg.alt = art.title;
+        figImg.onerror = () => figWrap.classList.add('hidden');
+        figCap.textContent = art.figureCaption || '';
+        figCap.style.display = art.figureCaption ? 'block' : 'none';
+      } else {
+        figWrap.classList.add('hidden');
+        figImg.src = '';
+      }
+
+      document.getElementById('modal-biology').textContent = art.whyBiologyMatters;
+      document.getElementById('modal-dataset').textContent = `Dataset: ${art.dataset}`;
+      document.getElementById('modal-link').href = art.url;
+
+      const bodyEl = document.getElementById('modal-body');
+      bodyEl.innerHTML = art.fullText.map((p) => `<p>${p}</p>`).join('');
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal() {
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    closeModalBtn.addEventListener('click', closeModal);
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) closeModal();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeModal();
+    });
+
+    // =========================================================================
+    // 4B. CONTRIBUTOR PITCH FORM
+    // =========================================================================
+    (function initPitchForm() {
+      const form = document.getElementById('pitch-form');
+      const statusEl = document.getElementById('pitch-status');
+      const submitBtn = document.getElementById('pitch-submit-btn');
+      const subjectInput = document.getElementById('pitch-subject');
+      if (!form) return;
+
+      form.addEventListener('submit', () => {
+        const name = (document.getElementById('pitch-name').value || '').trim();
+        const interest = (document.getElementById('pitch-interest').value || '').trim();
+        if (subjectInput) {
+          subjectInput.value = `BioAI Commons Pitch (${interest}) — ${name}`;
+        }
+
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Sending...';
+
+        setTimeout(() => {
+          form.reset();
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'Send Pitch';
+          statusEl.className = 'text-xs text-teal-300 font-medium';
+          statusEl.innerHTML = 'Pitch submitted! (If this is your first submission, check your inbox once to confirm activation.)';
+        }, 900);
+      });
+    })();
+
+    // Mobile Menu Toggle
+    document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+      document.getElementById('mobile-menu').classList.toggle('hidden');
+    });
+
+    // =========================================================================
+    // 5. VIBRANT INTERACTIVE COSMIC RIBBON PARTICLE HERO
+    // =========================================================================
+    (function initCosmicRibbon() {
+      const canvas = document.getElementById('cosmic-ribbon-canvas');
+      const ctx = canvas.getContext('2d');
+      let width = 0;
+      let height = 0;
+      let dpr = Math.min(window.devicePixelRatio || 1, 2);
+      let particles = [];
+      let time = 0;
+
+      const pointer = {
+        x: -9999,
+        y: -9999,
+        active: false,
+        burst: false,
+      };
+
+      const PALETTE = [
+        [20, 240, 210],
+        [56, 200, 255],
+        [120, 130, 255],
+        [210, 120, 255],
+        [255, 105, 180],
+        [255, 205, 55],
+      ];
+
+      function buildParticles() {
+        particles = [];
+        const isMobile = width < 768;
+        const count = isMobile ? 1400 : 2800;
+        const strands = 5;
+
+        for (let i = 0; i < count; i++) {
+          const t = Math.random();
+          const strand = i % strands;
+          const color = PALETTE[Math.floor((t * 5.2 + strand * 0.55) % PALETTE.length)];
+          particles.push({
+            t: t,
+            strand: strand,
+            phase: Math.random() * Math.PI * 2,
+            spreadY: (Math.random() - 0.5) * (isMobile ? 54 : 88),
+            x: t * width,
+            y: height * 0.5,
+            vx: 0,
+            vy: 0,
+            size: Math.random() * 1.9 + 0.85,
+            alpha: Math.random() * 0.45 + 0.52,
+            r: color[0],
+            g: color[1],
+            b: color[2],
+          });
+        }
+      }
+
+      function resize() {
+        const rect = canvas.parentElement.getBoundingClientRect();
+        width = rect.width;
+        height = rect.height;
+        canvas.width = Math.floor(width * dpr);
+        canvas.height = Math.floor(height * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        ctx.fillStyle = '#070B14';
+        ctx.fillRect(0, 0, width, height);
+        buildParticles();
+      }
+
+      function updatePointer(clientX, clientY) {
+        const rect = canvas.getBoundingClientRect();
+        pointer.x = clientX - rect.left;
+        pointer.y = clientY - rect.top;
+        pointer.active = true;
+      }
+
+      canvas.addEventListener('mousemove', (e) => updatePointer(e.clientX, e.clientY));
+      canvas.addEventListener('mousedown', () => { pointer.burst = true; });
+      window.addEventListener('mouseup', () => { pointer.burst = false; });
+      canvas.addEventListener('mouseleave', () => {
+        pointer.active = false;
+        pointer.burst = false;
+      });
+      canvas.addEventListener('touchstart', (e) => {
+        if (e.touches.length > 0) {
+          updatePointer(e.touches[0].clientX, e.touches[0].clientY);
+          pointer.burst = true;
+        }
+      }, { passive: true });
+      canvas.addEventListener('touchmove', (e) => {
+        if (e.touches.length > 0) {
+          updatePointer(e.touches[0].clientX, e.touches[0].clientY);
+        }
+      }, { passive: true });
+      canvas.addEventListener('touchend', () => {
+        pointer.active = false;
+        pointer.burst = false;
+      });
+
+      function animate() {
+        time += 0.009;
+
+        ctx.globalCompositeOperation = 'source-over';
+        ctx.fillStyle = 'rgba(7, 11, 20, 0.28)';
+        ctx.fillRect(0, 0, width, height);
+
+        ctx.globalCompositeOperation = 'lighter';
+
+        const radius = pointer.burst ? 195 : 135;
+        const forceScale = pointer.burst ? 10.5 : 4.8;
+
+        for (let i = 0; i < particles.length; i++) {
+          const p = particles[i];
+
+          const driftT = (p.t + time * 0.016) % 1;
+          const targetX = driftT * (width + 80) - 40;
+          const wave1 = Math.sin(driftT * 5.2 + time * 1.45 + p.strand * 0.78) * (height * 0.21);
+          const wave2 = Math.cos(driftT * 9.0 - time * 0.95 + p.phase) * 20;
+          const slope = (0.62 - driftT * 0.28) * height;
+          const targetY = slope + wave1 + wave2 + p.spreadY;
+
+          p.vx += (targetX - p.x) * 0.048;
+          p.vy += (targetY - p.y) * 0.048;
+
+          if (pointer.active) {
+            const dx = p.x - pointer.x;
+            const dy = p.y - pointer.y;
+            const distSq = dx * dx + dy * dy;
+            if (distSq < radius * radius && distSq > 0.01) {
+              const dist = Math.sqrt(distSq);
+              const push = (1 - dist / radius) * forceScale;
+              p.vx += (dx / dist) * push;
+              p.vy += (dy / dist) * push;
+            }
+          }
+
+          p.vx *= 0.84;
+          p.vy *= 0.84;
+          p.x += p.vx;
+          p.y += p.vy;
+
+          if (Math.abs(targetX - p.x) > width * 0.6) {
+            p.x = targetX;
+            p.y = targetY;
+            p.vx = 0;
+            p.vy = 0;
+          }
+
+          ctx.fillStyle = `rgba(${p.r}, ${p.g}, ${p.b}, ${p.alpha})`;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        ctx.globalCompositeOperation = 'source-over';
+        requestAnimationFrame(animate);
+      }
+
+      window.addEventListener('resize', resize);
+      resize();
+      animate();
+    })();
+  </script>
+</body>
+</html>
