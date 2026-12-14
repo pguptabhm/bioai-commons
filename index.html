@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>BioAI Commons | AI in Life Sciences Knowledge Hub</title>
-  <meta name="description" content="BioAI Commons is an independent AI in life sciences knowledge hub based in San Diego, California, curated by Priyanka Gupta, PhD—featuring paper digests, benchmarks, and translational takeaways in Oncology, Aging & Longevity, and Drug Discovery." />
+  <meta name="description" content="BioAI Commons is an independent AI in life sciences knowledge hub based in San Diego, California, United States, curated by Priyanka Gupta, PhD—featuring paper digests, benchmarks, and translational takeaways in Oncology, Aging & Longevity, and Drug Discovery." />
   <link rel="canonical" href="https://bioaicommons.org/" />
 
   <!-- Open Graph (Social & Link Previews) -->
@@ -139,7 +139,8 @@
         <a href="#digests" class="hover:text-teal-300 transition-colors">Paper Digests</a>
         <a href="#benchmarks" class="hover:text-teal-300 transition-colors">Benchmarks &amp; Tools</a>
         <a href="#methods" class="hover:text-teal-300 transition-colors">Methods</a>
-        <a href="#contributors" class="hover:text-teal-300 transition-colors">Contributors</a>
+        <a href="#spotlight" class="hover:text-teal-300 transition-colors">Spotlights</a>
+        <a href="#contact" class="hover:text-teal-300 transition-colors">Contact</a>
         <a href="#about" class="hover:text-teal-300 transition-colors">About</a>
       </nav>
 
@@ -153,11 +154,12 @@
 
     <!-- Mobile Dropdown -->
     <div id="mobile-menu" class="hidden md:hidden bg-[#070B14] border-b border-slate-800 px-4 pt-2 pb-4 space-y-2 text-sm text-slate-200">
-      <a href="#digests" class="block py-1.5 hover:text-teal-300">Paper Digests</a>
-      <a href="#benchmarks" class="block py-1.5 hover:text-teal-300">Benchmarks &amp; Tools</a>
-      <a href="#methods" class="block py-1.5 hover:text-teal-300">Methods</a>
-      <a href="#contributors" class="block py-1.5 hover:text-teal-300">Contributors</a>
-      <a href="#about" class="block py-1.5 hover:text-teal-300">About</a>
+      <a href="#digests" class="mobile-nav-link block py-1.5 hover:text-teal-300">Paper Digests</a>
+      <a href="#benchmarks" class="mobile-nav-link block py-1.5 hover:text-teal-300">Benchmarks &amp; Tools</a>
+      <a href="#methods" class="mobile-nav-link block py-1.5 hover:text-teal-300">Methods</a>
+      <a href="#spotlight" class="mobile-nav-link block py-1.5 hover:text-teal-300">Spotlights</a>
+      <a href="#contact" class="mobile-nav-link block py-1.5 hover:text-teal-300">Contact</a>
+      <a href="#about" class="mobile-nav-link block py-1.5 hover:text-teal-300">About</a>
     </div>
   </header>
 
@@ -166,27 +168,27 @@
     <canvas id="cosmic-ribbon-canvas" class="absolute inset-0 w-full h-full block cursor-crosshair"></canvas>
     <div class="absolute inset-0 pointer-events-none" style="background: linear-gradient(90deg, rgba(7,11,20,0.96) 0%, rgba(7,11,20,0.88) 42%, rgba(7,11,20,0.42) 64%, rgba(7,11,20,0) 84%);"></div>
 
-    <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-28 pointer-events-none">
+    <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-24 pointer-events-none">
       <div class="max-w-2xl pointer-events-auto">
-        <p class="font-mono text-xs font-semibold uppercase tracking-widest text-teal-300 mb-4">
+        <p class="font-mono text-xs font-semibold uppercase tracking-widest text-teal-300 mb-3 sm:mb-4">
           AI in Life Sciences Knowledge Hub
         </p>
-        <h1 class="font-serif text-4xl sm:text-5xl lg:text-[3.5rem] font-semibold leading-[1.1] tracking-tight text-white mb-5" style="text-shadow: 0 2px 16px rgba(7,11,20,0.95);">
+        <h1 class="font-serif text-3xl sm:text-5xl lg:text-[3.5rem] font-semibold leading-[1.12] tracking-tight text-white mb-4 sm:mb-5" style="text-shadow: 0 2px 16px rgba(7,11,20,0.95);">
           The Biology-First Lens on AI in Life Sciences
         </h1>
-        <p class="text-base sm:text-lg text-slate-100 leading-relaxed mb-8" style="text-shadow: 0 1px 12px rgba(7,11,20,0.95);">
+        <p class="text-sm sm:text-lg text-slate-100 leading-relaxed mb-6 sm:mb-8" style="text-shadow: 0 1px 12px rgba(7,11,20,0.95);">
           Curated research digests, public benchmark evaluations, and translational takeaways across Oncology, Aging &amp; Longevity, and Drug Discovery.
         </p>
 
         <!-- Quick Topic Jump Buttons -->
-        <div class="flex flex-wrap items-center gap-3">
-          <button onclick="jumpToCategory('Oncology')" class="px-4 py-2 rounded-lg bg-slate-900/80 hover:bg-slate-800 backdrop-blur-md border border-slate-600 hover:border-teal-400 text-sm font-medium text-white transition-all cursor-pointer">
+        <div class="flex flex-wrap items-center gap-2.5 sm:gap-3">
+          <button onclick="jumpToCategory('Oncology')" class="px-3.5 sm:px-4 py-2 rounded-lg bg-slate-900/80 hover:bg-slate-800 backdrop-blur-md border border-slate-600 hover:border-teal-400 text-xs sm:text-sm font-medium text-white transition-all cursor-pointer">
             Oncology
           </button>
-          <button onclick="jumpToCategory('Aging & Longevity')" class="px-4 py-2 rounded-lg bg-slate-900/80 hover:bg-slate-800 backdrop-blur-md border border-slate-600 hover:border-amber-400 text-sm font-medium text-white transition-all cursor-pointer">
+          <button onclick="jumpToCategory('Aging & Longevity')" class="px-3.5 sm:px-4 py-2 rounded-lg bg-slate-900/80 hover:bg-slate-800 backdrop-blur-md border border-slate-600 hover:border-amber-400 text-xs sm:text-sm font-medium text-white transition-all cursor-pointer">
             Aging &amp; Longevity
           </button>
-          <button onclick="jumpToCategory('Drug Discovery')" class="px-4 py-2 rounded-lg bg-slate-900/80 hover:bg-slate-800 backdrop-blur-md border border-slate-600 hover:border-indigo-400 text-sm font-medium text-white transition-all cursor-pointer">
+          <button onclick="jumpToCategory('Drug Discovery')" class="px-3.5 sm:px-4 py-2 rounded-lg bg-slate-900/80 hover:bg-slate-800 backdrop-blur-md border border-slate-600 hover:border-indigo-400 text-xs sm:text-sm font-medium text-white transition-all cursor-pointer">
             Drug Discovery
           </button>
         </div>
@@ -195,7 +197,7 @@
   </section>
 
   <!-- Main Content -->
-  <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-14 space-y-20">
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 space-y-16 sm:space-y-20">
 
     <!-- Section 1: Paper Digests (Compact Uniform Horizontal Timeline) -->
     <section id="digests" class="scroll-mt-24">
@@ -221,46 +223,48 @@
       <!-- Filter Tabs + Chronological Scroll Controls -->
       <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-5">
         <div id="filter-tabs" class="flex flex-wrap gap-2">
-          <button data-category="All" class="filter-btn px-4 py-1.5 rounded-full text-sm font-semibold bg-slate-900 text-white transition-colors cursor-pointer">
+          <button data-category="All" class="filter-btn px-3.5 sm:px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-slate-900 text-white transition-colors cursor-pointer">
             All Topics (30)
           </button>
-          <button data-category="Oncology" class="filter-btn px-4 py-1.5 rounded-full text-sm font-medium bg-white border border-slate-300 text-slate-800 hover:bg-slate-100 transition-colors cursor-pointer">
+          <button data-category="Oncology" class="filter-btn px-3.5 sm:px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium bg-white border border-slate-300 text-slate-800 hover:bg-slate-100 transition-colors cursor-pointer">
             Oncology (10)
           </button>
-          <button data-category="Aging & Longevity" class="filter-btn px-4 py-1.5 rounded-full text-sm font-medium bg-white border border-slate-300 text-slate-800 hover:bg-slate-100 transition-colors cursor-pointer">
+          <button data-category="Aging & Longevity" class="filter-btn px-3.5 sm:px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium bg-white border border-slate-300 text-slate-800 hover:bg-slate-100 transition-colors cursor-pointer">
             Aging &amp; Longevity (10)
           </button>
-          <button data-category="Drug Discovery" class="filter-btn px-4 py-1.5 rounded-full text-sm font-medium bg-white border border-slate-300 text-slate-800 hover:bg-slate-100 transition-colors cursor-pointer">
+          <button data-category="Drug Discovery" class="filter-btn px-3.5 sm:px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium bg-white border border-slate-300 text-slate-800 hover:bg-slate-100 transition-colors cursor-pointer">
             Drug Discovery (10)
           </button>
         </div>
 
         <!-- Horizontal Timeline Controls -->
-        <div class="flex items-center justify-end gap-2">
-          <span class="text-xs font-mono font-medium text-slate-600 mr-1 hidden sm:inline">Timeline:</span>
-          <button
-            id="scroll-left-btn"
-            type="button"
-            aria-label="Scroll toward older papers"
-            class="px-3.5 py-1.5 rounded-lg bg-white border border-slate-300 hover:border-slate-900 text-xs font-semibold text-slate-800 hover:text-slate-950 transition-colors shadow-sm disabled:opacity-40 cursor-pointer"
-          >
-            &larr; Older
-          </button>
-          <button
-            id="scroll-right-btn"
-            type="button"
-            aria-label="Scroll toward newer papers"
-            class="px-3.5 py-1.5 rounded-lg bg-white border border-slate-300 hover:border-slate-900 text-xs font-semibold text-slate-800 hover:text-slate-950 transition-colors shadow-sm disabled:opacity-40 cursor-pointer"
-          >
-            Newer &rarr;
-          </button>
+        <div class="flex items-center justify-between sm:justify-end gap-2">
+          <span class="text-xs font-mono font-medium text-slate-600 mr-1">Swipe or browse:</span>
+          <div class="flex items-center gap-2">
+            <button
+              id="scroll-left-btn"
+              type="button"
+              aria-label="Scroll toward older papers"
+              class="px-3.5 py-1.5 rounded-lg bg-white border border-slate-300 hover:border-slate-900 text-xs font-semibold text-slate-800 hover:text-slate-950 transition-colors shadow-sm disabled:opacity-40 cursor-pointer"
+            >
+              &larr; Older
+            </button>
+            <button
+              id="scroll-right-btn"
+              type="button"
+              aria-label="Scroll toward newer papers"
+              class="px-3.5 py-1.5 rounded-lg bg-white border border-slate-300 hover:border-slate-900 text-xs font-semibold text-slate-800 hover:text-slate-950 transition-colors shadow-sm disabled:opacity-40 cursor-pointer"
+            >
+              Newer &rarr;
+            </button>
+          </div>
         </div>
       </div>
 
       <!-- Horizontal Scrollable Articles Rail -->
       <div
         id="articles-grid"
-        class="timeline-rail flex items-stretch gap-5 overflow-x-auto pb-5 snap-x snap-mandatory scroll-smooth"
+        class="timeline-rail flex items-stretch gap-4 sm:gap-5 overflow-x-auto pb-5 snap-x snap-mandatory scroll-smooth"
       >
         <!-- Populated dynamically by JavaScript -->
       </div>
@@ -273,7 +277,7 @@
     <!-- Visual Divider -->
     <div class="border-t border-slate-200/90"></div>
 
-    <!-- Section 2: Split AI Benchmarks & Applied Tools -->
+    <!-- Section 2: Split AI Benchmarks & Applied Tools (Responsive Cards on Mobile + Table on Desktop) -->
     <section id="benchmarks" class="scroll-mt-24">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
         <div>
@@ -285,171 +289,60 @@
 
         <!-- Tab Switcher -->
         <div class="inline-flex rounded-lg border border-slate-300 bg-white p-1 self-start shadow-sm">
-          <button id="tab-benchmarks" onclick="switchTrackerTab('benchmarks')" class="px-4 py-1.5 rounded-md text-sm font-semibold bg-slate-900 text-white transition-colors cursor-pointer">
+          <button id="tab-benchmarks" onclick="switchTrackerTab('benchmarks')" class="px-3.5 sm:px-4 py-1.5 rounded-md text-xs sm:text-sm font-semibold bg-slate-900 text-white transition-colors cursor-pointer">
             AI Benchmarks (8)
           </button>
-          <button id="tab-tools" onclick="switchTrackerTab('tools')" class="px-4 py-1.5 rounded-md text-sm font-semibold text-slate-700 hover:text-slate-950 transition-colors cursor-pointer">
+          <button id="tab-tools" onclick="switchTrackerTab('tools')" class="px-3.5 sm:px-4 py-1.5 rounded-md text-xs sm:text-sm font-semibold text-slate-700 hover:text-slate-950 transition-colors cursor-pointer">
             Applied Tools (3)
           </button>
         </div>
       </div>
 
-      <!-- Table 1: AI Benchmarks -->
-      <div id="panel-benchmarks" class="bg-white border border-slate-300 rounded-xl overflow-hidden shadow-sm">
-        <div class="overflow-x-auto">
-          <table class="w-full text-left border-collapse">
-            <thead>
-              <tr class="bg-slate-100 border-b border-slate-300 text-xs font-mono font-semibold uppercase tracking-wider text-slate-700">
-                <th class="py-3.5 px-5">Benchmark</th>
-                <th class="py-3.5 px-5">Domain</th>
-                <th class="py-3.5 px-5">What It Tests</th>
-                <th class="py-3.5 px-5">Known Model Failure Modes</th>
-                <th class="py-3.5 px-5">Source</th>
-              </tr>
-            </thead>
-            <tbody class="divide-y divide-slate-200 text-sm text-slate-800">
-              <tr class="hover:bg-slate-50 transition-colors">
-                <td class="py-4 px-5 font-semibold text-slate-950">LongevityBench</td>
-                <td class="py-4 px-5 whitespace-nowrap"><span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-50 text-amber-900 border border-amber-300">Aging &amp; Longevity</span></td>
-                <td class="py-4 px-5">17 tasks across clinical, genetics, epigenetics, transcriptomics, and proteomics (26 LLMs).</td>
-                <td class="py-4 px-5">Sharp accuracy drops on cross-modal integration and quantitative biological inference.</td>
-                <td class="py-4 px-5 whitespace-nowrap">
-                  <a href="https://doi.org/10.1016/j.cell.2026.08.014" target="_blank" rel="noopener noreferrer" class="text-teal-800 hover:text-teal-950 font-semibold underline underline-offset-2">
-                    Cell (Sep 2026) &nearr;
-                  </a>
-                </td>
-              </tr>
-              <tr class="hover:bg-slate-50 transition-colors">
-                <td class="py-4 px-5 font-semibold text-slate-950">LAB-Bench</td>
-                <td class="py-4 px-5 whitespace-nowrap"><span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-900 border border-slate-300">General Biology</span></td>
-                <td class="py-4 px-5">2,400+ multiple-choice tasks covering literature recall, protocol QA, cloning, and figure interpretation.</td>
-                <td class="py-4 px-5">Struggles with multi-step wet-lab figure reasoning, sequence manipulation, and database lookups.</td>
-                <td class="py-4 px-5 whitespace-nowrap">
-                  <a href="https://arxiv.org/abs/2407.10362" target="_blank" rel="noopener noreferrer" class="text-teal-800 hover:text-teal-950 font-semibold underline underline-offset-2">
-                    arXiv (FutureHouse) &nearr;
-                  </a>
-                </td>
-              </tr>
-              <tr class="hover:bg-slate-50 transition-colors">
-                <td class="py-4 px-5 font-semibold text-slate-950">ProteinGym</td>
-                <td class="py-4 px-5 whitespace-nowrap"><span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-indigo-50 text-indigo-900 border border-indigo-300">Protein Engineering</span></td>
-                <td class="py-4 px-5">Zero-shot and supervised prediction of mutation effects across ~250+ deep mutational scanning (DMS) assays.</td>
-                <td class="py-4 px-5">Models often fail on epistatic multi-mutant interactions and gain-of-function variants outside evolutionary conservation.</td>
-                <td class="py-4 px-5 whitespace-nowrap">
-                  <a href="https://proteingym.org/" target="_blank" rel="noopener noreferrer" class="text-teal-800 hover:text-teal-950 font-semibold underline underline-offset-2">
-                    NeurIPS / Marks Lab &nearr;
-                  </a>
-                </td>
-              </tr>
-              <tr class="hover:bg-slate-50 transition-colors">
-                <td class="py-4 px-5 font-semibold text-slate-950">Therapeutics Data Commons (TDC)</td>
-                <td class="py-4 px-5 whitespace-nowrap"><span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-indigo-50 text-indigo-900 border border-indigo-300">Drug Discovery</span></td>
-                <td class="py-4 px-5">Standardized ADMET, target binding affinity, drug-response, and clinical trial outcome prediction across 60+ datasets.</td>
-                <td class="py-4 px-5">Performance drops sharply under strict chemical scaffold splits when models must generalize to novel chemotypes.</td>
-                <td class="py-4 px-5 whitespace-nowrap">
-                  <a href="https://tdcommons.ai/" target="_blank" rel="noopener noreferrer" class="text-teal-800 hover:text-teal-950 font-semibold underline underline-offset-2">
-                    TDC Benchmark &nearr;
-                  </a>
-                </td>
-              </tr>
-              <tr class="hover:bg-slate-50 transition-colors">
-                <td class="py-4 px-5 font-semibold text-slate-950">Open Problems in Single-Cell Analysis</td>
-                <td class="py-4 px-5 whitespace-nowrap"><span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-teal-50 text-teal-900 border border-teal-300">Transcriptomics</span></td>
-                <td class="py-4 px-5">Living community benchmark evaluating batch integration, cell-type label projection, and spatial decomposition.</td>
-                <td class="py-4 px-5">Large single-cell foundation models frequently underperform simpler classical baselines on noisy batch integration.</td>
-                <td class="py-4 px-5 whitespace-nowrap">
-                  <a href="https://openproblems.bio/" target="_blank" rel="noopener noreferrer" class="text-teal-800 hover:text-teal-950 font-semibold underline underline-offset-2">
-                    OpenProblems.bio &nearr;
-                  </a>
-                </td>
-              </tr>
-              <tr class="hover:bg-slate-50 transition-colors">
-                <td class="py-4 px-5 font-semibold text-slate-950">Perturb-Bench</td>
-                <td class="py-4 px-5 whitespace-nowrap"><span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-teal-50 text-teal-900 border border-teal-300">Causal Genetics</span></td>
-                <td class="py-4 px-5">Predicts single-cell transcriptional responses to unseen single and combinatorial CRISPR perturbations.</td>
-                <td class="py-4 px-5">Models tend to predict average control-cell drift rather than true epistatic gene-network responses.</td>
-                <td class="py-4 px-5 whitespace-nowrap">
-                  <a href="https://arxiv.org/abs/2406.03638" target="_blank" rel="noopener noreferrer" class="text-teal-800 hover:text-teal-950 font-semibold underline underline-offset-2">
-                    arXiv / Perturb-Bench &nearr;
-                  </a>
-                </td>
-              </tr>
-              <tr class="hover:bg-slate-50 transition-colors">
-                <td class="py-4 px-5 font-semibold text-slate-950">BioASQ</td>
-                <td class="py-4 px-5 whitespace-nowrap"><span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-900 border border-slate-300">Biomedical QA</span></td>
-                <td class="py-4 px-5">Large-scale semantic indexing, biomedical evidence retrieval, and exact/ideal question answering from PubMed.</td>
-                <td class="py-4 px-5">Hallucinates mechanistic citations or conflates preclinical animal findings with clinical trial outcomes.</td>
-                <td class="py-4 px-5 whitespace-nowrap">
-                  <a href="http://www.bioasq.org/" target="_blank" rel="noopener noreferrer" class="text-teal-800 hover:text-teal-950 font-semibold underline underline-offset-2">
-                    BioASQ Challenge &nearr;
-                  </a>
-                </td>
-              </tr>
-              <tr class="hover:bg-slate-50 transition-colors">
-                <td class="py-4 px-5 font-semibold text-slate-950">BixBench</td>
-                <td class="py-4 px-5 whitespace-nowrap"><span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-900 border border-slate-300">Bioinformatics Agents</span></td>
-                <td class="py-4 px-5">End-to-end execution of real computational biology workflows (differential expression, QC, survival modeling).</td>
-                <td class="py-4 px-5">Agents struggle with silent statistical errors, wrong covariate adjustment, and unverified data filtering.</td>
-                <td class="py-4 px-5 whitespace-nowrap">
-                  <a href="https://arxiv.org/abs/2503.00096" target="_blank" rel="noopener noreferrer" class="text-teal-800 hover:text-teal-950 font-semibold underline underline-offset-2">
-                    arXiv (FutureHouse) &nearr;
-                  </a>
-                </td>
-              </tr>
-            </tbody>
-          </table>
+      <!-- Panel 1: AI Benchmarks -->
+      <div id="panel-benchmarks">
+        <!-- Mobile Stacked Cards (visible < md) -->
+        <div id="benchmarks-mobile-cards" class="md:hidden space-y-3.5"></div>
+
+        <!-- Desktop Table (visible >= md) -->
+        <div class="hidden md:block bg-white border border-slate-300 rounded-xl overflow-hidden shadow-sm">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-slate-100 border-b border-slate-300 text-xs font-mono font-semibold uppercase tracking-wider text-slate-700">
+                  <th class="py-3.5 px-5">Benchmark</th>
+                  <th class="py-3.5 px-5">Domain</th>
+                  <th class="py-3.5 px-5">What It Tests</th>
+                  <th class="py-3.5 px-5">Known Model Failure Modes</th>
+                  <th class="py-3.5 px-5">Source</th>
+                </tr>
+              </thead>
+              <tbody id="benchmarks-table-body" class="divide-y divide-slate-200 text-sm text-slate-800"></tbody>
+            </table>
+          </div>
         </div>
       </div>
 
-      <!-- Table 2: Applied Tools -->
-      <div id="panel-tools" class="hidden bg-white border border-slate-300 rounded-xl overflow-hidden shadow-sm">
-        <div class="overflow-x-auto">
-          <table class="w-full text-left border-collapse">
-            <thead>
-              <tr class="bg-slate-100 border-b border-slate-300 text-xs font-mono font-semibold uppercase tracking-wider text-slate-700">
-                <th class="py-3.5 px-5">Tool / Study</th>
-                <th class="py-3.5 px-5">Domain</th>
-                <th class="py-3.5 px-5">Data Modality</th>
-                <th class="py-3.5 px-5">Key Biological Takeaway</th>
-                <th class="py-3.5 px-5">Source</th>
-              </tr>
-            </thead>
-            <tbody class="divide-y divide-slate-200 text-sm text-slate-800">
-              <tr class="hover:bg-slate-50 transition-colors">
-                <td class="py-4 px-5 font-semibold text-slate-950">ICEBERG</td>
-                <td class="py-4 px-5 whitespace-nowrap"><span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-indigo-50 text-indigo-900 border border-indigo-300">Drug Discovery</span></td>
-                <td class="py-4 px-5 font-mono text-xs text-slate-700">Tandem mass spectrometry</td>
-                <td class="py-4 px-5">Identifies unknown small molecules and metabolites to accelerate drug discovery and diagnostics.</td>
-                <td class="py-4 px-5 whitespace-nowrap">
-                  <a href="https://news.mit.edu/2026/better-way-to-identify-unknown-molecules-1209" target="_blank" rel="noopener noreferrer" class="text-teal-800 hover:text-teal-950 font-semibold underline underline-offset-2">
-                    MIT (Dec 2026) &nearr;
-                  </a>
-                </td>
-              </tr>
-              <tr class="hover:bg-slate-50 transition-colors">
-                <td class="py-4 px-5 font-semibold text-slate-950">SPACER</td>
-                <td class="py-4 px-5 whitespace-nowrap"><span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-teal-50 text-teal-900 border border-teal-300">Oncology</span></td>
-                <td class="py-4 px-5 font-mono text-xs text-slate-700">Spatial transcriptomics (37 datasets)</td>
-                <td class="py-4 px-5">Maps immune cell recruitment barriers and identifies mucins blocking T-cell infiltration.</td>
-                <td class="py-4 px-5 whitespace-nowrap">
-                  <a href="https://doi.org/10.1038/s41551-026-01412-8" target="_blank" rel="noopener noreferrer" class="text-teal-800 hover:text-teal-950 font-semibold underline underline-offset-2">
-                    Nat. Biomed. Eng. &nearr;
-                  </a>
-                </td>
-              </tr>
-              <tr class="hover:bg-slate-50 transition-colors">
-                <td class="py-4 px-5 font-semibold text-slate-950">Proteomic Aging Clocks (Phase 2a)</td>
-                <td class="py-4 px-5 whitespace-nowrap"><span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-indigo-50 text-indigo-900 border border-indigo-300">Drug Discovery</span></td>
-                <td class="py-4 px-5 font-mono text-xs text-slate-700">Clinical plasma proteomics (6 clocks)</td>
-                <td class="py-4 px-5">Tracks biological age shift and senomorphic markers (SPP1, MMP13) in rentosertib-treated patients.</td>
-                <td class="py-4 px-5 whitespace-nowrap">
-                  <a href="https://doi.org/10.1038/s41587-026-03286-y" target="_blank" rel="noopener noreferrer" class="text-teal-800 hover:text-teal-950 font-semibold underline underline-offset-2">
-                    Nat. Biotechnol. &nearr;
-                  </a>
-                </td>
-              </tr>
-            </tbody>
-          </table>
+      <!-- Panel 2: Applied Tools -->
+      <div id="panel-tools" class="hidden">
+        <!-- Mobile Stacked Cards (visible < md) -->
+        <div id="tools-mobile-cards" class="md:hidden space-y-3.5"></div>
+
+        <!-- Desktop Table (visible >= md) -->
+        <div class="hidden md:block bg-white border border-slate-300 rounded-xl overflow-hidden shadow-sm">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-slate-100 border-b border-slate-300 text-xs font-mono font-semibold uppercase tracking-wider text-slate-700">
+                  <th class="py-3.5 px-5">Tool / Study</th>
+                  <th class="py-3.5 px-5">Domain</th>
+                  <th class="py-3.5 px-5">Data Modality</th>
+                  <th class="py-3.5 px-5">Key Biological Takeaway</th>
+                  <th class="py-3.5 px-5">Source</th>
+                </tr>
+              </thead>
+              <tbody id="tools-table-body" class="divide-y divide-slate-200 text-sm text-slate-800"></tbody>
+            </table>
+          </div>
         </div>
       </div>
     </section>
@@ -459,16 +352,16 @@
 
     <!-- Section 3: Methods Explainers (Anchored Directly to Featured Papers) -->
     <section id="methods" class="scroll-mt-24">
-      <div class="mb-8">
+      <div class="mb-6 sm:mb-8">
         <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-slate-950 tracking-tight">How to Read These Studies: Core Methods</h2>
         <p class="text-sm sm:text-base text-slate-700 mt-1 max-w-3xl">
           Understanding the underlying experimental data explains why an AI model succeeds—and which biological artifacts can mislead it. Click any linked study below to open its digest.
         </p>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6">
         <!-- Card 1 -->
-        <div class="bg-white border border-slate-300 rounded-xl p-6 flex flex-col justify-between card-hover">
+        <div class="bg-white border border-slate-300 rounded-xl p-5 sm:p-6 flex flex-col justify-between card-hover">
           <div>
             <div class="flex items-center justify-between gap-2 mb-3">
               <span class="px-2.5 py-0.5 rounded-md font-mono text-xs font-semibold bg-teal-50 text-teal-900 border border-teal-200">Spatial Biology</span>
@@ -497,7 +390,7 @@
         </div>
 
         <!-- Card 2 -->
-        <div class="bg-white border border-slate-300 rounded-xl p-6 flex flex-col justify-between card-hover">
+        <div class="bg-white border border-slate-300 rounded-xl p-5 sm:p-6 flex flex-col justify-between card-hover">
           <div>
             <div class="flex items-center justify-between gap-2 mb-3">
               <span class="px-2.5 py-0.5 rounded-md font-mono text-xs font-semibold bg-amber-50 text-amber-900 border border-amber-200">Clinical Biomarkers</span>
@@ -526,7 +419,7 @@
         </div>
 
         <!-- Card 3 -->
-        <div class="bg-white border border-slate-300 rounded-xl p-6 flex flex-col justify-between card-hover">
+        <div class="bg-white border border-slate-300 rounded-xl p-5 sm:p-6 flex flex-col justify-between card-hover">
           <div>
             <div class="flex items-center justify-between gap-2 mb-3">
               <span class="px-2.5 py-0.5 rounded-md font-mono text-xs font-semibold bg-indigo-50 text-indigo-900 border border-indigo-200">Single-Cell &amp; Evaluation</span>
@@ -559,32 +452,32 @@
     <!-- Visual Divider -->
     <div class="border-t border-slate-200/90"></div>
 
-    <!-- Section 4: Contributors (Spotlight + Pitch Box) -->
-    <section id="contributors" class="scroll-mt-24 space-y-8">
+    <!-- Section 4: Researcher Spotlight + Contact Pitch Box -->
+    <section id="spotlight" class="scroll-mt-24 space-y-8">
       <div>
-        <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-slate-950 tracking-tight">Contributors</h2>
+        <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-slate-950 tracking-tight">Researcher Spotlight</h2>
       </div>
 
-      <!-- Featured Contributor Spotlight Card -->
+      <!-- Featured Researcher Spotlight Card -->
       <article class="bg-white border border-slate-300 rounded-2xl overflow-hidden shadow-md">
         <div class="grid grid-cols-1 lg:grid-cols-12">
           <!-- Left Column: Larger Headshot + Complete LinkedIn Bio -->
           <div class="lg:col-span-4 bg-slate-50 border-b lg:border-b-0 lg:border-r border-slate-200 p-6 sm:p-8 flex flex-col justify-start">
             <div class="mb-6">
               <span class="inline-flex items-center px-3.5 py-1.5 rounded-full font-mono text-xs font-bold uppercase tracking-wider bg-slate-900 text-white shadow-xs">
-                Contributor Spotlight
+                Researcher Spotlight
               </span>
             </div>
 
-            <div class="flex flex-col sm:flex-row lg:flex-col items-start gap-6">
+            <div class="flex flex-col sm:flex-row lg:flex-col items-start gap-5 sm:gap-6">
               <div class="relative shrink-0">
                 <img
                   src="libo-sun.jpg"
                   alt="Libo Sun"
                   onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
-                  class="w-36 h-36 sm:w-40 sm:h-40 rounded-full object-cover border-4 border-white ring-2 ring-indigo-600/30 shadow-md bg-slate-200"
+                  class="w-32 h-32 sm:w-40 sm:h-40 rounded-full object-cover border-4 border-white ring-2 ring-indigo-600/30 shadow-md bg-slate-200"
                 />
-                <div class="hidden w-36 h-36 sm:w-40 sm:h-40 rounded-full bg-slate-900 text-white border-4 border-white ring-2 ring-indigo-500/40 shadow-md flex items-center justify-center font-serif text-4xl font-bold tracking-tight">
+                <div class="hidden w-32 h-32 sm:w-40 sm:h-40 rounded-full bg-slate-900 text-white border-4 border-white ring-2 ring-indigo-500/40 shadow-md flex items-center justify-center font-serif text-4xl font-bold tracking-tight">
                   LS
                 </div>
               </div>
@@ -633,7 +526,7 @@
                 <strong class="font-bold text-slate-950">Libo Sun</strong>, Po-Wei Harn, Zewei Zhang, Peixiong He, Xiao Qin
               </p>
 
-              <div class="space-y-3.5 text-[15.5px] text-slate-800 leading-relaxed">
+              <div class="space-y-3.5 text-[15px] sm:text-[15.5px] text-slate-800 leading-relaxed">
                 <p>
                   Language models reading long inputs keep a growing &ldquo;key/value cache&rdquo;, and that cache is often what exhausts memory. The usual remedy is to compress it to a few bits per number. We asked whether training can make the cache compress better. Using 110-million-parameter models trained on 10 billion tokens of web text, we added a regularizer that acts directly on the cache. It worked as designed: cache anisotropy (vectors crowding into a few shared directions) fell by 94%, and the model tolerated crude 3-bit compression far better than the baseline.
                 </p>
@@ -648,7 +541,7 @@
               <p class="font-mono text-xs uppercase tracking-wider text-indigo-950 font-bold mb-1.5">
                 Why It Matters for Biomedical AI
               </p>
-              <p class="text-[15px] text-slate-950 leading-relaxed font-semibold">
+              <p class="text-[14.5px] sm:text-[15px] text-slate-950 leading-relaxed font-semibold">
                 No biological data were used; the relevance to biomedical AI is the memory bottleneck shared by long-context Transformer models.
               </p>
             </div>
@@ -668,18 +561,18 @@
         </div>
       </article>
 
-      <!-- Contributor Pitch Box -->
-      <div class="bg-[#070B14] text-white rounded-2xl p-8 sm:p-10 border border-slate-800 shadow-lg">
+      <!-- Contact / Spotlight Pitch Box -->
+      <div id="contact" class="scroll-mt-24 bg-[#070B14] text-white rounded-2xl p-6 sm:p-10 border border-slate-800 shadow-lg">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           <div class="lg:col-span-5">
-            <p class="font-mono text-xs font-semibold uppercase tracking-widest text-teal-400 mb-2">Community Contributions</p>
-            <h3 class="font-serif text-3xl font-semibold text-white mb-3">Share Your Perspective with the Community</h3>
+            <p class="font-mono text-xs font-semibold uppercase tracking-widest text-teal-400 mb-2">Get Featured &middot; Contact</p>
+            <h3 class="font-serif text-2xl sm:text-3xl font-semibold text-white mb-3">Share Your Perspective with the Community</h3>
             <p class="text-slate-200 text-sm sm:text-base leading-relaxed">
-              Scientists, researchers, postdocs, and PhD students are invited to contribute a concise perspective, paper snapshot, benchmark finding, or translational takeaway. Published pieces include a full author byline and profile link.
+              Scientists, researchers, postdocs, and PhD students are invited to contribute a concise perspective, paper snapshot, benchmark finding, or translational takeaway. Researcher spotlights include a full author byline and profile link.
             </p>
           </div>
 
-          <div class="lg:col-span-7 bg-slate-900/90 border border-slate-700/80 rounded-xl p-6">
+          <div class="lg:col-span-7 bg-slate-900/90 border border-slate-700/80 rounded-xl p-5 sm:p-6">
             <iframe name="pitch-hidden-frame" id="pitch-hidden-frame" class="hidden" title="Form submission target"></iframe>
             <form
               id="pitch-form"
@@ -688,7 +581,7 @@
               target="pitch-hidden-frame"
               class="space-y-4"
             >
-              <input type="hidden" name="_subject" id="pitch-subject" value="BioAI Commons Contributor Pitch" />
+              <input type="hidden" name="_subject" id="pitch-subject" value="BioAI Commons Spotlight Pitch" />
               <input type="hidden" name="_captcha" value="false" />
               <input type="hidden" name="_template" value="table" />
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -807,18 +700,24 @@
     </section>
   </main>
 
-  <!-- Footer -->
+  <!-- Rich Editorial Footer -->
   <footer class="border-t border-slate-300 bg-white mt-12">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-medium text-slate-600">
-      <p>&copy; 2026 BioAI Commons &middot; San Diego, California</p>
-      <p>Built for biologists, clinicians, and translational researchers.</p>
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-9 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+      <div>
+        <p class="font-serif text-base font-semibold text-slate-950 tracking-tight">
+          &copy; 2026 BioAI Commons &middot; San Diego, California, United States
+        </p>
+      </div>
+      <p class="text-sm font-medium text-slate-700">
+        Built for biologists, clinicians, and translational researchers.
+      </p>
     </div>
   </footer>
 
   <!-- Article Reader Modal -->
-  <div id="article-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/65 backdrop-blur-sm p-4">
+  <div id="article-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/65 backdrop-blur-sm p-3 sm:p-4">
     <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[88vh] overflow-y-auto shadow-2xl border border-slate-300">
-      <div class="sticky top-0 bg-white/95 backdrop-blur border-b border-slate-200 px-6 py-4 flex items-center justify-between z-10">
+      <div class="sticky top-0 bg-white/95 backdrop-blur border-b border-slate-200 px-5 sm:px-6 py-4 flex items-center justify-between z-10">
         <span id="modal-category" class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-teal-50 text-teal-900 border border-teal-300"></span>
         <button id="close-modal" class="text-slate-500 hover:text-slate-900 p-1 rounded-lg hover:bg-slate-100 transition-colors cursor-pointer" aria-label="Close modal">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -826,7 +725,7 @@
           </svg>
         </button>
       </div>
-      <div class="p-6 sm:p-8">
+      <div class="p-5 sm:p-8">
         <p id="modal-meta" class="font-mono text-xs font-medium text-slate-600 mb-2"></p>
         <h3 id="modal-title" class="font-serif text-2xl sm:text-3xl font-semibold text-slate-950 leading-snug mb-5"></h3>
 
@@ -1423,8 +1322,194 @@
       }
     ];
 
-    // Ensure strict chronological order: Older -> Newer
     ARTICLES.sort((a, b) => a.yearOrder - b.yearOrder);
+
+    // =========================================================================
+    // 1B. BENCHMARKS & APPLIED TOOLS DATA (Rendered as Cards on Mobile, Table on Desktop)
+    // =========================================================================
+    const BENCHMARKS_DATA = [
+      {
+        name: 'LongevityBench',
+        domain: 'Aging & Longevity',
+        badge: 'bg-amber-50 text-amber-900 border-amber-300',
+        tests: '17 tasks across clinical, genetics, epigenetics, transcriptomics, and proteomics (26 LLMs).',
+        failures: 'Sharp accuracy drops on cross-modal integration and quantitative biological inference.',
+        sourceLabel: 'Cell (Sep 2026)',
+        url: 'https://doi.org/10.1016/j.cell.2026.08.014'
+      },
+      {
+        name: 'LAB-Bench',
+        domain: 'General Biology',
+        badge: 'bg-slate-100 text-slate-900 border-slate-300',
+        tests: '2,400+ multiple-choice tasks covering literature recall, protocol QA, cloning, and figure interpretation.',
+        failures: 'Struggles with multi-step wet-lab figure reasoning, sequence manipulation, and database lookups.',
+        sourceLabel: 'arXiv (FutureHouse)',
+        url: 'https://arxiv.org/abs/2407.10362'
+      },
+      {
+        name: 'ProteinGym',
+        domain: 'Protein Engineering',
+        badge: 'bg-indigo-50 text-indigo-900 border-indigo-300',
+        tests: 'Zero-shot and supervised prediction of mutation effects across ~250+ deep mutational scanning (DMS) assays.',
+        failures: 'Models often fail on epistatic multi-mutant interactions and gain-of-function variants outside evolutionary conservation.',
+        sourceLabel: 'NeurIPS / Marks Lab',
+        url: 'https://proteingym.org/'
+      },
+      {
+        name: 'Therapeutics Data Commons (TDC)',
+        domain: 'Drug Discovery',
+        badge: 'bg-indigo-50 text-indigo-900 border-indigo-300',
+        tests: 'Standardized ADMET, target binding affinity, drug-response, and clinical trial outcome prediction across 60+ datasets.',
+        failures: 'Performance drops sharply under strict chemical scaffold splits when models must generalize to novel chemotypes.',
+        sourceLabel: 'TDC Benchmark',
+        url: 'https://tdcommons.ai/'
+      },
+      {
+        name: 'Open Problems in Single-Cell Analysis',
+        domain: 'Transcriptomics',
+        badge: 'bg-teal-50 text-teal-900 border-teal-300',
+        tests: 'Living community benchmark evaluating batch integration, cell-type label projection, and spatial decomposition.',
+        failures: 'Large single-cell foundation models frequently underperform simpler classical baselines on noisy batch integration.',
+        sourceLabel: 'OpenProblems.bio',
+        url: 'https://openproblems.bio/'
+      },
+      {
+        name: 'Perturb-Bench',
+        domain: 'Causal Genetics',
+        badge: 'bg-teal-50 text-teal-900 border-teal-300',
+        tests: 'Predicts single-cell transcriptional responses to unseen single and combinatorial CRISPR perturbations.',
+        failures: 'Models tend to predict average control-cell drift rather than true epistatic gene-network responses.',
+        sourceLabel: 'arXiv / Perturb-Bench',
+        url: 'https://arxiv.org/abs/2406.03638'
+      },
+      {
+        name: 'BioASQ',
+        domain: 'Biomedical QA',
+        badge: 'bg-slate-100 text-slate-900 border-slate-300',
+        tests: 'Large-scale semantic indexing, biomedical evidence retrieval, and exact/ideal question answering from PubMed.',
+        failures: 'Hallucinates mechanistic citations or conflates preclinical animal findings with clinical trial outcomes.',
+        sourceLabel: 'BioASQ Challenge',
+        url: 'http://www.bioasq.org/'
+      },
+      {
+        name: 'BixBench',
+        domain: 'Bioinformatics Agents',
+        badge: 'bg-slate-100 text-slate-900 border-slate-300',
+        tests: 'End-to-end execution of real computational biology workflows (differential expression, QC, survival modeling).',
+        failures: 'Agents struggle with silent statistical errors, wrong covariate adjustment, and unverified data filtering.',
+        sourceLabel: 'arXiv (FutureHouse)',
+        url: 'https://arxiv.org/abs/2503.00096'
+      }
+    ];
+
+    const TOOLS_DATA = [
+      {
+        name: 'ICEBERG',
+        domain: 'Drug Discovery',
+        badge: 'bg-indigo-50 text-indigo-900 border-indigo-300',
+        modality: 'Tandem mass spectrometry',
+        takeaway: 'Identifies unknown small molecules and metabolites to accelerate drug discovery and diagnostics.',
+        sourceLabel: 'MIT (Dec 2026)',
+        url: 'https://news.mit.edu/2026/better-way-to-identify-unknown-molecules-1209'
+      },
+      {
+        name: 'SPACER',
+        domain: 'Oncology',
+        badge: 'bg-teal-50 text-teal-900 border-teal-300',
+        modality: 'Spatial transcriptomics (37 datasets)',
+        takeaway: 'Maps immune cell recruitment barriers and identifies mucins blocking T-cell infiltration.',
+        sourceLabel: 'Nat. Biomed. Eng.',
+        url: 'https://doi.org/10.1038/s41551-026-01412-8'
+      },
+      {
+        name: 'Proteomic Aging Clocks (Phase 2a)',
+        domain: 'Drug Discovery',
+        badge: 'bg-indigo-50 text-indigo-900 border-indigo-300',
+        modality: 'Clinical plasma proteomics (6 clocks)',
+        takeaway: 'Tracks biological age shift and senomorphic markers (SPP1, MMP13) in rentosertib-treated patients.',
+        sourceLabel: 'Nat. Biotechnol.',
+        url: 'https://doi.org/10.1038/s41587-026-03286-y'
+      }
+    ];
+
+    function renderBenchmarksAndTools() {
+      const bTable = document.getElementById('benchmarks-table-body');
+      const bMobile = document.getElementById('benchmarks-mobile-cards');
+      bTable.innerHTML = BENCHMARKS_DATA.map((b) => `
+        <tr class="hover:bg-slate-50 transition-colors">
+          <td class="py-4 px-5 font-semibold text-slate-950">${b.name}</td>
+          <td class="py-4 px-5 whitespace-nowrap"><span class="px-2.5 py-0.5 rounded-full text-xs font-semibold border ${b.badge}">${b.domain}</span></td>
+          <td class="py-4 px-5">${b.tests}</td>
+          <td class="py-4 px-5">${b.failures}</td>
+          <td class="py-4 px-5 whitespace-nowrap">
+            <a href="${b.url}" target="_blank" rel="noopener noreferrer" class="text-teal-800 hover:text-teal-950 font-semibold underline underline-offset-2">
+              ${b.sourceLabel} &nearr;
+            </a>
+          </td>
+        </tr>
+      `).join('');
+
+      bMobile.innerHTML = BENCHMARKS_DATA.map((b) => `
+        <div class="bg-white border border-slate-300 rounded-xl p-4 shadow-sm space-y-3">
+          <div class="flex items-start justify-between gap-2">
+            <h3 class="font-serif text-lg font-bold text-slate-950 leading-snug">${b.name}</h3>
+            <span class="shrink-0 px-2.5 py-0.5 rounded-full text-[11px] font-semibold border ${b.badge}">${b.domain}</span>
+          </div>
+          <div>
+            <p class="font-mono text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-0.5">What It Tests</p>
+            <p class="text-sm text-slate-800 leading-relaxed">${b.tests}</p>
+          </div>
+          <div class="bg-slate-50 border-l-3 border-slate-400 rounded-r-lg p-2.5">
+            <p class="font-mono text-[10px] font-bold uppercase tracking-wider text-slate-600 mb-0.5">Known Model Failure Modes</p>
+            <p class="text-xs text-slate-800 leading-relaxed">${b.failures}</p>
+          </div>
+          <div class="pt-1 flex justify-end">
+            <a href="${b.url}" target="_blank" rel="noopener noreferrer" class="text-xs text-teal-800 hover:text-teal-950 font-semibold underline underline-offset-2">
+              ${b.sourceLabel} &nearr;
+            </a>
+          </div>
+        </div>
+      `).join('');
+
+      const tTable = document.getElementById('tools-table-body');
+      const tMobile = document.getElementById('tools-mobile-cards');
+      tTable.innerHTML = TOOLS_DATA.map((t) => `
+        <tr class="hover:bg-slate-50 transition-colors">
+          <td class="py-4 px-5 font-semibold text-slate-950">${t.name}</td>
+          <td class="py-4 px-5 whitespace-nowrap"><span class="px-2.5 py-0.5 rounded-full text-xs font-semibold border ${t.badge}">${t.domain}</span></td>
+          <td class="py-4 px-5 font-mono text-xs text-slate-700">${t.modality}</td>
+          <td class="py-4 px-5">${t.takeaway}</td>
+          <td class="py-4 px-5 whitespace-nowrap">
+            <a href="${t.url}" target="_blank" rel="noopener noreferrer" class="text-teal-800 hover:text-teal-950 font-semibold underline underline-offset-2">
+              ${t.sourceLabel} &nearr;
+            </a>
+          </td>
+        </tr>
+      `).join('');
+
+      tMobile.innerHTML = TOOLS_DATA.map((t) => `
+        <div class="bg-white border border-slate-300 rounded-xl p-4 shadow-sm space-y-3">
+          <div class="flex items-start justify-between gap-2">
+            <h3 class="font-serif text-lg font-bold text-slate-950 leading-snug">${t.name}</h3>
+            <span class="shrink-0 px-2.5 py-0.5 rounded-full text-[11px] font-semibold border ${t.badge}">${t.domain}</span>
+          </div>
+          <div>
+            <p class="font-mono text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-0.5">Data Modality</p>
+            <p class="font-mono text-xs text-slate-800">${t.modality}</p>
+          </div>
+          <div>
+            <p class="font-mono text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-0.5">Key Biological Takeaway</p>
+            <p class="text-sm text-slate-800 leading-relaxed">${t.takeaway}</p>
+          </div>
+          <div class="pt-1 flex justify-end">
+            <a href="${t.url}" target="_blank" rel="noopener noreferrer" class="text-xs text-teal-800 hover:text-teal-950 font-semibold underline underline-offset-2">
+              ${t.sourceLabel} &nearr;
+            </a>
+          </div>
+        </div>
+      `).join('');
+    }
+    renderBenchmarksAndTools();
 
     // =========================================================================
     // 2. RENDER & COMPACT UNIFORM HORIZONTAL SCROLL RAIL (Older -> Newer)
@@ -1460,7 +1545,6 @@
       return 'text-indigo-800';
     }
 
-    // Compact h-32 bottom visual frame so every card fits cleanly in one viewport
     function getCardBottomFigure(art) {
       const fallbackInner = `
         <div class="w-full h-full dot-grid bg-slate-50/75 p-3.5 flex flex-col justify-between text-left">
@@ -1538,7 +1622,7 @@
 
       filtered.forEach((art) => {
         const card = document.createElement('article');
-        card.className = 'w-[330px] sm:w-[365px] shrink-0 snap-start bg-white border border-slate-300 rounded-xl p-5 flex flex-col gap-3 card-hover cursor-pointer shadow-sm';
+        card.className = 'w-[86vw] max-w-[365px] shrink-0 snap-start bg-white border border-slate-300 rounded-xl p-4 sm:p-5 flex flex-col gap-3 card-hover cursor-pointer shadow-sm';
         card.onclick = () => openModal(art);
 
         card.innerHTML = `
@@ -1550,7 +1634,7 @@
           </div>
 
           <div>
-            <h3 class="font-serif text-[1.22rem] font-semibold text-slate-950 leading-snug line-clamp-2 min-h-[3.1rem]">
+            <h3 class="font-serif text-[1.18rem] sm:text-[1.22rem] font-semibold text-slate-950 leading-snug line-clamp-2 min-h-[3.1rem]">
               ${art.title}
             </h3>
             <p class="text-xs font-semibold text-slate-600 italic mt-1 truncate">${art.journal}</p>
@@ -1586,11 +1670,11 @@
     }
 
     scrollLeftBtn.addEventListener('click', () => {
-      grid.scrollBy({ left: -770, behavior: 'smooth' });
+      grid.scrollBy({ left: -360, behavior: 'smooth' });
     });
 
     scrollRightBtn.addEventListener('click', () => {
-      grid.scrollBy({ left: 770, behavior: 'smooth' });
+      grid.scrollBy({ left: 360, behavior: 'smooth' });
     });
 
     grid.addEventListener('scroll', () => {
@@ -1605,9 +1689,9 @@
       btn.addEventListener('click', () => {
         activeCategory = btn.dataset.category;
         document.querySelectorAll('.filter-btn').forEach((b) => {
-          b.className = 'filter-btn px-4 py-1.5 rounded-full text-sm font-medium bg-white border border-slate-300 text-slate-800 hover:bg-slate-100 transition-colors cursor-pointer';
+          b.className = 'filter-btn px-3.5 sm:px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium bg-white border border-slate-300 text-slate-800 hover:bg-slate-100 transition-colors cursor-pointer';
         });
-        btn.className = 'filter-btn px-4 py-1.5 rounded-full text-sm font-semibold bg-slate-900 text-white transition-colors cursor-pointer';
+        btn.className = 'filter-btn px-3.5 sm:px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-slate-900 text-white transition-colors cursor-pointer';
         renderArticles();
       });
     });
@@ -1633,13 +1717,13 @@
       const toolsPanel = document.getElementById('panel-tools');
 
       if (tab === 'benchmarks') {
-        benchBtn.className = 'px-4 py-1.5 rounded-md text-sm font-semibold bg-slate-900 text-white transition-colors cursor-pointer';
-        toolsBtn.className = 'px-4 py-1.5 rounded-md text-sm font-semibold text-slate-700 hover:text-slate-950 transition-colors cursor-pointer';
+        benchBtn.className = 'px-3.5 sm:px-4 py-1.5 rounded-md text-xs sm:text-sm font-semibold bg-slate-900 text-white transition-colors cursor-pointer';
+        toolsBtn.className = 'px-3.5 sm:px-4 py-1.5 rounded-md text-xs sm:text-sm font-semibold text-slate-700 hover:text-slate-950 transition-colors cursor-pointer';
         benchPanel.classList.remove('hidden');
         toolsPanel.classList.add('hidden');
       } else {
-        toolsBtn.className = 'px-4 py-1.5 rounded-md text-sm font-semibold bg-slate-900 text-white transition-colors cursor-pointer';
-        benchBtn.className = 'px-4 py-1.5 rounded-md text-sm font-semibold text-slate-700 hover:text-slate-950 transition-colors cursor-pointer';
+        toolsBtn.className = 'px-3.5 sm:px-4 py-1.5 rounded-md text-xs sm:text-sm font-semibold bg-slate-900 text-white transition-colors cursor-pointer';
+        benchBtn.className = 'px-3.5 sm:px-4 py-1.5 rounded-md text-xs sm:text-sm font-semibold text-slate-700 hover:text-slate-950 transition-colors cursor-pointer';
         toolsPanel.classList.remove('hidden');
         benchPanel.classList.add('hidden');
       }
@@ -1704,7 +1788,7 @@
     });
 
     // =========================================================================
-    // 4B. CONTRIBUTOR PITCH FORM
+    // 4B. SPOTLIGHT PITCH FORM
     // =========================================================================
     (function initPitchForm() {
       const form = document.getElementById('pitch-form');
@@ -1717,7 +1801,7 @@
         const name = (document.getElementById('pitch-name').value || '').trim();
         const interest = (document.getElementById('pitch-interest').value || '').trim();
         if (subjectInput) {
-          subjectInput.value = `BioAI Commons Pitch (${interest}) — ${name}`;
+          subjectInput.value = `BioAI Commons Spotlight Pitch (${interest}) — ${name}`;
         }
 
         submitBtn.disabled = true;
@@ -1733,9 +1817,15 @@
       });
     })();
 
-    // Mobile Menu Toggle
+    // Mobile Menu Toggle & Auto-close on link click
+    const mobileMenu = document.getElementById('mobile-menu');
     document.getElementById('mobile-menu-btn').addEventListener('click', () => {
-      document.getElementById('mobile-menu').classList.toggle('hidden');
+      mobileMenu.classList.toggle('hidden');
+    });
+    document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+      });
     });
 
     // =========================================================================
@@ -1769,7 +1859,7 @@
       function buildParticles() {
         particles = [];
         const isMobile = width < 768;
-        const count = isMobile ? 1400 : 2800;
+        const count = isMobile ? 1200 : 2800;
         const strands = 5;
 
         for (let i = 0; i < count; i++) {
@@ -1780,7 +1870,7 @@
             t: t,
             strand: strand,
             phase: Math.random() * Math.PI * 2,
-            spreadY: (Math.random() - 0.5) * (isMobile ? 54 : 88),
+            spreadY: (Math.random() - 0.5) * (isMobile ? 48 : 88),
             x: t * width,
             y: height * 0.5,
             vx: 0,
