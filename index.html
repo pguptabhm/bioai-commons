@@ -116,6 +116,13 @@
     .timeline-rail::-webkit-scrollbar-thumb:hover {
       background: #334155;
     }
+    .spotlight-rail {
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+    .spotlight-rail::-webkit-scrollbar {
+      display: none;
+    }
   </style>
 </head>
 <body class="font-sans antialiased selection:bg-teal-100 selection:text-teal-950">
@@ -452,117 +459,359 @@
     <!-- Visual Divider -->
     <div class="border-t border-slate-200/90"></div>
 
-    <!-- Section 4: Researcher Spotlight + Contact Pitch Box -->
-    <section id="spotlight" class="scroll-mt-24 space-y-8">
-      <div>
-        <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-slate-950 tracking-tight">Researcher Spotlight</h2>
-      </div>
+    <!-- Section 4: Researcher Spotlight (Horizontal Left-to-Right Carousel) + Contact Pitch Box -->
+    <section id="spotlight" class="scroll-mt-24 space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div>
+          <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-slate-950 tracking-tight">Researcher Spotlight</h2>
+          <p class="text-sm sm:text-base text-slate-700 mt-1">
+            First-hand snapshots from scientists advancing AI, oncology, and aging biology.
+          </p>
+        </div>
 
-      <!-- Featured Researcher Spotlight Card -->
-      <article class="bg-white border border-slate-300 rounded-2xl overflow-hidden shadow-md">
-        <div class="grid grid-cols-1 lg:grid-cols-12">
-          <!-- Left Column: Larger Headshot + Complete LinkedIn Bio -->
-          <div class="lg:col-span-4 bg-slate-50 border-b lg:border-b-0 lg:border-r border-slate-200 p-6 sm:p-8 flex flex-col justify-start">
-            <div class="mb-6">
-              <span class="inline-flex items-center px-3.5 py-1.5 rounded-full font-mono text-xs font-bold uppercase tracking-wider bg-slate-900 text-white shadow-xs">
-                Researcher Spotlight
-              </span>
-            </div>
-
-            <div class="flex flex-col sm:flex-row lg:flex-col items-start gap-5 sm:gap-6">
-              <div class="relative shrink-0">
-                <img
-                  src="libo-sun.jpg"
-                  alt="Libo Sun"
-                  onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
-                  class="w-32 h-32 sm:w-40 sm:h-40 rounded-full object-cover border-4 border-white ring-2 ring-indigo-600/30 shadow-md bg-slate-200"
-                />
-                <div class="hidden w-32 h-32 sm:w-40 sm:h-40 rounded-full bg-slate-900 text-white border-4 border-white ring-2 ring-indigo-500/40 shadow-md flex items-center justify-center font-serif text-4xl font-bold tracking-tight">
-                  LS
-                </div>
-              </div>
-              <div>
-                <h3 class="font-serif text-3xl font-bold text-slate-950 leading-tight">
-                  Libo Sun
-                </h3>
-                <p class="text-[15px] font-semibold text-slate-900 mt-1.5 leading-snug">
-                  CS PhD Candidate &amp; Data Scientist
-                </p>
-                <p class="text-sm text-slate-700 mt-1 leading-relaxed">
-                  Advancing AI through Evolutionary Algorithms
-                </p>
-                <div class="mt-3 pt-3 border-t border-slate-200/90 space-y-0.5 text-xs font-medium text-slate-600">
-                  <p class="font-semibold text-slate-800">Auburn University</p>
-                  <p>Aurora, Ontario, Canada</p>
-                </div>
-
-                <div class="mt-5">
-                  <a
-                    href="https://www.linkedin.com/in/fishee/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-white border border-slate-300 hover:border-slate-900 text-sm font-semibold text-slate-900 transition-colors shadow-xs"
-                  >
-                    <svg class="w-4 h-4 fill-current text-[#0A66C2]" viewBox="0 0 24 24" aria-hidden="true">
-                      <path d="M19 3A2 2 0 0 1 21 5V19A2 2 0 0 1 19 21H5A2 2 0 0 1 3 19V5A2 2 0 0 1 5 3H19M18.5 18.5V13.2A3.26 3.26 0 0 0 15.24 9.94C14.39 9.94 13.4 10.46 12.92 11.24V10.13H10.13V18.5H12.92V13.57C12.92 12.8 13.54 12.17 14.31 12.17A1.4 1.4 0 0 1 15.71 13.57V18.5H18.5M6.88 8.56A1.68 1.68 0 0 0 8.56 6.88C8.56 5.95 7.81 5.19 6.88 5.19A1.69 1.69 0 0 0 5.19 6.88C5.19 7.81 5.95 8.56 6.88 8.56M8.27 18.5V10.13H5.5V18.5H8.27Z"/>
-                    </svg>
-                    LinkedIn Profile &nearr;
-                  </a>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Right Column: Paper Snapshot -->
-          <div class="lg:col-span-8 p-6 sm:p-8 flex flex-col justify-between">
-            <div>
-              <p class="font-mono text-xs sm:text-sm font-bold text-indigo-800 mb-2">
-                Transactions on Machine Learning Research &middot; November 2026
-              </p>
-              <h4 class="font-serif text-2xl sm:text-[1.75rem] font-bold text-slate-950 leading-snug mb-2.5">
-                Regularize or Localize: When Training-Time KV-Cache Geometry Pays Under Quantization
-              </h4>
-              <p class="text-sm font-medium text-slate-700 mb-5">
-                <strong class="font-bold text-slate-950">Libo Sun</strong>, Po-Wei Harn, Zewei Zhang, Peixiong He, Xiao Qin
-              </p>
-
-              <div class="space-y-3.5 text-[15px] sm:text-[15.5px] text-slate-800 leading-relaxed">
-                <p>
-                  Language models reading long inputs keep a growing &ldquo;key/value cache&rdquo;, and that cache is often what exhausts memory. The usual remedy is to compress it to a few bits per number. We asked whether training can make the cache compress better. Using 110-million-parameter models trained on 10 billion tokens of web text, we added a regularizer that acts directly on the cache. It worked as designed: cache anisotropy (vectors crowding into a few shared directions) fell by 94%, and the model tolerated crude 3-bit compression far better than the baseline.
-                </p>
-                <p>
-                  The advantage did not survive a better compressor. Under a standard token-local scheme, all seven training variants performed about the same, and the regularized model carried a small accuracy cost. In this regime, choosing the right quantizer mattered more than retraining.
-                </p>
-              </div>
-            </div>
-
-            <!-- Bio-Bridge Callout -->
-            <div class="mt-6 bg-indigo-50 border-l-4 border-indigo-700 rounded-r-lg p-4 sm:p-5">
-              <p class="font-mono text-xs uppercase tracking-wider text-indigo-950 font-bold mb-1.5">
-                Why It Matters for Biomedical AI
-              </p>
-              <p class="text-[14.5px] sm:text-[15px] text-slate-950 leading-relaxed font-semibold">
-                No biological data were used; the relevance to biomedical AI is the memory bottleneck shared by long-context Transformer models.
-              </p>
-            </div>
-
-            <!-- Paper Link -->
-            <div class="mt-5 pt-4 border-t border-slate-200 flex items-center justify-end">
-              <a
-                href="https://arxiv.org/abs/2607.17019"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-slate-900 hover:bg-indigo-900 text-white text-sm font-semibold transition-colors shadow-xs"
-              >
-                Read Paper &nearr;
-              </a>
-            </div>
+        <!-- Horizontal Carousel Controls -->
+        <div class="flex items-center gap-3 self-start sm:self-auto">
+          <span id="spotlight-counter" class="font-mono text-xs font-semibold text-slate-600">1 / 3</span>
+          <div class="flex items-center gap-2">
+            <button
+              id="spotlight-prev-btn"
+              type="button"
+              aria-label="Previous researcher spotlight"
+              class="px-3.5 py-1.5 rounded-lg bg-white border border-slate-300 hover:border-slate-900 text-xs font-semibold text-slate-800 hover:text-slate-950 transition-colors shadow-sm disabled:opacity-40 cursor-pointer"
+            >
+              &larr; Previous
+            </button>
+            <button
+              id="spotlight-next-btn"
+              type="button"
+              aria-label="Next researcher spotlight"
+              class="px-3.5 py-1.5 rounded-lg bg-white border border-slate-300 hover:border-slate-900 text-xs font-semibold text-slate-800 hover:text-slate-950 transition-colors shadow-sm disabled:opacity-40 cursor-pointer"
+            >
+              Next &rarr;
+            </button>
           </div>
         </div>
-      </article>
+      </div>
+
+      <!-- Horizontal Scrollable Spotlight Track -->
+      <div
+        id="spotlight-track"
+        class="spotlight-rail flex items-stretch gap-6 overflow-x-auto snap-x snap-mandatory scroll-smooth"
+      >
+        <!-- Spotlight 1: Libo Sun -->
+        <article class="spotlight-slide w-full shrink-0 snap-start bg-white border border-slate-300 rounded-2xl overflow-hidden shadow-md">
+          <div class="grid grid-cols-1 lg:grid-cols-12 h-full">
+            <!-- Left Column: Headshot + Bio -->
+            <div class="lg:col-span-4 bg-slate-50 border-b lg:border-b-0 lg:border-r border-slate-200 p-6 sm:p-8 flex flex-col justify-start">
+              <div class="mb-6">
+                <span class="inline-flex items-center px-3.5 py-1.5 rounded-full font-mono text-xs font-bold uppercase tracking-wider bg-slate-900 text-white shadow-xs">
+                  Researcher Spotlight
+                </span>
+              </div>
+
+              <div class="flex flex-col sm:flex-row lg:flex-col items-start gap-5 sm:gap-6">
+                <div class="relative shrink-0">
+                  <img
+                    src="libo-sun.jpg"
+                    alt="Libo Sun"
+                    onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+                    class="w-32 h-32 sm:w-40 sm:h-40 rounded-full object-cover border-4 border-white ring-2 ring-indigo-600/30 shadow-md bg-slate-200"
+                  />
+                  <div class="hidden w-32 h-32 sm:w-40 sm:h-40 rounded-full bg-slate-900 text-white border-4 border-white ring-2 ring-indigo-500/40 shadow-md flex items-center justify-center font-serif text-4xl font-bold tracking-tight">
+                    LS
+                  </div>
+                </div>
+                <div>
+                  <h3 class="font-serif text-3xl font-bold text-slate-950 leading-tight">
+                    Libo Sun
+                  </h3>
+                  <p class="text-[15px] font-semibold text-slate-900 mt-1.5 leading-snug">
+                    CS PhD Candidate &amp; Data Scientist
+                  </p>
+                  <p class="text-sm text-slate-700 mt-1 leading-relaxed">
+                    Advancing AI through Evolutionary Algorithms
+                  </p>
+                  <div class="mt-3 pt-3 border-t border-slate-200/90 space-y-0.5 text-xs font-medium text-slate-600">
+                    <p class="font-semibold text-slate-800">Auburn University</p>
+                    <p>Aurora, Ontario, Canada</p>
+                  </div>
+
+                  <div class="mt-5">
+                    <a
+                      href="https://www.linkedin.com/in/fishee/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-white border border-slate-300 hover:border-slate-900 text-sm font-semibold text-slate-900 transition-colors shadow-xs"
+                    >
+                      <svg class="w-4 h-4 fill-current text-[#0A66C2]" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M19 3A2 2 0 0 1 21 5V19A2 2 0 0 1 19 21H5A2 2 0 0 1 3 19V5A2 2 0 0 1 5 3H19M18.5 18.5V13.2A3.26 3.26 0 0 0 15.24 9.94C14.39 9.94 13.4 10.46 12.92 11.24V10.13H10.13V18.5H12.92V13.57C12.92 12.8 13.54 12.17 14.31 12.17A1.4 1.4 0 0 1 15.71 13.57V18.5H18.5M6.88 8.56A1.68 1.68 0 0 0 8.56 6.88C8.56 5.95 7.81 5.19 6.88 5.19A1.69 1.69 0 0 0 5.19 6.88C5.19 7.81 5.95 8.56 6.88 8.56M8.27 18.5V10.13H5.5V18.5H8.27Z"/>
+                      </svg>
+                      LinkedIn Profile &nearr;
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Column: Paper Snapshot -->
+            <div class="lg:col-span-8 p-6 sm:p-8 flex flex-col justify-between">
+              <div>
+                <p class="font-mono text-xs sm:text-sm font-bold text-indigo-800 mb-2">
+                  Transactions on Machine Learning Research &middot; November 2026
+                </p>
+                <h4 class="font-serif text-2xl sm:text-[1.75rem] font-bold text-slate-950 leading-snug mb-2.5">
+                  Regularize or Localize: When Training-Time KV-Cache Geometry Pays Under Quantization
+                </h4>
+                <p class="text-sm font-medium text-slate-700 mb-5">
+                  <strong class="font-bold text-slate-950">Libo Sun</strong>, Po-Wei Harn, Zewei Zhang, Peixiong He, Xiao Qin
+                </p>
+
+                <div class="space-y-3.5 text-[15px] sm:text-[15.5px] text-slate-800 leading-relaxed">
+                  <p>
+                    Language models reading long inputs keep a growing &ldquo;key/value cache&rdquo;, and that cache is often what exhausts memory. The usual remedy is to compress it to a few bits per number. We asked whether training can make the cache compress better. Using 110-million-parameter models trained on 10 billion tokens of web text, we added a regularizer that acts directly on the cache. It worked as designed: cache anisotropy (vectors crowding into a few shared directions) fell by 94%, and the model tolerated crude 3-bit compression far better than the baseline.
+                  </p>
+                  <p>
+                    The advantage did not survive a better compressor. Under a standard token-local scheme, all seven training variants performed about the same, and the regularized model carried a small accuracy cost. In this regime, choosing the right quantizer mattered more than retraining.
+                  </p>
+                </div>
+              </div>
+
+              <!-- Bio-Bridge Callout -->
+              <div class="mt-6 bg-indigo-50 border-l-4 border-indigo-700 rounded-r-lg p-4 sm:p-5">
+                <p class="font-mono text-xs uppercase tracking-wider text-indigo-950 font-bold mb-1.5">
+                  Why It Matters for Biomedical AI
+                </p>
+                <p class="text-[14.5px] sm:text-[15px] text-slate-950 leading-relaxed font-semibold">
+                  No biological data were used; the relevance to biomedical AI is the memory bottleneck shared by long-context Transformer models.
+                </p>
+              </div>
+
+              <!-- Paper Link -->
+              <div class="mt-5 pt-4 border-t border-slate-200 flex items-center justify-end">
+                <a
+                  href="https://arxiv.org/abs/2607.17019"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-slate-900 hover:bg-indigo-900 text-white text-sm font-semibold transition-colors shadow-xs"
+                >
+                  Read Paper &nearr;
+                </a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Spotlight 2: Jagjit Singh -->
+        <article class="spotlight-slide w-full shrink-0 snap-start bg-white border border-slate-300 rounded-2xl overflow-hidden shadow-md">
+          <div class="grid grid-cols-1 lg:grid-cols-12 h-full">
+            <!-- Left Column: Headshot + Bio -->
+            <div class="lg:col-span-4 bg-slate-50 border-b lg:border-b-0 lg:border-r border-slate-200 p-6 sm:p-8 flex flex-col justify-start">
+              <div class="mb-6">
+                <span class="inline-flex items-center px-3.5 py-1.5 rounded-full font-mono text-xs font-bold uppercase tracking-wider bg-slate-900 text-white shadow-xs">
+                  Researcher Spotlight
+                </span>
+              </div>
+
+              <div class="flex flex-col sm:flex-row lg:flex-col items-start gap-5 sm:gap-6">
+                <div class="relative shrink-0">
+                  <img
+                    src="jagjit-singh.jpg"
+                    alt="Jagjit Singh"
+                    onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+                    class="w-32 h-32 sm:w-40 sm:h-40 rounded-full object-cover border-4 border-white ring-2 ring-teal-600/30 shadow-md bg-slate-200"
+                  />
+                  <div class="hidden w-32 h-32 sm:w-40 sm:h-40 rounded-full bg-slate-900 text-white border-4 border-white ring-2 ring-teal-500/40 shadow-md flex items-center justify-center font-serif text-4xl font-bold tracking-tight">
+                    JS
+                  </div>
+                </div>
+                <div>
+                  <h3 class="font-serif text-3xl font-bold text-slate-950 leading-tight">
+                    Jagjit Singh
+                  </h3>
+                  <p class="text-[15px] font-semibold text-slate-900 mt-1.5 leading-snug">
+                    Statistician &amp; Founder, Flahy
+                  </p>
+                  <p class="text-sm text-slate-700 mt-1 leading-relaxed">
+                    Clinical Intelligence for Personalized Care
+                  </p>
+                  <div class="mt-3 pt-3 border-t border-slate-200/90 space-y-0.5 text-xs font-medium text-slate-600">
+                    <p class="font-semibold text-slate-800">Flahy</p>
+                    <p>Immuno-Oncology &amp; Precision Medicine</p>
+                  </div>
+
+                  <div class="mt-5">
+                    <a
+                      href="https://www.linkedin.com/in/jagjit-s-98460a9b/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-white border border-slate-300 hover:border-slate-900 text-sm font-semibold text-slate-900 transition-colors shadow-xs"
+                    >
+                      <svg class="w-4 h-4 fill-current text-[#0A66C2]" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M19 3A2 2 0 0 1 21 5V19A2 2 0 0 1 19 21H5A2 2 0 0 1 3 19V5A2 2 0 0 1 5 3H19M18.5 18.5V13.2A3.26 3.26 0 0 0 15.24 9.94C14.39 9.94 13.4 10.46 12.92 11.24V10.13H10.13V18.5H12.92V13.57C12.92 12.8 13.54 12.17 14.31 12.17A1.4 1.4 0 0 1 15.71 13.57V18.5H18.5M6.88 8.56A1.68 1.68 0 0 0 8.56 6.88C8.56 5.95 7.81 5.19 6.88 5.19A1.69 1.69 0 0 0 5.19 6.88C5.19 7.81 5.95 8.56 6.88 8.56M8.27 18.5V10.13H5.5V18.5H8.27Z"/>
+                      </svg>
+                      LinkedIn Profile &nearr;
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Column: Researcher Submission (Verbatim) -->
+            <div class="lg:col-span-8 p-6 sm:p-8 flex flex-col justify-between">
+              <div>
+                <p class="font-mono text-xs sm:text-sm font-bold text-teal-800 mb-2">
+                  Oncology &middot; Pan-Cancer Immuno-Oncology Biomarker
+                </p>
+                <h4 class="font-serif text-2xl sm:text-[1.75rem] font-bold text-slate-950 leading-snug mb-2.5">
+                  FlahyRecovery: Pan-Cancer Tumor Immune Profiling Across 1,275 Immune Signaling Genes
+                </h4>
+                <p class="text-sm font-medium text-slate-700 mb-5">
+                  <strong class="font-bold text-slate-950">Jagjit Singh</strong> &amp; the Flahy Team
+                </p>
+
+                <div class="space-y-3.5 text-[15px] sm:text-[15.5px] text-slate-800 leading-relaxed">
+                  <p>
+                    Jagjit Singh is a statistician and the founder of Flahy, a clinical intelligence platform for personalized care across prevention, early detection, and treatment selection. He and his team developed FlahyRecovery, a novel immuno-oncology biomarker.
+                  </p>
+                  <p>
+                    FlahyRecovery classifies a patient's tumor as Elevated, Moderate or Suppressed Immunity from the expression of 1,275 immune signaling genes. Most existing tools either count the immune cells in a tumor, rely on a small set of genes, or work for only one cancer type. FlahyRecovery measures how active the tumor's immune response is, using a much larger gene panel, and gives one consistent answer across 14 cancers. A single Random Forest model, trained on 7,424 specimens, covers 14 solid tumor types. On a held-out multi-tumor cohort of 1,337 specimens, it achieved 79% sensitivity, 89% specificity and a one-vs-rest AUC of 0.93. Independent immune infiltration estimates from TIMER and CIBERSORT showed a consistent stepwise pattern across the three subtypes.
+                  </p>
+                  <p>
+                    The tumor microenvironment shapes how a cancer behaves and responds to therapy, but single-marker tests such as PD-L1 immunohistochemistry capture only part of it. FlahyRecovery turns the full immune signaling landscape into one interpretable, pan-cancer readout. It is designed to help oncologists identify likely immunotherapy responders, flag resistance and decide when to consider combination therapy.
+                  </p>
+                </div>
+              </div>
+
+              <!-- Footer Link -->
+              <div class="mt-6 pt-4 border-t border-slate-200 flex items-center justify-end">
+                <a
+                  href="https://www.linkedin.com/in/jagjit-s-98460a9b/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-slate-900 hover:bg-teal-900 text-white text-sm font-semibold transition-colors shadow-xs"
+                >
+                  Connect with Jagjit Singh &nearr;
+                </a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Spotlight 3: Wanzhe Xu -->
+        <article class="spotlight-slide w-full shrink-0 snap-start bg-white border border-slate-300 rounded-2xl overflow-hidden shadow-md">
+          <div class="grid grid-cols-1 lg:grid-cols-12 h-full">
+            <!-- Left Column: Headshot + Bio -->
+            <div class="lg:col-span-4 bg-slate-50 border-b lg:border-b-0 lg:border-r border-slate-200 p-6 sm:p-8 flex flex-col justify-start">
+              <div class="mb-6">
+                <span class="inline-flex items-center px-3.5 py-1.5 rounded-full font-mono text-xs font-bold uppercase tracking-wider bg-slate-900 text-white shadow-xs">
+                  Researcher Spotlight
+                </span>
+              </div>
+
+              <div class="flex flex-col sm:flex-row lg:flex-col items-start gap-5 sm:gap-6">
+                <div class="relative shrink-0">
+                  <img
+                    src="wanzhe-xu.jpg"
+                    alt="Wanzhe Xu"
+                    onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+                    class="w-32 h-32 sm:w-40 sm:h-40 rounded-full object-cover border-4 border-white ring-2 ring-amber-600/30 shadow-md bg-slate-200"
+                  />
+                  <div class="hidden w-32 h-32 sm:w-40 sm:h-40 rounded-full bg-slate-900 text-white border-4 border-white ring-2 ring-amber-500/40 shadow-md flex items-center justify-center font-serif text-4xl font-bold tracking-tight">
+                    WX
+                  </div>
+                </div>
+                <div>
+                  <h3 class="font-serif text-3xl font-bold text-slate-950 leading-tight">
+                    Wanzhe Xu
+                  </h3>
+                  <p class="text-[15px] font-semibold text-slate-900 mt-1.5 leading-snug">
+                    PhD Student
+                  </p>
+                  <p class="text-sm text-slate-700 mt-1 leading-relaxed">
+                    Laboratory of Functional Analysis in silico
+                  </p>
+                  <div class="mt-3 pt-3 border-t border-slate-200/90 space-y-0.5 text-xs font-medium text-slate-600">
+                    <p class="font-semibold text-slate-800">Department of Computational Biology and Medical Sciences</p>
+                    <p>The University of Tokyo</p>
+                  </div>
+
+                  <div class="mt-5 flex flex-wrap gap-2">
+                    <a
+                      href="https://www.linkedin.com/in/wanzhe-xu-89957517b/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-white border border-slate-300 hover:border-slate-900 text-sm font-semibold text-slate-900 transition-colors shadow-xs"
+                    >
+                      <svg class="w-4 h-4 fill-current text-[#0A66C2]" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M19 3A2 2 0 0 1 21 5V19A2 2 0 0 1 19 21H5A2 2 0 0 1 3 19V5A2 2 0 0 1 5 3H19M18.5 18.5V13.2A3.26 3.26 0 0 0 15.24 9.94C14.39 9.94 13.4 10.46 12.92 11.24V10.13H10.13V18.5H12.92V13.57C12.92 12.8 13.54 12.17 14.31 12.17A1.4 1.4 0 0 1 15.71 13.57V18.5H18.5M6.88 8.56A1.68 1.68 0 0 0 8.56 6.88C8.56 5.95 7.81 5.19 6.88 5.19A1.69 1.69 0 0 0 5.19 6.88C5.19 7.81 5.95 8.56 6.88 8.56M8.27 18.5V10.13H5.5V18.5H8.27Z"/>
+                      </svg>
+                      LinkedIn &nearr;
+                    </a>
+                    <a
+                      href="https://fais.hgc.jp/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-white border border-slate-300 hover:border-slate-900 text-sm font-semibold text-slate-900 transition-colors shadow-xs"
+                    >
+                      Lab Page &nearr;
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Column: Researcher Submission (Verbatim) -->
+            <div class="lg:col-span-8 p-6 sm:p-8 flex flex-col justify-between">
+              <div>
+                <p class="font-mono text-xs sm:text-sm font-bold text-amber-800 mb-2">
+                  Aging &amp; Longevity &middot; Single-Cell Foundation Model
+                </p>
+                <h4 class="font-serif text-2xl sm:text-[1.75rem] font-bold text-slate-950 leading-snug mb-2.5">
+                  PRIMORA: Editable, Language-Aligned Single-Cell Foundation Model of Human Immune Aging
+                </h4>
+                <p class="text-sm font-medium text-slate-700 mb-5">
+                  <strong class="font-bold text-slate-950">Wanzhe Xu</strong> &middot; Laboratory of Functional Analysis in silico, The University of Tokyo
+                </p>
+
+                <div class="space-y-3.5 text-[15px] sm:text-[15.5px] text-slate-800 leading-relaxed">
+                  <p>
+                    From infancy to extreme old age, human health depends on how immunity remodels across life. However, conventional studies reduce cells to static observations and discrete labels, obscuring continuous state transitions and leaving molecular responses to gene changes untested. To bridge observation and perturbation, we built PRIMORA, a foundation model pretrained on 30.8 million human blood cells that aligns gene expression with natural language while keeping expression editable. Across 19 lifespan cohorts without batch reintegration, PRIMORA separates compositional shifts from continuous within-type drift, revealing that naive CD4 T cells remain stable in abundance yet drift as one population toward memory states. Using module exchange, we link this drift to continuum genes including TSHZ2 and AFF3, distinct from cytotoxic programs in effector T cells, and prioritize candidate aging regulators across cohorts.
+                  </p>
+                  <p>
+                    Through our web server <a href="https://primoraatlas.com/" target="_blank" rel="noopener noreferrer" class="text-teal-800 hover:text-teal-950 font-semibold underline underline-offset-2">https://primoraatlas.com/</a>, researchers can evaluate clinical cohorts and molecular interventions. Our team also aims to expand editable, language-aligned foundation models across human organs and diseases in the future.
+                  </p>
+                </div>
+              </div>
+
+              <!-- Web Server & Lab Links -->
+              <div class="mt-6 pt-4 border-t border-slate-200 flex flex-wrap items-center justify-end gap-3">
+                <a
+                  href="https://fais.hgc.jp/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-white border border-slate-300 hover:border-slate-900 text-slate-900 text-sm font-semibold transition-colors shadow-xs"
+                >
+                  Lab Page &nearr;
+                </a>
+                <a
+                  href="https://primoraatlas.com/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-slate-900 hover:bg-amber-900 text-white text-sm font-semibold transition-colors shadow-xs"
+                >
+                  Explore PRIMORA Atlas &nearr;
+                </a>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- Pagination Dots -->
+      <div id="spotlight-dots" class="flex items-center justify-center gap-2 pt-1" aria-label="Spotlight slide indicators"></div>
 
       <!-- Contact / Spotlight Pitch Box -->
-      <div id="contact" class="scroll-mt-24 bg-[#070B14] text-white rounded-2xl p-6 sm:p-10 border border-slate-800 shadow-lg">
+      <div id="contact" class="scroll-mt-24 bg-[#070B14] text-white rounded-2xl p-6 sm:p-10 border border-slate-800 shadow-lg mt-4">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           <div class="lg:col-span-5">
             <p class="font-mono text-xs font-semibold uppercase tracking-widest text-teal-400 mb-2">Get Featured &middot; Contact</p>
@@ -1706,6 +1955,76 @@
       renderArticles();
     });
     renderArticles();
+
+    // =========================================================================
+    // 2B. RESEARCHER SPOTLIGHT HORIZONTAL CAROUSEL CONTROLS
+    // =========================================================================
+    (function initSpotlightCarousel() {
+      const track = document.getElementById('spotlight-track');
+      const prevBtn = document.getElementById('spotlight-prev-btn');
+      const nextBtn = document.getElementById('spotlight-next-btn');
+      const counter = document.getElementById('spotlight-counter');
+      const dotsWrap = document.getElementById('spotlight-dots');
+      if (!track || !prevBtn || !nextBtn || !dotsWrap) return;
+
+      const slides = Array.from(track.querySelectorAll('.spotlight-slide'));
+      const total = slides.length;
+      let currentIdx = 0;
+
+      slides.forEach((_, idx) => {
+        const dot = document.createElement('button');
+        dot.type = 'button';
+        dot.ariaLabel = `View researcher spotlight ${idx + 1}`;
+        dot.className = idx === 0
+          ? 'h-2.5 w-7 rounded-full bg-slate-900 transition-all cursor-pointer'
+          : 'h-2.5 w-2.5 rounded-full bg-slate-300 hover:bg-slate-500 transition-all cursor-pointer';
+        dot.addEventListener('click', () => goToSlide(idx));
+        dotsWrap.appendChild(dot);
+      });
+
+      const dots = Array.from(dotsWrap.querySelectorAll('button'));
+
+      function updateUI(idx) {
+        currentIdx = idx;
+        if (counter) counter.textContent = `${idx + 1} / ${total}`;
+        prevBtn.disabled = idx === 0;
+        nextBtn.disabled = idx === total - 1;
+        dots.forEach((d, i) => {
+          d.className = i === idx
+            ? 'h-2.5 w-7 rounded-full bg-slate-900 transition-all cursor-pointer'
+            : 'h-2.5 w-2.5 rounded-full bg-slate-300 hover:bg-slate-500 transition-all cursor-pointer';
+        });
+      }
+
+      function goToSlide(idx) {
+        const clamped = Math.max(0, Math.min(total - 1, idx));
+        const target = slides[clamped];
+        if (target) {
+          track.scrollTo({ left: target.offsetLeft - track.offsetLeft, behavior: 'smooth' });
+        }
+        updateUI(clamped);
+      }
+
+      prevBtn.addEventListener('click', () => goToSlide(currentIdx - 1));
+      nextBtn.addEventListener('click', () => goToSlide(currentIdx + 1));
+
+      track.addEventListener('scroll', () => {
+        const slideWidth = slides[0] ? slides[0].offsetWidth + 24 : track.clientWidth;
+        const idx = Math.round(track.scrollLeft / slideWidth);
+        if (idx !== currentIdx && idx >= 0 && idx < total) {
+          updateUI(idx);
+        }
+      }, { passive: true });
+
+      window.addEventListener('resize', () => {
+        const target = slides[currentIdx];
+        if (target) {
+          track.scrollTo({ left: target.offsetLeft - track.offsetLeft, behavior: 'auto' });
+        }
+      });
+
+      updateUI(0);
+    })();
 
     // =========================================================================
     // 3. BENCHMARKS VS APPLIED TOOLS TAB SWITCHER
