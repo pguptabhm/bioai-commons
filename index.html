@@ -164,7 +164,7 @@
   </header>
 
   <!-- ======================================================================= -->
-  <!-- VIEW 1: MAIN HUB HOME VIEW (Hero + Digests + Benchmarks + Methods + About) -->
+  <!-- VIEW 1: MAIN HUB HOME VIEW (Hero + Digests + Benchmarks + Methods + Sign-Up + About) -->
   <!-- ======================================================================= -->
   <div id="home-view">
     <!-- Interactive Cosmic Ribbon Hero Section -->
@@ -184,7 +184,7 @@
             Curated research digests, public benchmark evaluations, and translational takeaways across Oncology, Aging &amp; Longevity, and Drug Discovery.
           </p>
 
-          <!-- Quick Topic Jump Buttons -->
+          <!-- Quick Topic Jump Buttons (3 core domains only) -->
           <div class="flex flex-wrap items-center gap-2.5 sm:gap-3">
             <button onclick="jumpToCategory('Oncology')" class="px-3.5 sm:px-4 py-2 rounded-lg bg-slate-900/80 hover:bg-slate-800 backdrop-blur-md border border-slate-600 hover:border-teal-400 text-xs sm:text-sm font-medium text-white transition-all cursor-pointer">
               Oncology
@@ -195,9 +195,6 @@
             <button onclick="jumpToCategory('Drug Discovery')" class="px-3.5 sm:px-4 py-2 rounded-lg bg-slate-900/80 hover:bg-slate-800 backdrop-blur-md border border-slate-600 hover:border-indigo-400 text-xs sm:text-sm font-medium text-white transition-all cursor-pointer">
               Drug Discovery
             </button>
-            <a href="#spotlights" onclick="switchPageView('spotlights')" class="px-3.5 sm:px-4 py-2 rounded-lg bg-teal-500/95 hover:bg-teal-400 text-xs sm:text-sm font-semibold text-slate-950 transition-all cursor-pointer">
-              Researcher Spotlights &rarr;
-            </a>
           </div>
         </div>
       </div>
@@ -450,27 +447,58 @@
         </div>
       </section>
 
-      <!-- Compact Banner Linking to Dedicated Spotlights Page -->
-      <section class="bg-slate-900 text-white rounded-2xl p-6 sm:p-8 border border-slate-800 shadow-md flex flex-col md:flex-row md:items-center justify-between gap-6">
-        <div class="max-w-2xl">
-          <p class="font-mono text-xs font-semibold uppercase tracking-widest text-teal-400 mb-2">
-            Community Perspectives
-          </p>
-          <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-white mb-2">
-            Researcher Spotlights
-          </h2>
-          <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
-            Explore firsthand snapshots from scientists building new tools across biomedical AI, immuno-oncology, and immune aging, or share your own perspective with the community.
-          </p>
-        </div>
-        <div class="shrink-0">
-          <a
-            href="#spotlights"
-            onclick="switchPageView('spotlights')"
-            class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-teal-500 hover:bg-teal-400 text-slate-950 font-semibold text-sm transition-colors shadow-sm"
-          >
-            View Spotlights &rarr;
-          </a>
+      <!-- Section 4: Simple Free Sign-Up Box (Replaces Duplicate Spotlights Banner) -->
+      <section id="subscribe" class="scroll-mt-24 bg-white border border-slate-300 rounded-2xl p-6 sm:p-8 shadow-sm">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+          <div class="lg:col-span-6">
+            <p class="font-mono text-xs font-semibold uppercase tracking-widest text-teal-800 mb-1.5">
+              Stay Updated
+            </p>
+            <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-slate-950 mb-2">
+              Sign up for occasional digests
+            </h2>
+            <p class="text-sm sm:text-base text-slate-700 leading-relaxed">
+              Get a quick email when new Paper Digests are added across Oncology, Aging &amp; Longevity, and Drug Discovery. Free, no spam.
+            </p>
+          </div>
+
+          <div class="lg:col-span-6">
+            <iframe name="subscribe-hidden-frame" id="subscribe-hidden-frame" class="hidden" title="Subscribe form target"></iframe>
+            <form
+              id="subscribe-form"
+              action="https://formsubmit.co/priyanka.res.in@gmail.com"
+              method="POST"
+              target="subscribe-hidden-frame"
+              class="flex flex-col sm:flex-row gap-3"
+            >
+              <input type="hidden" name="_subject" value="New BioAI Commons Sign-Up" />
+              <input type="hidden" name="_captcha" value="false" />
+              <input type="hidden" name="_template" value="table" />
+              <input
+                id="sub-name"
+                name="name"
+                type="text"
+                placeholder="First name (optional)"
+                class="w-full sm:w-40 px-3.5 py-2.5 rounded-lg bg-slate-50 border border-slate-300 text-sm text-slate-900 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-teal-600/30 focus:border-teal-700"
+              />
+              <input
+                id="sub-email"
+                name="email"
+                type="email"
+                required
+                placeholder="Your email address"
+                class="flex-1 px-3.5 py-2.5 rounded-lg bg-slate-50 border border-slate-300 text-sm text-slate-900 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-teal-600/30 focus:border-teal-700"
+              />
+              <button
+                id="sub-submit-btn"
+                type="submit"
+                class="px-5 py-2.5 rounded-lg bg-slate-900 hover:bg-teal-900 text-white font-semibold text-sm transition-colors cursor-pointer shrink-0"
+              >
+                Sign Up
+              </button>
+            </form>
+            <p id="sub-status" class="text-xs text-slate-600 mt-2"></p>
+          </div>
         </div>
       </section>
 
@@ -480,7 +508,7 @@
           <div class="md:col-span-7">
             <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-slate-950 mb-3">About BioAI Commons</h2>
             <p class="text-sm sm:text-base text-slate-700 leading-relaxed">
-              An independent public hub tracking artificial intelligence in life sciences through a biological and translational lens. Rather than stopping at model architecture, each digest highlights what a study or dataset reveals about cancer biology, aging mechanisms, and therapeutic discovery.
+              BioAI Commons is a free, nonprofit scientific resource for exploring AI in life sciences through a biology-first lens. It brings together concise paper digests, public benchmarks, and researcher perspectives across oncology, aging, and drug discovery. Scientists, clinicians, and trainees are welcome to contribute their own perspectives, summaries, or blog posts.
             </p>
           </div>
           <div class="md:col-span-5 bg-white border border-slate-300 rounded-xl p-6 shadow-sm">
@@ -1684,7 +1712,7 @@
     ARTICLES.sort((a, b) => b.yearOrder - a.yearOrder);
 
     // =========================================================================
-    // 1B. BENCHMARKS & APPLIED TOOLS DATA (Rendered as Cards on Mobile, Table on Desktop)
+    // 1B. BENCHMARKS & APPLIED TOOLS DATA
     // =========================================================================
     const BENCHMARKS_DATA = [
       {
@@ -2148,7 +2176,30 @@
     });
 
     // =========================================================================
-    // 4B. SPOTLIGHT PITCH FORM
+    // 4B. SIMPLE SIGN-UP FORM (Home Page)
+    // =========================================================================
+    (function initSubscribeForm() {
+      const form = document.getElementById('subscribe-form');
+      const statusEl = document.getElementById('sub-status');
+      const submitBtn = document.getElementById('sub-submit-btn');
+      if (!form) return;
+
+      form.addEventListener('submit', () => {
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Saving...';
+
+        setTimeout(() => {
+          form.reset();
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'Sign Up';
+          statusEl.className = 'text-xs text-teal-800 font-semibold mt-2';
+          statusEl.textContent = 'Thanks for signing up! You will hear from us when new digests are posted.';
+        }, 800);
+      });
+    })();
+
+    // =========================================================================
+    // 4C. SPOTLIGHT PITCH FORM (Spotlights Page)
     // =========================================================================
     (function initPitchForm() {
       const form = document.getElementById('pitch-form');
