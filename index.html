@@ -231,13 +231,13 @@
         <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-5">
           <div id="filter-tabs" class="flex flex-wrap gap-2">
             <button data-category="All" class="filter-btn px-3.5 sm:px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-slate-900 text-white transition-colors cursor-pointer">
-              All Topics (30)
+              All Topics (32)
             </button>
             <button data-category="Oncology" class="filter-btn px-3.5 sm:px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium bg-white border border-slate-300 text-slate-800 hover:bg-slate-100 transition-colors cursor-pointer">
-              Oncology (10)
+              Oncology (11)
             </button>
             <button data-category="Aging & Longevity" class="filter-btn px-3.5 sm:px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium bg-white border border-slate-300 text-slate-800 hover:bg-slate-100 transition-colors cursor-pointer">
-              Aging &amp; Longevity (10)
+              Aging &amp; Longevity (11)
             </button>
             <button data-category="Drug Discovery" class="filter-btn px-3.5 sm:px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium bg-white border border-slate-300 text-slate-800 hover:bg-slate-100 transition-colors cursor-pointer">
               Drug Discovery (10)
@@ -1076,7 +1076,7 @@
     handleInitialRoute();
 
     // =========================================================================
-    // 1. PAPER DIGESTS ARCHIVE (30 Studies: 10 Oncology, 10 Aging & Longevity,
+    // 1. PAPER DIGESTS ARCHIVE (32 Studies: 11 Oncology, 11 Aging & Longevity,
     //    10 Drug Discovery — Ordered Reverse Chronologically: Newest -> Older)
     // =========================================================================
     const ARTICLES = [
@@ -1268,6 +1268,25 @@
         ]
       },
       {
+        id: 'marini-piezo1-pdac-pain-2026',
+        category: 'Oncology',
+        figure: 'https://media.springernature.com/lw685/springer-static/image/art%3A10.1038%2Fs41593-026-02532-5/MediaObjects/41593_2026_02532_Fig1_HTML.png',
+        figureCaption: 'Fig. 1: Schwann cell PIEZO1 mediates pain from tumor perineural invasion (Nat. Neurosci.)',
+        journal: 'Nature Neuroscience',
+        date: 'December 2026',
+        yearOrder: 202612,
+        title: 'Schwann Cell PIEZO1 Mediates Pain from Tumor Perineural Invasion via Neuronal FGFR Signaling',
+        summary: 'In a PDAC perineural invasion mouse model, mechanical compression activates PIEZO1 in Schwann cells, triggering paracrine FGF9–FGFR1/3 signaling to sensory neurons. This upregulates carbonic anhydrases (Car1/Car3), disrupts pH homeostasis, and drives proton-dependent sensory neuron hyperexcitability via TRPV1 and acid-sensing ion channels.',
+        whyBiologyMatters: 'Pinpoints a non-neuronal mechanosensory checkpoint in Schwann cells that translates physical tumor compression into chronic cancer pain, opening a targeted avenue for analgesia.',
+        dataset: 'Mouse PDAC perineural invasion model, cultured human Schwann cells & DRG sensory neuron profiling',
+        url: 'https://doi.org/10.1038/s41593-026-02532-5',
+        fullText: [
+          'Perineural invasion is a hallmark of pancreatic ductal adenocarcinoma and a major driver of debilitating cancer pain.',
+          'Mechanical compression within invaded nerves activates PIEZO1 channels on Schwann cells, prompting release of FGF9 that signals through neuronal FGFR1/3 receptors.',
+          'Downstream upregulation of Car1 and Car3 alters local pH homeostasis and sensitizes TRPV1 and acid-sensing ion channels, identifying the PIEZO1–FGF9 axis as a potential target for PDAC pain relief.'
+        ]
+      },
+      {
         id: 'qribomap-aging-translation-2026',
         category: 'Aging & Longevity',
         figure: 'https://media.springernature.com/lw685/springer-static/image/art%3A10.1038%2Fs41586-026-11434-2/MediaObjects/41586_2026_11434_Fig1_HTML.png',
@@ -1284,25 +1303,6 @@
           'Measuring mRNA levels alone often fails to capture which proteins are actively being synthesized inside aging tissues.',
           'The qRIBOmap platform jointly profiles transcript abundance and ribosome-bound mRNA within the same single cells across intact brain tissue.',
           'This dual readout uncovered cell-type-specific aging shifts, including reduced synaptic protein translation in neurons alongside heightened immune-response translation.'
-        ]
-      },
-      {
-        id: 'marini-piezo1-pdac-pain-2026',
-        category: 'Cancer Biology & Neuroscience',
-        figure: 'https://media.springernature.com/lw685/springer-static/image/art%3A10.1038%2Fs41593-026-02532-5/MediaObjects/41593_2026_02532_Fig1_HTML.png',
-        figureCaption: 'Fig. 1: Schwann cell PIEZO1 mediates pain from tumor perineural invasion (Nat. Neurosci.)',
-        journal: 'Nature Neuroscience',
-        date: 'December 2026',
-        yearOrder: 202612,
-        title: 'Schwann Cell PIEZO1 Mediates Pain from Tumor Perineural Invasion via Neuronal FGFR Signaling',
-        summary: 'In a PDAC perineural invasion mouse model, mechanical compression activates PIEZO1 in Schwann cells, triggering paracrine FGF9–FGFR1/3 signaling to sensory neurons. This upregulates carbonic anhydrases (Car1/Car3), disrupts pH homeostasis, and drives proton-dependent sensory neuron hyperexcitability via TRPV1 and acid-sensing ion channels.',
-        whyBiologyMatters: 'Pinpoints a non-neuronal mechanosensory checkpoint in Schwann cells that translates physical tumor compression into chronic cancer pain, opening a targeted avenue for analgesia.',
-        dataset: 'Mouse PDAC perineural invasion model, cultured human Schwann cells & DRG sensory neuron profiling',
-        url: 'https://doi.org/10.1038/s41593-026-02532-5',
-        fullText: [
-          'Perineural invasion is a hallmark of pancreatic ductal adenocarcinoma and a major driver of debilitating cancer pain.',
-          'Mechanical compression within invaded nerves activates PIEZO1 channels on Schwann cells, prompting release of FGF9 that signals through neuronal FGFR1/3 receptors.',
-          'Downstream upregulation of Car1 and Car3 alters local pH homeostasis and sensitizes TRPV1 and acid-sensing ion channels, identifying the PIEZO1–FGF9 axis as a potential target for PDAC pain relief.'
         ]
       },
       {
