@@ -204,7 +204,7 @@
 
       <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-24 pointer-events-none">
         <div class="max-w-2xl pointer-events-auto">
-          <p class="font-mono text-xs font-semibold uppercase tracking-widest text-teal-300 mb-3 sm:mb-4">
+          <p class="font-mono text-xs font-semibold uppercase tracking-widest text-slate-300 mb-3 sm:mb-4">
             AI in Life Sciences Knowledge Library
           </p>
           <h1 class="font-serif text-3xl sm:text-5xl lg:text-[3.5rem] font-semibold leading-[1.12] tracking-tight text-white mb-4 sm:mb-5" style="text-shadow: 0 2px 16px rgba(7,11,20,0.95);">
@@ -1441,11 +1441,11 @@ void main(){
  vec2 id=h2(mg+3.),nc=mr+(id-.5)*.16;float nl=length(nc*vec2(1.,1.12)),nr=.17+.05*id.y+.03*n(w*4.),nuc=smoothstep(nr+.035,nr-.05,nl);
 
  float near=exp(-2.4*length(u-q));
- vec3 col=mix(vec3(.08,.95,.84),vec3(.44,.46,1.),smoothstep(.4,.85,id.x));if(id.y>.9)col=vec3(1.,.66,.20);
+ vec3 col=mix(vec3(.52,.62,.74),vec3(.66,.72,.80),smoothstep(.4,.85,id.x));if(id.y>.9)col=vec3(.92,.84,.68);
  float gr=fb(w*7.+id*20.);
- vec3 nn=mix(vec3(.20,.42,1.),vec3(.66,.42,1.),id.x);if(id.y>.9)nn=vec3(1.,.55,.16);
+ vec3 nn=mix(vec3(.42,.52,.66),vec3(.52,.58,.70),id.x);if(id.y>.9)nn=vec3(.88,.74,.50);
  vec3 c=col*(exp(-bd*30.)*(.95+.8*near)+exp(-bd*7.5)*(.24+.22*near)+(smoothstep(0.,.45,bd)*.07+.02)*(.4+gr));
- c+=vec3(.75,1.,.97)*exp(-bd*75.)*(.42+.5*near);
+ c+=vec3(.94,.97,1.)*exp(-bd*75.)*(.42+.5*near);
  c+=nn*nuc*(.34+.55*gr)*(.85+.9*near);
  c+=vec3(.85,.97,1.)*nuc*smoothstep(.06,0.,length(nc-vec2(.05,-.04)))*.45;
  c=1.-exp(-(c+vec3(.01,.017,.035))*1.6);c+=(h2(gl_FragCoord.xy+t).x-.5)*.012;gl_FragColor=vec4(c,1.);}`;
