@@ -37,6 +37,7 @@ h1{font:600 clamp(29px,5vw,42px)/1.18 Newsreader,Georgia,serif;letter-spacing:-.
 .why{background:#EEF2FF;color:#312E81;border-radius:10px;padding:20px 22px;margin-bottom:28px}
 h2{font:600 21px/1.3 Newsreader,Georgia,serif;margin-bottom:6px}
 article p.b{margin-bottom:16px}
+h2.s{margin-top:30px}
 .data{border-top:1px solid #CBD5E1;margin-top:28px;padding-top:18px;font-size:15px;color:#334155}
 .act{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
 .act a{padding:11px 18px;border-radius:8px;font-size:15px;font-weight:600;text-decoration:none;border:1px solid #0F172A;color:#0F172A}
@@ -55,8 +56,8 @@ footer p{max-width:720px;margin:auto;padding:26px 20px;font-size:14px;color:#334
 <p class="src">Paper: Wang et al. “TxGemma: Efficient and Agentic LLMs for Therapeutics.”</p>
 
 <p class="lead">Models with 2, 9, and 27 billion parameters, fine-tuned from Gemma-2, were evaluated on 66 therapeutic development tasks.</p>
-<div class="why"><h2>Why the Biology Matters</h2><p>TxGemma matched or beat the leading generalist model on 64 of 66 tasks. Against specialist models it matched or beat them on 50 tasks and was superior on 26.</p></div>
-<p class="b">Fine-tuning TxGemma for tasks such as clinical trial adverse event prediction needed less training data than fine-tuning base language models.</p><p class="b">The authors also describe Agentic-Tx, a system powered by Gemini 2.5 for multi-step therapeutic questions.</p><p class="b">Keep in mind: this is a preprint, and the results are benchmark scores, not drug discovery outcomes.</p>
+<div class="why"><h2>Why the Biology Matters</h2><p>TxGemma performed comparably to or better than the leading generalist model on 64 of 66 tasks. Against specialist models it did so on 50 tasks, and was better on 26.</p></div>
+<h2 class="s">The question</h2><p class="b">Drug development needs many kinds of prediction, from toxicity to trial outcome, and most models handle only one. Can a single language model cover them all?</p><h2 class="s">What they did</h2><p class="b">The team fine-tuned Gemma-2 models (2, 9 and 27 billion parameters) on data for small molecules, proteins, nucleic acids, diseases and cell lines from the Therapeutics Data Commons. They compared the largest model with leading general and specialist models on 66 tasks.</p><h2 class="s">What they found</h2><p class="b"><strong>Against a generalist model:</strong> TxGemma performed comparably or better on 64 of 66 tasks, and better on 45.</p><p class="b"><strong>Against specialist models:</strong> It performed comparably or better on 50 tasks, and better on 26. Here “comparable” means within 10%.</p><p class="b"><strong>Less data needed:</strong> For predicting serious adverse events in trials from drug structure, it matched the base Gemma-2 model using less than 10% of the retraining data.</p><p class="b"><strong>Chat version:</strong> It can explain its predictions in plain language, but its predictive performance was a median of 11% lower than the prediction-only 27B model.</p><h2 class="s">What to keep in mind</h2><p class="b">All results are computational, and the authors state that TxGemma has not been validated in wet-lab experiments. They also caution that its explanations reflect correlations, not necessarily causes. This is an arXiv preprint.</p>
 <p class="data"><strong>Data:</strong> 66 therapeutic development tasks</p>
 <div class="act"><a class="p" href="https://arxiv.org/abs/2504.06196" target="_blank" rel="noopener noreferrer">Read the original paper</a><a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fbioaicommons.org%2Fdigests%2Ftxgemma%2F" target="_blank" rel="noopener noreferrer">Share on LinkedIn</a></div>
 </article></main>

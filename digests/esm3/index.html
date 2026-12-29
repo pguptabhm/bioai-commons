@@ -37,6 +37,7 @@ h1{font:600 clamp(29px,5vw,42px)/1.18 Newsreader,Georgia,serif;letter-spacing:-.
 .why{background:#EEF2FF;color:#312E81;border-radius:10px;padding:20px 22px;margin-bottom:28px}
 h2{font:600 21px/1.3 Newsreader,Georgia,serif;margin-bottom:6px}
 article p.b{margin-bottom:16px}
+h2.s{margin-top:30px}
 .data{border-top:1px solid #CBD5E1;margin-top:28px;padding-top:18px;font-size:15px;color:#334155}
 .act{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
 .act a{padding:11px 18px;border-radius:8px;font-size:15px;font-weight:600;text-decoration:none;border:1px solid #0F172A;color:#0F172A}
@@ -56,7 +57,7 @@ footer p{max-width:720px;margin:auto;padding:26px 20px;font-size:14px;color:#334
 
 <p class="lead">ESM3 is a generative model that reasons over protein sequence, structure, and function. It produced a bright fluorescent protein with 58% sequence identity to known ones.</p>
 <div class="why"><h2>Why the Biology Matters</h2><p>The model can propose working proteins far from anything known in nature, which widens the starting points for protein engineering.</p></div>
-<p class="b">ESM3 can follow prompts that combine sequence, structure, and function.</p><p class="b">The authors prompted it to generate fluorescent proteins and synthesized a set of candidates.</p><p class="b">They estimate that the distance of the new protein from known ones is equivalent to 500 million years of evolution.</p>
+<h2 class="s">The question</h2><p class="b">Evolution has explored only part of the protein space. Can a language model trained on natural proteins generate working proteins far from any known one?</p><h2 class="s">What they did</h2><p class="b">The authors trained ESM3, a generative language model that reasons over protein sequence, structure and function together. They prompted it to design fluorescent proteins, then synthesized and tested some of the results.</p><h2 class="s">What they found</h2><p class="b"><strong>Flexible prompts:</strong> ESM3 can follow complex prompts that combine sequence, structure and function.</p><p class="b"><strong>A distant protein:</strong> One design was a bright fluorescent protein with only 58% sequence identity to known fluorescent proteins.</p><p class="b"><strong>Evolutionary distance:</strong> The authors estimate that this distance is equivalent to 500 million years of evolution.</p><p class="b"><strong>Alignment:</strong> The model responded well to further tuning that improves how faithfully it follows prompts.</p><h2 class="s">What to keep in mind</h2><p class="b">The 500-million-year figure is an estimate of evolutionary distance, not a simulation of the evolutionary process itself. The headline result comes from one protein family, so success with other functions needs its own testing.</p>
 <p class="data"><strong>Data:</strong> Large-scale protein sequence, structure, and function data; fluorescent proteins tested in the lab</p>
 <div class="act"><a class="p" href="https://doi.org/10.1126/science.ads0018" target="_blank" rel="noopener noreferrer">Read the original paper</a><a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fbioaicommons.org%2Fdigests%2Fesm3%2F" target="_blank" rel="noopener noreferrer">Share on LinkedIn</a></div>
 </article></main>
